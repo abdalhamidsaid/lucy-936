@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/files",
+      "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/release/check",
+      "schedule": "0 6 * * *"
+    }
+  ]
+}
