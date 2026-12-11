@@ -37,8 +37,11 @@ Steps in order:
 4) The variables
    - Generate at random: LUCY_API_KEY, REFRESH_API_KEY, EXPENSES_API_KEY, CRON_SECRET (each 32 bytes of hex, all different).
    - Set on Vercel: MONGODB_URI, MONGODB_DB=lucy_board, and the four keys above.
+   - Also generate a long random RECOVERY_CODE (32 bytes of hex). It is required: the board has no email, so it is the only way back to a new password if I forget mine. Store it in my vault, set it on Vercel, and tell me it is saved — never write it into any message.
+   - Set on Vercel: MONGODB_URI, MONGODB_DB=lucy_board, the four keys above, and RECOVERY_CODE.
+   - Mongo alone is enough: no BLOB_READ_WRITE_TOKEN is needed, because the board and the sign-in record live in the same database. Do not add a Blob variable.
    - SITE_URL is set after the first deploy (step 5), and DEPLOY_HOOK_URL after you create it (step 7).
-   - RECOVERY_CODE is optional, and BOARD_OWNER is not needed if the wizard asks for my name.
+   - BOARD_OWNER is not needed if the wizard asks for my name.
 
 5) Deploy
    - Create a new Vercel project from my repo, Framework: Next.js, with no special settings.
@@ -53,22 +56,25 @@ Steps in order:
 
 7) Updates from releases — updates come from the upstream repo's Releases, not from a push of mine
    - Create a Deploy Hook in Vercel (Settings → Git → Deploy Hooks) for the main branch, and put its URL in DEPLOY_HOOK_URL.
-   - Make sure CRON_SECRET is set, because it protects /api/release/check and /api/release/apply.
-   - The board reads the latest Release, backs up its own data before applying anything, then calls the Deploy Hook. The new code arrives in the new build (prebuild downloads the release tarball), so no GitHub key is needed on the server.
-   - Test it: /api/health must return the version actually running, and /api/release/check (with CRON_SECRET) must return updateAvailable=false while I am on the latest release.
-   - Tell me in the report how to roll back if a new release breaks something.
+   - Make sure CRON_SECRET is set, because it protects /api/release/apply (applying) and /api/release/check (reading).
+   - The daily Vercel cron calls /api/release/apply itself at 06:00: it checks for a newer Release, backs up the board's data, then calls the Deploy Hook. /api/release/check is read-only, and it is what the board shows "an update is available" from.
+   - The new code arrives in the new build (prebuild downloads the release tarball), so no GitHub key is needed on the server.
+   - Test it: /api/health must return the version actually running with storageOk:true, and /api/release/check (with CRON_SECRET) must return updateAvailable=false while I am on the latest release.
+   - Tell me in the report how to roll back if a new release breaks something, and that rollback is manual: npm run rollback or a redeploy of the previous build in Vercel, and that the backup does not restore the database on its own.
 
 8) Security — verify it yourself, do not assume
    - The headers are on every page: X-Robots-Tag: noindex, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer.
    - https://<board>/robots.txt says Disallow: /.
    - https://<board>/api/state without a cookie returns 401.
    - https://<board>/api/sync without a key returns 401.
+   - https://<board>/api/health returns ok:true and storageOk:true.
+   - These routes are open on purpose, so do not try to close them: POST /api/adopt (the install signal: version number only, rate limited), GET /api/adopt, /api/auth/login, /api/auth/setup (only until a password exists) and /api/auth/reset (with the recovery code).
    - The home page without a session redirects to /login.
    - No secret is written in the repo code: search every file for words like MONGODB_URI, API_KEY, password and mongodb+srv, and you must find names only, never values.
 
 9) Connecting to you
    - Store on your side: the board URL, and LUCY_API_KEY.
-   - Run a real test: POST /api/sync with the key in the x-api-key header, carrying one sample project. It must return ok:true. Then open the board, see the project appear, and delete it.
+   - Run a real test: POST /api/sync with the key in the x-api-key header, carrying one sample project in this shape: {"projects":[{"id":"smoke-1","name":"smoke test"}]}. It must return ok:true with applied greater than zero. Any JSON that is not in this shape answers 400 with a clear message (unrecognized payload or nothing applied) — if you see a 400, fix the shape, not the key. Then open the board, see the project appear, and delete it.
    - Confirm GET /api/state (after signing in with the password) returns the same project.
 
 10) The final report — send it to me in the chat

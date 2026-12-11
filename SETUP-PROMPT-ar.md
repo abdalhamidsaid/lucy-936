@@ -41,9 +41,15 @@
    - ولّد عشوائي: LUCY_API_KEY وREFRESH_API_KEY وEXPENSES_API_KEY وCRON_SECRET.
    - كل واحد 32 بايت hex، ومختلف عن التاني.
    - حط على Vercel: MONGODB_URI وMONGODB_DB=lucy_board والمفاتيح الأربعة.
+   - ولّد كمان RECOVERY_CODE عشوائي طويل (32 بايت hex). ده إلزامي: مفيش إيميل على
+     اللوحة، وهو الطريق الوحيد إني أرجع بكلمة سر جديدة لو نسيتها. خزّنه في الـvault
+     بتاعي وحطه في Vercel، وقوللي إنه محفوظ — من غير ما تكتبه في أي رسالة.
+   - حط على Vercel: MONGODB_URI وMONGODB_DB=lucy_board والمفاتيح الأربعة وRECOVERY_CODE.
+   - Mongo لوحده كفاية: مش محتاج BLOB_READ_WRITE_TOKEN خالص، لأن اللوحة وسجل الدخول
+     بيتخزنوا في نفس الداتابيز. متحطش أي متغير Blob.
    - SITE_URL بيتحط بعد أول نشر (خطوة 5).
    - DEPLOY_HOOK_URL بيتحط بعد ما تعمله (خطوة 7).
-   - RECOVERY_CODE اختياري. BOARD_OWNER مش محتاجه لو الويزارد هيسألني اسمي.
+   - BOARD_OWNER مش محتاجه لو الويزارد هيسألني اسمي.
 
 5) النشر
    - اعمل مشروع Vercel جديد من ريبوي، Framework: Next.js، من غير إعداد خاص.
@@ -63,14 +69,18 @@
    - التحديثات بتيجي من Releases الريبو الأصلي، مش من push عندي.
    - اعمل Deploy Hook من Vercel (Settings ثم Git ثم Deploy Hooks) للفرع main.
    - حط رابطه في DEPLOY_HOOK_URL، واتأكد إن CRON_SECRET موجود.
-   - CRON_SECRET بيحمي /api/release/check و /api/release/apply.
-   - اللوحة بتقرا آخر Release، وبتاخد نسخة احتياطية من بياناتها قبل أي تطبيق.
-   - بعدين بتنادي الـDeploy Hook، والكود الجديد بينزل في البناء الجديد.
-   - prebuild بينزّل tarball الإصدار، فمفيش مفتاح GitHub مطلوب على السيرفر.
-   - جرّب: /api/health يرجّع النسخة الشغالة.
+   - CRON_SECRET بيحمي /api/release/apply (التطبيق) و /api/release/check (القراءة).
+   - الكرون اليومي على Vercel بينادي /api/release/apply الساعة 06:00 بنفسه: بيشوف فيه
+     إصدار أحدث، وياخد نسخة احتياطية من بيانات اللوحة، وبعدين بينادي الـDeploy Hook.
+     /api/release/check للقراءة بس، واللوحة بتعرض منه "فيه تحديث".
+   - الكود الجديد بينزل في البناء الجديد: prebuild بينزّل tarball الإصدار، فمفيش مفتاح
+     GitHub مطلوب على السيرفر.
+   - جرّب: /api/health يرجّع النسخة الشغالة و storageOk:true.
    - وجرّب /api/release/check (بـCRON_SECRET) يرجّع updateAvailable=false
      طول ما أنا على آخر إصدار.
-   - قوللي في التقرير إزاي أعمل rollback لو إصدار جديد كسر حاجة.
+   - قوللي في التقرير إزاي أعمل rollback لو إصدار جديد كسر حاجة، وإن الرجوع يدوي:
+     npm run rollback أو Redeploy للنسخة السابقة من Vercel، وإن النسخة الاحتياطية
+     مش بترجّع الداتابيز لوحدها.
 
 8) التأمين — اتأكد بنفسك، متفترضش
    - الهيدرز على كل الصفحات: X-Robots-Tag: noindex و X-Frame-Options: DENY
@@ -78,14 +88,21 @@
    - https://<اللوحة>/robots.txt بيقول Disallow: /.
    - https://<اللوحة>/api/state من غير كوكي بيرجع 401.
    - https://<اللوحة>/api/sync من غير مفتاح بيرجع 401.
+   - https://<اللوحة>/api/health بيرجع ok:true و storageOk:true.
+   - المسارات دي مفتوحة عن قصد ومتحاولش تقفلها: POST /api/adopt (إشارة التركيب: رقم
+     النسخة بس، ومحدودة المحاولات)، وGET /api/adopt، و/api/auth/login، و/api/auth/setup
+     (قبل أول كلمة سر بس)، و/api/auth/reset (بكود الاسترجاع).
    - الصفحة الرئيسية من غير تسجيل دخول بتحوّل على /login.
    - دور في كل ملفات الريبو على MONGODB_URI و API_KEY و password و mongodb+srv.
    - لازم تلاقي أسماء بس، مفيش أي قيم.
 
 9) الربط بيك
    - خزّن عندك عنوان اللوحة والمفتاح LUCY_API_KEY.
-   - ابعت POST /api/sync بالمفتاح في هيدر x-api-key، ومعاه مشروع تجريبي واحد.
-   - لازم يرجع ok:true. افتح اللوحة وشوف المشروع ظهر، وبعدها امسحه.
+   - ابعت POST /api/sync بالمفتاح في هيدر x-api-key، ومعاه مشروع تجريبي واحد بالشكل ده:
+     {"projects":[{"id":"smoke-1","name":"مشروع تجريبي"}]}
+   - لازم يرجع ok:true و applied أكبر من صفر. أي JSON مش بالشكل ده بيرجع 400 برسالة
+     واضحة (unrecognized payload أو nothing applied) — لو شفت 400، صلّح الشكل مش المفتاح.
+   - افتح اللوحة وشوف المشروع ظهر، وبعدها امسحه.
    - اتأكد إن GET /api/state (بعد الدخول) بيرجع نفس المشروع.
 
 10) التقرير النهائي — ابعته ليّا في الشات

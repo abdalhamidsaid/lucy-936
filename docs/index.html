@@ -264,7 +264,7 @@
           <div class="card"><span class="ico">◇</span><h3>المصاريف</h3><p>كل مبلغ بتاريخه وفئته، وحد شهري بتحذير عند 70 و90 و100 بالمئة.</p></div>
           <div class="card"><span class="ico">◈</span><h3>الملفات</h3><p>ملفات Drive المسجلة على المشاريع، بمصدرها ووقت آخر تحديث، وعلامة لو اللستة قديمة.</p></div>
           <div class="card"><span class="ico">◌</span><h3>الذاكرة والملاحظات</h3><p>اللي اتقال بيتسجل، والملاحظات بتتضاف ومش بتكتب فوق أي خانة، وبتتقفل برد قصير.</p></div>
-          <div class="card"><span class="ico">◎</span><h3>دخول بكلمة سر</h3><p>اللوحة بتتقفل بكلمة سر واحدة، وكل مسارات الـAPI محمية بمفتاح أو بجلسة.</p></div>
+          <div class="card"><span class="ico">◎</span><h3>دخول بكلمة سر</h3><p>اللوحة بتتقفل بكلمة سر واحدة، ومسارات الـAPI محمية بمفتاح أو بجلسة — ما عدا مسارات قليلة مفتوحة بالقصد (الدخول، الاسترجاع، إشارة التركيب، وفحص الصحة) ومحدودة المحاولات.</p></div>
         </div>
       </div>
     </section>
@@ -343,9 +343,15 @@
    - ولّد عشوائي: LUCY_API_KEY وREFRESH_API_KEY وEXPENSES_API_KEY وCRON_SECRET.
    - كل واحد 32 بايت hex، ومختلف عن التاني.
    - حط على Vercel: MONGODB_URI وMONGODB_DB=lucy_board والمفاتيح الأربعة.
+   - ولّد كمان RECOVERY_CODE عشوائي طويل (32 بايت hex). ده إلزامي: مفيش إيميل على
+     اللوحة، وهو الطريق الوحيد إني أرجع بكلمة سر جديدة لو نسيتها. خزّنه في الـvault
+     بتاعي وحطه في Vercel، وقوللي إنه محفوظ — من غير ما تكتبه في أي رسالة.
+   - حط على Vercel: MONGODB_URI وMONGODB_DB=lucy_board والمفاتيح الأربعة وRECOVERY_CODE.
+   - Mongo لوحده كفاية: مش محتاج BLOB_READ_WRITE_TOKEN خالص، لأن اللوحة وسجل الدخول
+     بيتخزنوا في نفس الداتابيز. متحطش أي متغير Blob.
    - SITE_URL بيتحط بعد أول نشر (خطوة 5).
    - DEPLOY_HOOK_URL بيتحط بعد ما تعمله (خطوة 7).
-   - RECOVERY_CODE اختياري. BOARD_OWNER مش محتاجه لو الويزارد هيسألني اسمي.
+   - BOARD_OWNER مش محتاجه لو الويزارد هيسألني اسمي.
 
 5) النشر
    - اعمل مشروع Vercel جديد من ريبوي، Framework: Next.js، من غير إعداد خاص.
@@ -365,14 +371,18 @@
    - التحديثات بتيجي من Releases الريبو الأصلي، مش من push عندي.
    - اعمل Deploy Hook من Vercel (Settings ثم Git ثم Deploy Hooks) للفرع main.
    - حط رابطه في DEPLOY_HOOK_URL، واتأكد إن CRON_SECRET موجود.
-   - CRON_SECRET بيحمي /api/release/check و /api/release/apply.
-   - اللوحة بتقرا آخر Release، وبتاخد نسخة احتياطية من بياناتها قبل أي تطبيق.
-   - بعدين بتنادي الـDeploy Hook، والكود الجديد بينزل في البناء الجديد.
-   - prebuild بينزّل tarball الإصدار، فمفيش مفتاح GitHub مطلوب على السيرفر.
-   - جرّب: /api/health يرجّع النسخة الشغالة.
+   - CRON_SECRET بيحمي /api/release/apply (التطبيق) و /api/release/check (القراءة).
+   - الكرون اليومي على Vercel بينادي /api/release/apply الساعة 06:00 بنفسه: بيشوف فيه
+     إصدار أحدث، وياخد نسخة احتياطية من بيانات اللوحة، وبعدين بينادي الـDeploy Hook.
+     /api/release/check للقراءة بس، واللوحة بتعرض منه "فيه تحديث".
+   - الكود الجديد بينزل في البناء الجديد: prebuild بينزّل tarball الإصدار، فمفيش مفتاح
+     GitHub مطلوب على السيرفر.
+   - جرّب: /api/health يرجّع النسخة الشغالة و storageOk:true.
    - وجرّب /api/release/check (بـCRON_SECRET) يرجّع updateAvailable=false
      طول ما أنا على آخر إصدار.
-   - قوللي في التقرير إزاي أعمل rollback لو إصدار جديد كسر حاجة.
+   - قوللي في التقرير إزاي أعمل rollback لو إصدار جديد كسر حاجة، وإن الرجوع يدوي:
+     npm run rollback أو Redeploy للنسخة السابقة من Vercel، وإن النسخة الاحتياطية
+     مش بترجّع الداتابيز لوحدها.
 
 8) التأمين — اتأكد بنفسك، متفترضش
    - الهيدرز على كل الصفحات: X-Robots-Tag: noindex و X-Frame-Options: DENY
@@ -380,14 +390,21 @@
    - https://&lt;اللوحة&gt;/robots.txt بيقول Disallow: /.
    - https://&lt;اللوحة&gt;/api/state من غير كوكي بيرجع 401.
    - https://&lt;اللوحة&gt;/api/sync من غير مفتاح بيرجع 401.
+   - https://&lt;اللوحة&gt;/api/health بيرجع ok:true و storageOk:true.
+   - المسارات دي مفتوحة عن قصد ومتحاولش تقفلها: POST /api/adopt (إشارة التركيب: رقم
+     النسخة بس، ومحدودة المحاولات)، وGET /api/adopt، و/api/auth/login، و/api/auth/setup
+     (قبل أول كلمة سر بس)، و/api/auth/reset (بكود الاسترجاع).
    - الصفحة الرئيسية من غير تسجيل دخول بتحوّل على /login.
    - دور في كل ملفات الريبو على MONGODB_URI و API_KEY و password و mongodb+srv.
    - لازم تلاقي أسماء بس، مفيش أي قيم.
 
 9) الربط بيك
    - خزّن عندك عنوان اللوحة والمفتاح LUCY_API_KEY.
-   - ابعت POST /api/sync بالمفتاح في هيدر x-api-key، ومعاه مشروع تجريبي واحد.
-   - لازم يرجع ok:true. افتح اللوحة وشوف المشروع ظهر، وبعدها امسحه.
+   - ابعت POST /api/sync بالمفتاح في هيدر x-api-key، ومعاه مشروع تجريبي واحد بالشكل ده:
+     {"projects":[{"id":"smoke-1","name":"مشروع تجريبي"}]}
+   - لازم يرجع ok:true و applied أكبر من صفر. أي JSON مش بالشكل ده بيرجع 400 برسالة
+     واضحة (unrecognized payload أو nothing applied) — لو شفت 400، صلّح الشكل مش المفتاح.
+   - افتح اللوحة وشوف المشروع ظهر، وبعدها امسحه.
    - اتأكد إن GET /api/state (بعد الدخول) بيرجع نفس المشروع.
 
 10) التقرير النهائي — ابعته ليّا في الشات
@@ -599,8 +616,11 @@ Steps in order:
 4) The variables
    - Generate at random: LUCY_API_KEY, REFRESH_API_KEY, EXPENSES_API_KEY, CRON_SECRET (each 32 bytes of hex, all different).
    - Set on Vercel: MONGODB_URI, MONGODB_DB=lucy_board, and the four keys above.
+   - Also generate a long random RECOVERY_CODE (32 bytes of hex). It is required: the board has no email, so it is the only way back to a new password if I forget mine. Store it in my vault, set it on Vercel, and tell me it is saved — never write it into any message.
+   - Set on Vercel: MONGODB_URI, MONGODB_DB=lucy_board, the four keys above, and RECOVERY_CODE.
+   - Mongo alone is enough: no BLOB_READ_WRITE_TOKEN is needed, because the board and the sign-in record live in the same database. Do not add a Blob variable.
    - SITE_URL is set after the first deploy (step 5), and DEPLOY_HOOK_URL after you create it (step 7).
-   - RECOVERY_CODE is optional, and BOARD_OWNER is not needed if the wizard asks for my name.
+   - BOARD_OWNER is not needed if the wizard asks for my name.
 
 5) Deploy
    - Create a new Vercel project from my repo, Framework: Next.js, with no special settings.
@@ -615,22 +635,25 @@ Steps in order:
 
 7) Updates from releases — updates come from the upstream repo's Releases, not from a push of mine
    - Create a Deploy Hook in Vercel (Settings → Git → Deploy Hooks) for the main branch, and put its URL in DEPLOY_HOOK_URL.
-   - Make sure CRON_SECRET is set, because it protects /api/release/check and /api/release/apply.
-   - The board reads the latest Release, backs up its own data before applying anything, then calls the Deploy Hook. The new code arrives in the new build (prebuild downloads the release tarball), so no GitHub key is needed on the server.
-   - Test it: /api/health must return the version actually running, and /api/release/check (with CRON_SECRET) must return updateAvailable=false while I am on the latest release.
-   - Tell me in the report how to roll back if a new release breaks something.
+   - Make sure CRON_SECRET is set, because it protects /api/release/apply (applying) and /api/release/check (reading).
+   - The daily Vercel cron calls /api/release/apply itself at 06:00: it checks for a newer Release, backs up the board's data, then calls the Deploy Hook. /api/release/check is read-only, and it is what the board shows "an update is available" from.
+   - The new code arrives in the new build (prebuild downloads the release tarball), so no GitHub key is needed on the server.
+   - Test it: /api/health must return the version actually running with storageOk:true, and /api/release/check (with CRON_SECRET) must return updateAvailable=false while I am on the latest release.
+   - Tell me in the report how to roll back if a new release breaks something, and that rollback is manual: npm run rollback or a redeploy of the previous build in Vercel, and that the backup does not restore the database on its own.
 
 8) Security — verify it yourself, do not assume
    - The headers are on every page: X-Robots-Tag: noindex, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer.
    - https://&lt;board&gt;/robots.txt says Disallow: /.
    - https://&lt;board&gt;/api/state without a cookie returns 401.
    - https://&lt;board&gt;/api/sync without a key returns 401.
+   - https://&lt;board&gt;/api/health returns ok:true and storageOk:true.
+   - These routes are open on purpose, so do not try to close them: POST /api/adopt (the install signal: version number only, rate limited), GET /api/adopt, /api/auth/login, /api/auth/setup (only until a password exists) and /api/auth/reset (with the recovery code).
    - The home page without a session redirects to /login.
    - No secret is written in the repo code: search every file for words like MONGODB_URI, API_KEY, password and mongodb+srv, and you must find names only, never values.
 
 9) Connecting to you
    - Store on your side: the board URL, and LUCY_API_KEY.
-   - Run a real test: POST /api/sync with the key in the x-api-key header, carrying one sample project. It must return ok:true. Then open the board, see the project appear, and delete it.
+   - Run a real test: POST /api/sync with the key in the x-api-key header, carrying one sample project in this shape: {"projects":[{"id":"smoke-1","name":"smoke test"}]}. It must return ok:true with applied greater than zero. Any JSON that is not in this shape answers 400 with a clear message (unrecognized payload or nothing applied) — if you see a 400, fix the shape, not the key. Then open the board, see the project appear, and delete it.
    - Confirm GET /api/state (after signing in with the password) returns the same project.
 
 10) The final report — send it to me in the chat
@@ -759,6 +782,26 @@ Do not ask me anything except in these cases: if you need permission for a step 
     var saved = localStorage.getItem('lucy936-lang');
     if (saved === 'en') setLang('en');
   } catch (e) {}
+</script>
+
+<script>
+/* البرومبت اللي فوق نسخة من ملفات الريبو. السطور دي بتقرا الملفات نفسها (لو الشبكة
+   سامحة) وتستبدل النص، عشان الصفحة تفضل مطابقة للريبو. لو فشلت، النسخة اللي فوق
+   هي اللي بتظهر — الصفحة مش بتتكسر. */
+(async function () {
+  var map = [['prompt-ar', 'SETUP-PROMPT-ar.md'], ['prompt-en', 'SETUP-PROMPT-en.md']];
+  for (var i = 0; i < map.length; i++) {
+    var id = map[i][0], file = map[i][1];
+    try {
+      var res = await fetch('https://raw.githubusercontent.com/girgiselyon-ai/lucy-936/main/' + file, { cache: 'no-store' });
+      if (!res.ok) continue;
+      var md = await res.text();
+      var m = md.match(/```text\n([\s\S]*?)```/);
+      var pre = document.getElementById(id);
+      if (m && pre && pre.firstElementChild) pre.firstElementChild.textContent = m[1].trim();
+    } catch (e) { /* keep the embedded copy */ }
+  }
+})();
 </script>
 </body>
 </html>
