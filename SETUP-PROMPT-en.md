@@ -50,7 +50,6 @@ Steps in order:
 6) First sign-in and password
    - Open <board URL>/setup.
    - In the wizard: type my name exactly as it is (this is what appears on the board: "لوسي 936 — بتاعت <my name>"), then a very strong password (at least 24 random characters) that you generate.
-   - The same step has the install counter option: my board sends one signal on first setup, carrying the version number only — no name, no email, no link, no data of any kind. Tell me the option exists and ask me whether to clear the checkbox, and send nothing before I decide.
    - If you cannot type in the page yourself, send me the link and the password through a vault link, and tell me to enter it myself.
    - After signing in, confirm the browser title now reads "لوسي 936 — بتاعت <my name>".
 
@@ -69,7 +68,6 @@ Steps in order:
    - https://<board>/api/sync without a key returns 401.
    - https://<board>/api/health returns ok:true and storageOk:true.
    - These routes are open on purpose, so do not try to close them: /api/auth/login, /api/auth/setup (only until a password exists), /api/auth/reset (with the recovery code) and GET /api/health.
-   - The template only sends the install signal; it has no counter endpoint and no counter UI of its own.
    - The home page without a session redirects to /login.
    - No secret is written in the repo code: search every file for words like MONGODB_URI, API_KEY, password and mongodb+srv, and you must find names only, never values.
 
@@ -86,5 +84,5 @@ Steps in order:
    - The sync test result, and the result of /api/health and /api/release/check.
    - A straight security assessment of this board: what is solid, what is genuinely missing, and 3 improvements in priority order. If something cannot be verified, say it is unverified instead of assuming.
 
-Do not ask me anything except in these cases: if you need permission for a step that spends money, if one of my accounts needs a sign-in code that arrives on my phone, if the install counter option needs my decision, or if you find something in the repo that belongs to someone else and has to be removed.
+Do not ask me anything except in these cases: if you need permission for a step that spends money, if one of my accounts needs a sign-in code that arrives on my phone, or if you find something in the repo that belongs to someone else and has to be removed.
 ```

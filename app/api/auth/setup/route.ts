@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'owner name required' }, { status: 400 });
   }
   await setPassword(password, owner);
-  // إشارة تركيب واحدة مجهولة: رقم النسخة بس، من غير أي بيانات شخصية.
+  // إشارة مجهولة مرة واحدة: رقم النسخة بس، من غير أي بيانات شخصية.
   // مابتوقفش الإعداد لو فشلت، ومابتتكررش لأنه مش بيتنادى غير أول مرة.
   // ولو صاحب اللوحة شال علامة الإشارة في الويزارد، مش بتتبعت خالص.
   if (ADOPT_ENDPOINT && adopt) {

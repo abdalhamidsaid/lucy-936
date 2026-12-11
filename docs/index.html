@@ -264,7 +264,7 @@
           <div class="card"><span class="ico">◇</span><h3>المصاريف</h3><p>كل مبلغ بتاريخه وفئته، وحد شهري بتحذير عند 70 و90 و100 بالمئة.</p></div>
           <div class="card"><span class="ico">◈</span><h3>الملفات</h3><p>ملفات Drive المسجلة على المشاريع، بمصدرها ووقت آخر تحديث، وعلامة لو اللستة قديمة.</p></div>
           <div class="card"><span class="ico">◌</span><h3>الذاكرة والملاحظات</h3><p>اللي اتقال بيتسجل، والملاحظات بتتضاف ومش بتكتب فوق أي خانة، وبتتقفل برد قصير.</p></div>
-          <div class="card"><span class="ico">◎</span><h3>دخول بكلمة سر</h3><p>اللوحة بتتقفل بكلمة سر واحدة، ومسارات الـAPI محمية بمفتاح أو بجلسة — ما عدا مسارات قليلة مفتوحة بالقصد (الدخول، الاسترجاع، إشارة التركيب، وفحص الصحة) ومحدودة المحاولات.</p></div>
+          <div class="card"><span class="ico">◎</span><h3>دخول بكلمة سر</h3><p>اللوحة بتتقفل بكلمة سر واحدة، ومسارات الـAPI محمية بمفتاح أو بجلسة — ما عدا مسارات قليلة مفتوحة بالقصد (الدخول، الاسترجاع، وفحص الصحة) ومحدودة المحاولات.</p></div>
         </div>
       </div>
     </section>
@@ -361,9 +361,6 @@
    - افتح &lt;رابط اللوحة&gt;/setup.
    - اكتب اسمي زي ما هو، ده اللي هيظهر على اللوحة: «لوسي 936 — بتاعت &lt;اسمي&gt;».
    - بعدها كلمة سر قوية جدًا (24 حرف عشوائي على الأقل) تولّدها انت.
-   - في نفس الخطوة فيه خيار عدّاد التركيبات: لوحتي بتبعت إشارة واحدة أول الإعداد،
-     ومعاها رقم النسخة بس. مفيش اسم ولا إيميل ولا لينك ولا أي بيانات.
-   - قوللي إن الخيار ده موجود واسألني أشيل العلامة ولا لأ، وما تبعتش حاجة قبل ما أقرر.
    - لو مش قادر تكتب في الصفحة بنفسك، ابعتلي الرابط وكلمة السر بلينك الـvault.
    - بعد الدخول، اتأكد إن عنوان المتصفح بقى «لوسي 936 — بتاعت &lt;اسمي&gt;».
 
@@ -393,7 +390,6 @@
    - https://&lt;اللوحة&gt;/api/health بيرجع ok:true و storageOk:true.
    - المسارات دي مفتوحة عن قصد ومتحاولش تقفلها: /api/auth/login، و/api/auth/setup
      (قبل أول كلمة سر بس)، و/api/auth/reset (بكود الاسترجاع)، وGET /api/health.
-   - التمبلت مبعتش بس: مفيش فيه مستقبل عدّاد تركيب ولا واجهة عدّاد.
    - الصفحة الرئيسية من غير تسجيل دخول بتحوّل على /login.
    - دور في كل ملفات الريبو على MONGODB_URI و API_KEY و password و mongodb+srv.
    - لازم تلاقي أسماء بس، مفيش أي قيم.
@@ -419,12 +415,11 @@
 متسألنيش أي سؤال غير في الحالات دي:
 - لو محتاج إذن على خطوة بتتصرف فيها بفلوس.
 - لو حساب من حساباتي محتاج كود بيوصل على تليفوني.
-- لو خيار عدّاد التركيبات محتاج قراري.
 - لو لقيت في الريبو حاجة بتخص حد تاني ولازم تتشال.</code></pre>
         </div>
         <div class="promptnote">
           <p>الإنستنكت هتفتح حساب Vercel وحساب MongoDB باسمك إنت، وتربطهم باللوحة، وتحط المفاتيح في متغيرات البيئة على حسابك.</p>
-          <p>وهتسألك بس لما تحتاج حاجة منك: إذن على خطوة بتتصرف فيها بفلوس، أو كود بيوصل على تليفونك، أو قرار عدّاد التركيبات.</p>
+          <p>وهتسألك بس لما تحتاج حاجة منك: إذن على خطوة بتتصرف فيها بفلوس، أو كود بيوصل على تليفونك.</p>
         </div>
       </div>
     </section>
@@ -454,15 +449,6 @@
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <h2>سطر العدّاد</h2>
-        <div class="note">
-          <p>أول ما تجهز اللوحة بتبعت <b>رقم النسخة بس</b>، مرة واحدة. مفيش اسم، ولا إيميل، ولا لينك، ولا أي حاجة عن شغلك.</p>
-          <p>وفي الويزارد تقدر تشيل علامة الإرسال قبل ما تحفظ، وساعتها مفيش أي حاجة بتتبعت.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -629,7 +615,6 @@ Steps in order:
 6) First sign-in and password
    - Open &lt;board URL&gt;/setup.
    - In the wizard: type my name exactly as it is (this is what appears on the board: "لوسي 936 — بتاعت &lt;my name&gt;"), then a very strong password (at least 24 random characters) that you generate.
-   - The same step has the install counter option: my board sends one signal on first setup, carrying the version number only — no name, no email, no link, no data of any kind. Tell me the option exists and ask me whether to clear the checkbox, and send nothing before I decide.
    - If you cannot type in the page yourself, send me the link and the password through a vault link, and tell me to enter it myself.
    - After signing in, confirm the browser title now reads "لوسي 936 — بتاعت &lt;my name&gt;".
 
@@ -648,7 +633,6 @@ Steps in order:
    - https://&lt;board&gt;/api/sync without a key returns 401.
    - https://&lt;board&gt;/api/health returns ok:true and storageOk:true.
    - These routes are open on purpose, so do not try to close them: /api/auth/login, /api/auth/setup (only until a password exists), /api/auth/reset (with the recovery code) and GET /api/health.
-   - The template only sends the install signal; it has no counter endpoint and no counter UI of its own.
    - The home page without a session redirects to /login.
    - No secret is written in the repo code: search every file for words like MONGODB_URI, API_KEY, password and mongodb+srv, and you must find names only, never values.
 
@@ -665,11 +649,11 @@ Steps in order:
    - The sync test result, and the result of /api/health and /api/release/check.
    - A straight security assessment of this board: what is solid, what is genuinely missing, and 3 improvements in priority order. If something cannot be verified, say it is unverified instead of assuming.
 
-Do not ask me anything except in these cases: if you need permission for a step that spends money, if one of my accounts needs a sign-in code that arrives on my phone, if the install counter option needs my decision, or if you find something in the repo that belongs to someone else and has to be removed.</code></pre>
+Do not ask me anything except in these cases: if you need permission for a step that spends money, if one of my accounts needs a sign-in code that arrives on my phone, or if you find something in the repo that belongs to someone else and has to be removed.</code></pre>
         </div>
         <div class="promptnote">
           <p>Your Instinct opens the Vercel and MongoDB accounts in your own name, connects them to the board, and puts the keys in the environment variables on your account.</p>
-          <p>It comes back to you only when it needs something: permission for a step that spends money, a code that arrives on your phone, or your decision on the install counter.</p>
+          <p>It comes back to you only when it needs something: permission for a step that spends money, a code that arrives on your phone, </p>
         </div>
       </div>
     </section>
