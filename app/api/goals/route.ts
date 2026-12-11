@@ -1,11 +1,20 @@
 import { NextResponse } from 'next/server';
-import { expenseKeyValid } from '@/lib/auth';
+import { cookies } from 'next/headers';
+import { checkApiKey, expenseKeyValid, sessionValid, SESSION_COOKIE } from '@/lib/auth';
 import { getGoals, updateGoals, goalView, newGoalId, newPriorityId, cairoDate, type Goal, type GoalStage, type GoalKind, type Cadence, type Priority } from '@/lib/goals';
 
 export const dynamic = 'force-dynamic';
 
-/** Goals: read them, create them, check them in. GET is open to the board. */
-export async function GET() {
+/** Goals: read them, create them, check them in. GET needs the board session or the board's API key. */
+export async function GET(req: Request) {
+  // The goals page is his, not the internet's: a signed-in board session or the
+  // board's own API key, and nothing else. The client fetches same-origin, so it
+  // still sends the cookie.
+  const jar = await cookies();
+  const bySession = await sessionValid(jar.get(SESSION_COOKIE)?.value);
+  if (!bySession && !checkApiKey(req.headers.get('x-api-key'))) {
+    return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  }
   const store = await getGoals();
   const goals = store.goals;
   const priorities = (store.priorities || []).filter((x) => !x.archived);
@@ -192,4 +201,3 @@ export async function POST(req: Request) {
   const g = store.goals.find((x) => x.id === savedId);
   return NextResponse.json({ ok: true, goal: g, view: g ? goalView(g) : null });
 }
-

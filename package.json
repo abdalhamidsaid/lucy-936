@@ -1,6 +1,6 @@
 {
   "name": "lucy-936",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -12,9 +12,9 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@vercel/blob": "^2.0.0",
+    "@vercel/blob": "^2.9.0",
     "mongodb": "^7.10.0",
-    "next": "^15.5.9",
+    "next": "^16.5.1",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
@@ -29,5 +29,8 @@
     "type": "git",
     "url": "https://github.com/girgiselyon-ai/lucy-936.git"
   },
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "SEE LICENSE IN LICENSE",
+  "overrides": {
+    "zod": "4.6.6"
+  }
 }

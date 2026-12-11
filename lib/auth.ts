@@ -38,10 +38,25 @@ export async function setPassword(password: string, owner?: string): Promise<voi
     owner: (owner || '').trim() || existing?.owner,
     salt,
     passwordHash: hash,
-    sessionKey: existing?.sessionKey || crypto.randomBytes(32).toString('hex'),
+    // A new password signs every other session out: the session key changes with
+    // it, so cookies minted under the old password stop verifying.
+    sessionKey: crypto.randomBytes(32).toString('hex'),
     updatedAt: new Date().toISOString(),
     reset: [],
   };
+  await writeBlob(AUTH_KEY, rec);
+}
+
+/**
+ * Sign out everywhere. The session cookie is an HMAC over its expiry keyed by
+ * sessionKey, so rotating that key invalidates every cookie already handed out,
+ * including one copied off a device. Used by logout and by setPassword.
+ */
+export async function rotateSessionKey(): Promise<void> {
+  const rec = await getAuth();
+  if (!rec) return;
+  rec.sessionKey = crypto.randomBytes(32).toString('hex');
+  rec.updatedAt = new Date().toISOString();
   await writeBlob(AUTH_KEY, rec);
 }
 
