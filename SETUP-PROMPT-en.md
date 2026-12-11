@@ -51,17 +51,17 @@ Steps in order:
      with _id = board. If it is not there, the connection is not working and the board is
      silently switching to another store.
 
-4) Storage — the step that breaks the first run if it is missed
-   - The board keeps sign-in (password and my name) in Vercel Blob, and its data in Mongo.
-   - On Vercel the filesystem is not writable, so without Blob the wizard returns 500 when
-     saving, says "مش عارفة أحفظها", and there is no way around it.
-   - Create a Blob store: Storage, then Create, then Blob, choose access: Private, and tick
-     "Add a read-write token env var" so BLOB_READ_WRITE_TOKEN is added.
-   - Important: OIDC alone is not enough. The code reads BLOB_READ_WRITE_TOKEN by name, so if
-     the variable is not in the environment, copy it from the store settings and set it yourself.
+4) Storage — Mongo is the base, Blob is optional
+   - The board's data and the sign-in record (password and my name) all live in Mongo as long as
+     MONGODB_URI is set. You do not need Vercel Blob at all.
+   - Blob is optional, for a mirror copy or a fallback if Mongo goes down: Storage, then Create,
+     then Blob, access: Private, and tick "Add a read-write token env var" so
+     BLOB_READ_WRITE_TOKEN is added. With OIDC only, the code will not see the variable (it reads
+     BLOB_READ_WRITE_TOKEN by name).
+   - If you skip Blob, the board works fine on Mongo. Do not spend time on it.
 
 5) The variables on Vercel
-   - MONGODB_URI, MONGODB_DB=lucy_board, and BLOB_READ_WRITE_TOKEN.
+   - MONGODB_URI and MONGODB_DB=lucy_board. BLOB_READ_WRITE_TOKEN is optional (step 4).
    - Generate at random: LUCY_API_KEY, REFRESH_API_KEY, EXPENSES_API_KEY, CRON_SECRET, each 32
      bytes of hex and all different.
    - RECOVERY_CODE: generate it and set it. It is my only way back into the board if I forget the
@@ -87,8 +87,9 @@ Steps in order:
      environment before setup, instead of clearing the checkbox by hand.
    - If you cannot type in the page yourself, create a vault login named "لوحة <my name>" with the
      generated password, and send me the copy link.
-   - If saving returns an error or the page says "مش عارفة أحفظها": that is almost always a
-     missing BLOB_READ_WRITE_TOKEN (step 4). Check it before any other guess.
+   - If saving returns an error or the page says "مش عارفة أحفظها": first check that MONGODB_URI is
+     right, that MONGODB_DB=lucy_board, and that the board document was written in Mongo
+     (step 3). If all of that is fine and it still fails, look at BLOB_READ_WRITE_TOKEN.
    - After signing in: the page title must read "لوسي 936 — بتاعت <my name>", and the home page
      without a session must redirect to /login.
 
