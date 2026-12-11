@@ -172,6 +172,22 @@
   .flinks a{color:var(--gold-2);border-bottom:1px solid rgba(212,175,55,.35);padding-bottom:1px}
   .flinks a:hover{text-decoration:none;border-bottom-color:var(--gold-2)}
   .repolink{margin-top:14px;font-size:13px}
+  /* work CTA band */
+  .ctaband{padding:44px 0}
+  .ctacard{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;border:1px solid var(--line-2);border-radius:var(--radius);padding:26px 28px;background:linear-gradient(180deg,rgba(212,175,55,.10),rgba(212,175,55,.03))}
+  .ctacard .line{font-size:clamp(17px,2.4vw,22px);font-weight:600;margin:0;color:var(--ink)}
+  .btn-wa{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a1405;font-size:15.5px;padding:15px 26px;border-radius:12px;font-weight:700;white-space:nowrap}
+  .btn-wa:hover{text-decoration:none;transform:translateY(-1px)}
+  /* IP block */
+  .ipcard{margin-top:26px;border:1px solid rgba(212,175,55,.38);border-radius:var(--radius);background:rgba(212,175,55,.06);padding:20px 22px}
+  .ipcard h3{margin:0 0 10px;font-size:14.5px;font-weight:700;color:var(--gold-2);letter-spacing:.2px}
+  .ipcard p{margin:0;color:var(--muted);font-size:13px;line-height:1.95}
+  .ipcard .repolink{margin-top:12px}
+  @media (max-width:600px){
+    .ctacard{padding:20px;gap:16px}
+    .btn-wa{width:100%;justify-content:center;text-align:center}
+    .ipcard{padding:16px}
+  }
   [hidden]{display:none!important}
 
   @media (max-width:860px){
@@ -270,6 +286,16 @@
       </div>
     </section>
 
+
+
+    <section id="cta">
+      <div class="wrap">
+        <div class="ctacard">
+          <p class="line">عايز حاجة زي دي لشغلك؟</p>
+          <a class="btn btn-wa" href="https://wa.me/201024031658" target="_blank" rel="noopener">كلمني على واتساب</a>
+        </div>
+      </div>
+    </section>
 
     <section id="prompt">
       <div class="wrap">
@@ -435,12 +461,13 @@
         </div>
         <img src="trident.png" alt="" width="14" height="26">
       </div>
-      <p class="ip">
-        الاسم والهوية البصرية (الترايدنت) والكود والتصميم للمنتج <b style="color:var(--muted);font-weight:600">Lucy936 by Elyon — for Instinct</b>
+      <div class="ipcard">
+        <h3>حقوق الملكية الفكرية</h3>
+        <p>الاسم والهوية البصرية (الترايدنت) والكود والتصميم للمنتج <b style="color:var(--muted);font-weight:600">Lucy936 by Elyon — for Instinct</b>
         ملك Girgis Elyon ولوسي، وحقوق الملكية الفكرية دائمة ومش بتتشال من أي نسخة من الكود ولا من أي نشر للوحة.
-        سطر الكريدت في الفوتر جزء من العمل نفسه. الكود بيتقدّم زي ما هو من غير أي ضمان، واللي بينشره مسؤول عن تأمين لوحته وعن البيانات اللي بيحطها فيها.
-      </p>
-      <p class="repolink"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></p>
+        سطر الكريدت في الفوتر جزء من العمل نفسه. الكود بيتقدّم زي ما هو من غير أي ضمان، واللي بينشره مسؤول عن تأمين لوحته وعن البيانات اللي بيحطها فيها.</p>
+        <p class="repolink"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></p>
+      </div>
     </div>
   </footer>
 </div>
@@ -519,6 +546,16 @@
       </div>
     </section>
 
+
+
+    <section id="cta-en">
+      <div class="wrap">
+        <div class="ctacard">
+          <p class="line">Want something like this for your business?</p>
+          <a class="btn btn-wa" href="https://wa.me/201024031658" target="_blank" rel="noopener">Message me on WhatsApp</a>
+        </div>
+      </div>
+    </section>
 
     <section id="promptsec-en">
       <div class="wrap">
@@ -662,13 +699,14 @@ Do not ask me anything except in these cases: if you need permission for a step 
         </div>
         <img src="trident.png" alt="" width="14" height="26">
       </div>
-      <p class="ip">
-        "Lucy936 by Elyon — for Instinct": the name, the visual identity (the trident), the code and the design belong to
+      <div class="ipcard">
+        <h3>Intellectual property</h3>
+        <p>"Lucy936 by Elyon — for Instinct": the name, the visual identity (the trident), the code and the design belong to
         Girgis Elyon and Lucy. The intellectual-property notice is permanent and must not be removed from any copy of the code
         or any deployment of the board. The credit line in the footer is part of the work itself. The code is provided as is,
-        without warranty, and whoever deploys it is responsible for securing their board and the data they put in it.
-      </p>
-      <p class="repolink"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></p>
+        without warranty, and whoever deploys it is responsible for securing their board and the data they put in it.</p>
+        <p class="repolink"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></p>
+      </div>
     </div>
   </footer>
 </div>
