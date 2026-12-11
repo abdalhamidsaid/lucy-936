@@ -87,6 +87,8 @@
     font-size:15px;font-weight:600;border:1px solid transparent;transition:transform .12s ease, background .15s ease;
   }
   .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  button.btn{font:inherit;cursor:pointer;appearance:none}
+  button.btn.ok{filter:brightness(1.08)}
   .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a1405}
   .btn-ghost{border-color:var(--line-2);color:var(--gold-2);background:rgba(212,175,55,.04)}
   .facts{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;color:var(--muted-2);font-size:13px;margin-top:6px}
@@ -235,8 +237,9 @@
         وبتشتغل على حسابك إنت. إنستنكت بتاعتك هي اللي بتفكر وتنفّذ، واللوحة شباك عليها.
       </p>
       <div class="cta">
-        <a class="btn btn-gold" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">الكود على GitHub</a>
+        <button type="button" class="btn btn-gold" data-target="prompt-ar" data-label="انسخ الكود لـ Instinct بتاعك" data-done="اتنسخ ✓" onclick="copyPrompt(this)">انسخ الكود لـ Instinct بتاعك</button>
         <a class="btn btn-ghost" href="#install">خطوات التركيب</a>
+        <a class="btn btn-ghost" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">الكود على GitHub</a>
       </div>
       <div class="facts">
         <span>مجانية ومفتوحة</span>
@@ -498,8 +501,9 @@
         running on your own account. Your Instinct does the thinking and the work; the board is the window on it.
       </p>
       <div class="cta">
-        <a class="btn btn-gold" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">Code on GitHub</a>
+        <button type="button" class="btn btn-gold" data-target="prompt-en" data-label="Copy the code for your Instinct" data-done="Copied ✓" onclick="copyPrompt(this)">Copy the code for your Instinct</button>
         <a class="btn btn-ghost" href="#install-en">How to install</a>
+        <a class="btn btn-ghost" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">Code on GitHub</a>
       </div>
       <div class="facts">
         <span>Free and open</span>
@@ -736,6 +740,18 @@ Do not ask me anything except in these cases: if you need permission for a step 
     document.body.removeChild(ta);
     return ok;
   }
+  function selectPrompt(el){
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {
+      if (el.scrollIntoView) el.scrollIntoView();
+    }
+  }
   function copyPrompt(btn){
     var el = document.getElementById(btn.getAttribute('data-target'));
     if (!el) return;
@@ -743,11 +759,15 @@ Do not ask me anything except in these cases: if you need permission for a step 
     var label = btn.getAttribute('data-label') || btn.textContent;
     var done = btn.getAttribute('data-done') || 'Copied';
     function finish(ok){
-      btn.textContent = ok ? done : label;
-      if (ok) {
-        btn.classList.add('ok');
-        setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = label; }, 2200);
+      if (!ok) {
+        // a browser that refuses the clipboard still gets the text in front of the reader, selected
+        btn.textContent = label;
+        selectPrompt(el);
+        return;
       }
+      btn.textContent = done;
+      btn.classList.add('ok');
+      setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = label; }, 2000);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ finish(legacyCopy(text)); });
