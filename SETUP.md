@@ -80,6 +80,13 @@ curl -s -o /dev/null -w '%{http_code}\n' https://<your-board>.vercel.app/api/sta
 curl -s https://<your-board>.vercel.app/api/health   # لازم ok:true و storage مطابق للي ظبطته
 ```
 
+## 4.b وضع الديمو (اختياري)
+
+لو عايز تعرض اللوحة للناس من غير ما حد يكتب فيها: حط `DEMO_MODE=true` و
+`DEMO_PASSWORD` (كلمة سر منشورة) و`DEMO_OWNER` لو حابب. ساعتها كل كتابة بترجع
+403، والويزارد مقفول، وبانر ثابت فوق. البيانات بترجع لنسخة `demo/seed.json`
+بـ`node scripts/seed-demo.mjs` أو `/api/cron/demo-reset`. التفاصيل في `UPDATE.md`.
+
 ## 5. الربط بإنستنكت
 
 - المفتاح `LUCY_API_KEY` هو اللي بتستخدمه إنستنكت في الهيدر `x-api-key`.

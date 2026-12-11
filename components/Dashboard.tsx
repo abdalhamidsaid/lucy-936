@@ -105,7 +105,7 @@ function WhyPanel({
   );
 }
 
-export default function Dashboard({ owner }: { owner: string }) {
+export default function Dashboard({ owner, demo = false }: { owner: string; demo?: boolean }) {
   const [board, setBoard] = useState<Board | null>(null);
   const [loadErr, setLoadErr] = useState(false);
   const [save, setSave] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
@@ -620,7 +620,8 @@ export default function Dashboard({ owner }: { owner: string }) {
   // the system cards keep their own cards in the column; this is only a second door
   const instruments: Array<{ id: PlanetId | 'settings'; name: string; glyph: string }> = [
     ...PLANETS.filter((p) => ['governance', 'agents', 'providers', 'tools', 'accounts', 'devices'].includes(p.id)),
-    { id: 'settings', name: 'الإعدادات', glyph: '⚙' },
+    // الديمو مالوش إعدادات: اللي فاضل هو الخروج.
+    ...(demo ? [] : [{ id: 'settings' as const, name: 'الإعدادات', glyph: '⚙' }]),
   ];
   // every Drive file the board knows, with the project that owns it (empty when none does)
   const fileIndex = (() => {
@@ -1221,15 +1222,17 @@ export default function Dashboard({ owner }: { owner: string }) {
               </button>
             );
           })}
-          <button
-            className={`railcard glass${view === 'settings' ? ' on' : ''}`}
-            onClick={() => setView('settings')}
-            aria-current={view === 'settings' ? 'page' : undefined}
-            title="الإعدادات"
-          >
-            <span className="rc-top"><span className="rc-glyph">⚙</span><span className="rc-name">الإعدادات</span></span>
-            <span className="rc-stat">الذاكرة والملفات والحساب</span>
-          </button>
+          {!demo && (
+            <button
+              className={`railcard glass${view === 'settings' ? ' on' : ''}`}
+              onClick={() => setView('settings')}
+              aria-current={view === 'settings' ? 'page' : undefined}
+              title="الإعدادات"
+            >
+              <span className="rc-top"><span className="rc-glyph">⚙</span><span className="rc-name">الإعدادات</span></span>
+              <span className="rc-stat">الذاكرة والملفات والحساب</span>
+            </button>
+          )}
           <div className="rail-foot">
             <img className="foot-mark" src="/brand/trident.png" alt="" width={14} height={27} />
             <span>{creditLine(owner)}</span>

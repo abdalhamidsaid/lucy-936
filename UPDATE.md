@@ -89,6 +89,39 @@ tag v1.1.1 على الريبو الأصلي
 - **الإصدارات**: `APP_VERSION` في كل نسخة لازم يتطابق مع التاج المنشور، وإلا
   اللوحة هتفضل تحاول تحديث نفسها.
 
+## وضع الديمو وإعادة تصفيره
+
+`DEMO_MODE=true` بيخلي اللوحة للعرض بس (شوف README). البيانات بترجع لنسخة ثابتة
+في `demo/seed.json` عن طريق:
+
+```bash
+node scripts/seed-demo.mjs --url https://<board> --secret <CRON_SECRET>
+```
+
+أو `POST /api/cron/demo-reset` بنفس الهيدر. المسار محمي بالـ`CRON_SECRET` وشغال
+في وضع الديمو بس، وبيحط كلمة السر المنشورة (`DEMO_PASSWORD`) لو لسه مش هي هي.
+
+**الكرون اليومي:** خطة Vercel المجانية بتسمح بكرونين لكل مشروع، والاتنين
+مستخدمين هنا (`/api/cron/files` و`/api/release/apply`). فإعادة التصفير اليومية
+بتتظبط من برّه — أي مجدول بينادي المسار ده بهيدر `Authorization: Bearer <CRON_SECRET>`
+مرة كل يوم. مثال GitHub Actions (حطه في `.github/workflows/` في ريبو لوحتك،
+وسجّل `DEMO_RESET_URL` و`DEMO_RESET_SECRET` في أسرار الريبو):
+
+```yaml
+on:
+  schedule: [{ cron: '30 3 * * *' }]
+  workflow_dispatch:
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -X POST -H "Authorization: Bearer ${{ secrets.DEMO_RESET_SECRET }}" \
+            "${{ secrets.DEMO_RESET_URL }}/api/cron/demo-reset"
+```
+
+أو `node scripts/seed-demo.mjs` من أي جهاز.
+
 ## عدّاد التركيبات
 
 - كل لوحة جديدة بتبعت إشارة تركيب واحدة عند الإعداد: `POST <ADOPT_ENDPOINT>/api/adopt`

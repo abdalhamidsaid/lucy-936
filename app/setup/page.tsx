@@ -1,9 +1,13 @@
+import { redirect } from 'next/navigation';
 import { getAuth } from '@/lib/auth';
+import { demoMode } from '@/lib/demo';
 import SetupWizard from '@/components/SetupWizard';
 
 export const dynamic = 'force-dynamic';
 
 export default async function SetupPage() {
+  // الديمو مالوش ويزارد: أي حد يفتح /setup بيروح على الدخول.
+  if (demoMode()) redirect('/login');
   if (await getAuth()) {
     return (
       <div className="login-wrap">

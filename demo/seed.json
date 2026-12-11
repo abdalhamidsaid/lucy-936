@@ -1,0 +1,131 @@
+{
+  "version": 4,
+  "updatedAt": "2026-12-11T17:31:24.700Z",
+  "projects": [
+    {
+      "id": "welcome",
+      "name": {
+        "v": "ابدأ من هنا",
+        "src": "sync"
+      },
+      "goal": {
+        "v": "مشروع مثال — امسحه وحط مشاريعك الحقيقية",
+        "src": "sync"
+      },
+      "owner": {
+        "v": "لوسي",
+        "src": "sync"
+      },
+      "status": {
+        "v": "in_progress",
+        "src": "sync"
+      },
+      "note": {
+        "v": "ده مشروع تجريبي بيوريك الشكل بس. مفيش فيه أي بيانات حقيقية.",
+        "src": "sync"
+      },
+      "kind": "active",
+      "files": [],
+      "steps": [
+        {
+          "id": "st-example",
+          "name": {
+            "v": "خطوة مثال",
+            "src": "sync"
+          },
+          "status": {
+            "v": "in_progress",
+            "src": "sync"
+          },
+          "owner": {
+            "v": "لوسي",
+            "src": "sync"
+          },
+          "nextCheck": {
+            "v": "",
+            "src": "sync"
+          },
+          "note": {
+            "v": "كل خطوة جواها تاسكات، وكل تاسك ليه مسؤول وتاريخ.",
+            "src": "sync"
+          },
+          "tasks": [
+            {
+              "id": "t-example-1",
+              "title": {
+                "v": "تاسك شغال عليه لوسي",
+                "src": "sync"
+              },
+              "status": {
+                "v": "in_progress",
+                "src": "sync"
+              },
+              "owner": {
+                "v": "لوسي",
+                "src": "sync"
+              },
+              "due": {
+                "v": "",
+                "src": "sync"
+              },
+              "note": {
+                "v": "",
+                "src": "sync"
+              }
+            },
+            {
+              "id": "t-example-2",
+              "title": {
+                "v": "تاسك مستني منك انت",
+                "src": "sync"
+              },
+              "status": {
+                "v": "waiting",
+                "src": "sync"
+              },
+              "owner": {
+                "v": "صاحب اللوحة",
+                "src": "sync"
+              },
+              "due": {
+                "v": "",
+                "src": "sync"
+              },
+              "note": {
+                "v": "",
+                "src": "sync"
+              }
+            },
+            {
+              "id": "t-example-3",
+              "title": {
+                "v": "تاسك خلص",
+                "src": "sync"
+              },
+              "status": {
+                "v": "done",
+                "src": "sync"
+              },
+              "owner": {
+                "v": "لوسي",
+                "src": "sync"
+              },
+              "due": {
+                "v": "",
+                "src": "sync"
+              },
+              "note": {
+                "v": "",
+                "src": "sync"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "memories": [],
+  "settings": {
+    "hiddenKinds": []
+  }
+}

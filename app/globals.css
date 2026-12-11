@@ -627,7 +627,8 @@ input[type='date'].g-input[data-empty='true'] { color: var(--muted-2); }
 }
 .login-card input::placeholder { color: #b6a6bb; }
 .login-card input:focus { border-color: rgba(180, 142, 201, 0.7); }
-.login-card button[type='submit'] {
+.login-card button[type='submit'],
+.login-card button.primary {
   margin-top: var(--s2);
   background: #e3b34c;
   color: #17101f;
@@ -638,8 +639,56 @@ input[type='date'].g-input[data-empty='true'] { color: var(--muted-2); }
   cursor: pointer;
   transition: filter var(--t);
 }
-.login-card button[type='submit']:hover { filter: brightness(1.06); }
-.login-card button[type='submit']:disabled { opacity: 0.62; cursor: default; }
+.login-card button[type='submit']:hover,
+.login-card button.primary:hover { filter: brightness(1.06); }
+.login-card button[type='submit']:disabled,
+.login-card button.primary:disabled { opacity: 0.62; cursor: default; }
+
+/* برومبت الربط في آخر خطوة من الويزارد */
+.login-bar .connect-box {
+  flex: 1 1 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--s3);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+.login-bar .connect-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+.login-bar .connect-copy {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 5px 12px;
+  background: #e3b34c;
+  color: #17101f;
+  border: 1px solid rgba(227, 179, 76, 0.85);
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.login-bar .connect-body {
+  margin: 0;
+  padding: 10px 12px;
+  max-height: 180px;
+  overflow: auto;
+  font-size: 11px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #d9cfe0;
+  text-align: start;
+}
+.login-bar .connect-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
 
 /* the login as one wide glass band docked at the bottom of the screen */
 .login-bar {
@@ -663,6 +712,21 @@ input[type='date'].g-input[data-empty='true'] { color: var(--muted-2); }
 .login-bar button[type='submit'] { flex: 0 0 auto; margin: 0; padding: 9px var(--s6); }
 .login-bar .welcome-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 9px var(--s4); }
 .login-bar .login-foot { flex: 0 0 auto; white-space: nowrap; }
+/* وضع الديمو: شريط ثابت فوق كل الصفحات */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  padding: 7px 16px;
+  background: #c9a227;
+  color: #1a1013;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+:root[data-theme='light'] .demo-banner { background: #b98d12; color: #fff8e6; }
+
 .login-bar .setup-warn {
   flex: 1 1 100%;
   margin: 0;

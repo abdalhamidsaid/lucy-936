@@ -4,6 +4,7 @@ import { IBM_Plex_Sans_Arabic } from 'next/font/google';
 import EdgeFade from '../components/EdgeFade';
 import { BOARD_TZ, boardTitle } from '@/lib/board-config';
 import { getOwnerName } from '@/lib/owner';
+import { DEMO_BANNER, demoMode } from '@/lib/demo';
 
 const arabic = IBM_Plex_Sans_Arabic({
   subsets: ['arabic', 'latin'],
@@ -43,6 +44,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ar" dir="rtl" className={arabic.variable}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+        {demoMode() && (
+          <div className="demo-banner" role="status">
+            {DEMO_BANNER}
+          </div>
+        )}
         {children}
         <EdgeFade />
       </body>

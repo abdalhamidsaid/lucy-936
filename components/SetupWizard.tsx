@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import LoginAtom from './LoginAtom';
 import { BOARD_NAME } from '@/lib/board-config';
 
@@ -18,6 +18,11 @@ export default function SetupWizard({ recoveryConfigured = true }: { recoveryCon
   const [busy, setBusy] = useState(false);
   // إشارة التركيب: الخيار بيتعرض قبل ما الإعداد يخلص، والافتراضي إنها تتبعت.
   const [sendInstall, setSendInstall] = useState(true);
+  const [copied, setCopied] = useState(false);
+  const [origin, setOrigin] = useState('');
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   const cleanOwner = owner.trim();
 
@@ -62,6 +67,53 @@ export default function SetupWizard({ recoveryConfigured = true }: { recoveryCon
       setErr('مش عارفة أوصل للسيرفر.');
     } finally {
       setBusy(false);
+    }
+  }
+
+  /**
+   * برومبت الربط: بيتولّد هنا في المتصفح، وفيه عنوان اللوحة اللي اتفتحت منه
+   * واسم صاحبها. مهمته ربط اللوحة بإنستنكت صاحبها — مش نشرها تاني، هي منشورة
+   * خلاص ومحمية بكلمة سر.
+   */
+  const connectPrompt = useMemo(
+    () =>
+      [
+        `مهمة: اربط لوحة «${BOARD_NAME}» اللي عملتها بيك، واشتغل عليها من دلوقتي.`,
+        '',
+        `اللوحة: ${origin || '…'}`,
+        `صاحب اللوحة: ${cleanOwner || '…'}`,
+        'اللوحة منشورة وشغالة ومحمية بكلمة سر — مش محتاج تنشرها تاني ولا تعيد الإعداد.',
+        '',
+        `1) افتح ${origin || '…'} وتأكد إنها بترد (صفحة الدخول). لو محتاج تدخل، اطلب مني كلمة السر.`,
+        '2) مفتاح الاتصال: LUCY_API_KEY في متغيرات مشروع Vercel بتاع اللوحة، وبيتبعت في هيدر x-api-key.',
+        `3) اقرا اللوحة: GET ${origin || '…'}/api/sync بالمفتاح (أو GET /api/state بعد الدخول).`,
+        `4) ابعت شغلك: POST ${origin || '…'}/api/sync بالمفتاح، بالشكل ده:`,
+        '   {"projects":[{"id":"proj-1","name":"...","goal":"...","owner":"لوسي","status":"active",',
+        '     "steps":[{"id":"st-1","name":"...","status":"in_progress","owner":"لوسي",',
+        '       "tasks":[{"id":"t-1","title":"...","status":"in_progress","owner":"لوسي"}]}]}]}',
+        `5) المصاريف: POST ${origin || '…'}/api/expenses/ingest بمفتاح EXPENSES_API_KEY.`,
+        '6) المسارات والمفاتيح كلها موصوفة في lib/surface.ts و EXPENSES-API.md في ريبو اللوحة.',
+        '7) سجّل عندك عنوان اللوحة والمفتاح، وقوللي لما تخلص.',
+      ].join('\n'),
+    [origin, cleanOwner],
+  );
+
+  async function copyConnect() {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(connectPrompt);
+      } else {
+        const area = document.createElement('textarea');
+        area.value = connectPrompt;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+      }
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setErr('النسخ مش شغال في المتصفح ده — علّم النص وانسخه بإيدك.');
     }
   }
 
@@ -162,15 +214,26 @@ export default function SetupWizard({ recoveryConfigured = true }: { recoveryCon
         {step === 3 && (
           <>
             <p>
-              اللوحة جاهزة يا {cleanOwner}. الخطوة الجاية إنك تربطها بإنستنكت بتاعتك بالبرومبت اللي في صفحة
-              الإعداد (SETUP-PROMPT-ar.md في الريبو).
+              اللوحة جاهزة يا {cleanOwner}. باقي خطوة واحدة: اربطها بإنستنكت بتاعتك — البرومبت تحت
+              جاهز، وفيه عنوان لوحتك واسمك، انسخه وابعته في شات إنستنكت.
             </p>
+            <div className="connect-box">
+              <div className="connect-head">
+                <span>برومبت الربط — انسخه وابعته لإنستنكت بتاعتك</span>
+                <button type="button" className="connect-copy" onClick={copyConnect}>
+                  {copied ? 'اتنسخ ✓' : 'انسخ'}
+                </button>
+              </div>
+              <pre className="connect-body">
+                <code>{connectPrompt}</code>
+              </pre>
+            </div>
             <p className="hint">
               {sendInstall
                 ? 'إشارة التركيب ماشية: هتتبعت مرة واحدة، رقم النسخة بس.'
                 : 'إشارة التركيب مقفولة — مفيش أي حاجة هتتبعت.'}
             </p>
-            <button type="button" onClick={() => (window.location.href = '/')}>
+            <button type="button" className="primary" onClick={() => (window.location.href = '/')}>
               افتح اللوحة
             </button>
           </>
