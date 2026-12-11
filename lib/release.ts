@@ -16,9 +16,13 @@ export const UPSTREAM = {
 
 /**
  * عدّاد التبني: عنوان بيتبعتله إشارة واحدة مجهولة أول ما اللوحة تتعمل.
- * فاضي = الإشارة مقفولة. مفيش أي بيانات شخصية بتتبعت — نسخة الكود بس.
+ * الافتراضي هو اللوحة الأصلية (قرار صاحب المنتج إن العداد عليها).
+ * حط ADOPT_ENDPOINT فاضي في البيئة لو مش عايز الإشارة دي خالص.
+ * مفيش أي بيانات شخصية بتتبعت — رقم النسخة بس.
  */
-export const ADOPT_ENDPOINT = (process.env.ADOPT_ENDPOINT || '').replace(/\/+$/, '');
+export const ADOPT_ENDPOINT = (
+  process.env.ADOPT_ENDPOINT ?? 'https://lucy-board.vercel.app'
+).replace(/\/+$/, '');
 
 /** -1 / 0 / 1 — مقارنة نسخ على شكل 1.2.3 */
 export function compareVersions(a: string, b: string): number {
