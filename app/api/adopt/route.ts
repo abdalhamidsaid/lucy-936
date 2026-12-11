@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { readBlob, writeBlob } from '@/lib/store';
-import { mongoMode } from '@/lib/store-mongo';
+import { mongoMode, readAdoptions } from '@/lib/store-mongo';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,7 +45,16 @@ export async function POST(req: Request) {
   }
 }
 
+/** نفس المخزن اللي العدّاد بيكتب فيه: Mongo لو شغال، وإلا Blob/ملف. */
 export async function GET() {
-  const cur: any = (await readBlob<any>(KEY).catch(() => null)) || { n: 0, versions: {} };
-  return NextResponse.json({ n: Number(cur.n || 0), versions: cur.versions || {} });
+  try {
+    if (mongoMode()) {
+      const cur = await readAdoptions();
+      return NextResponse.json({ n: cur.n, versions: cur.versions }, { headers: { 'cache-control': 'no-store' } });
+    }
+    const cur: any = (await readBlob<any>(KEY).catch(() => null)) || { n: 0, versions: {} };
+    return NextResponse.json({ n: Number(cur.n || 0), versions: cur.versions || {} });
+  } catch {
+    return NextResponse.json({ n: 0, versions: {} });
+  }
 }

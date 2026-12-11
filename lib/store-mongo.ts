@@ -100,3 +100,9 @@ export async function incrAdoption(version: string): Promise<number> {
   const doc: any = (res as any)?.value ?? res;
   return Number(doc?.n || 1);
 }
+
+export async function readAdoptions(): Promise<{ n: number; versions: Record<string, number> }> {
+  const c = await coll();
+  const doc: any = await c.findOne({ _id: 'adoptions' } as any);
+  return { n: Number(doc?.n || 0), versions: (doc?.versions || {}) as Record<string, number> };
+}
