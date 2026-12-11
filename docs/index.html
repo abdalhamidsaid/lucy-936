@@ -142,11 +142,36 @@
   .note p{margin:0 0 8px}
   .note p:last-child{margin:0}
 
+
+  /* prompt section */
+  .promptbox{border:1px solid var(--line-2);border-radius:var(--radius);background:rgba(212,175,55,.05);overflow:hidden;margin-top:6px}
+  .promptbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(212,175,55,.07)}
+  .promptbar .tag{color:var(--gold);font-size:12px;letter-spacing:.5px;direction:ltr;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .copybtn{border:1px solid var(--line-2);background:transparent;color:var(--gold-2);font-family:inherit;font-size:13px;padding:7px 16px;border-radius:999px;cursor:pointer;transition:background .15s ease,color .15s ease}
+  .copybtn:hover{background:rgba(212,175,55,.14)}
+  .copybtn.ok{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a1405;border-color:transparent}
+  pre.prompt{margin:0;max-height:430px;overflow:auto;padding:18px 20px;background:#060608;color:#ddd7c9;font-size:12.8px;line-height:1.9;white-space:pre;unicode-bidi:plaintext}
+  pre.prompt code{background:none;border:0;border-radius:0;padding:0;color:inherit;font-size:inherit;display:block;direction:inherit;text-align:inherit;unicode-bidi:inherit;white-space:inherit;font-family:inherit}
+  pre.prompt.ar{direction:rtl;text-align:right}
+  pre.prompt.en{direction:ltr;text-align:left}
+  .promptnote{display:grid;gap:6px;margin-top:14px;color:var(--muted);font-size:14.5px}
+  .promptnote p{margin:0}
+  @media (max-width:600px){
+    pre.prompt{max-height:360px;padding:14px;font-size:12.5px;line-height:1.8}
+    .promptbar{padding:9px 12px}
+  }
+
   footer{border-top:1px solid rgba(212,175,55,.12);padding:36px 0 44px;color:var(--muted-2);font-size:13px}
   .foot{display:flex;gap:22px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
   .foot .credit{color:var(--muted);font-size:13.5px}
   .foot img{height:26px;width:auto;opacity:.55}
   .ip{margin-top:18px;max-width:860px;line-height:1.8}
+  .role{color:var(--muted-2);font-size:11.5px;line-height:1.8;margin-top:6px;max-width:660px;direction:ltr;text-align:right}
+  #en .role{text-align:left}
+  .flinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+  .flinks a{color:var(--gold-2);border-bottom:1px solid rgba(212,175,55,.35);padding-bottom:1px}
+  .flinks a:hover{text-decoration:none;border-bottom-color:var(--gold-2)}
+  .repolink{margin-top:14px;font-size:13px}
   [hidden]{display:none!important}
 
   @media (max-width:860px){
@@ -245,9 +270,125 @@
       </div>
     </section>
 
+
+    <section id="prompt">
+      <div class="wrap">
+        <h2>الصق ده في Instinct بتاعك وهو هيعمل الباقي</h2>
+        <p class="sub">ده الطريق الأساسي. البرومبت بيغطي النشر والتأمين والربط، وبيشتغل مع أي إنستنكت. انسخه كله وابعته في الشات.</p>
+        <div class="promptbox">
+          <div class="promptbar">
+            <span class="tag">SETUP-PROMPT</span>
+            <button class="copybtn" type="button" data-target="prompt-ar" data-label="انسخ" data-done="اتنسخ ✓" onclick="copyPrompt(this)">انسخ</button>
+          </div>
+          <pre class="prompt ar" id="prompt-ar"><code>مهمة: انشر لوحة «لوسي 936» على حسابي أنا، وأمّنها، وأربطها بيك.
+المنتج: Lucy936 by Elyon — for Instinct
+الريبو: https://github.com/girgiselyon-ai/lucy-936
+
+قواعد ثابتة قبل أي خطوة:
+- كل كلمة سر وكل مفتاح بتتولد عندك عشوائي (32 بايت على الأقل).
+- الأسرار بتتحفظ في الـvault بتاعي، وبتتحط في متغيرات البيئة على Vercel بس.
+- ممنوع تكتب أي سر في الشات، ولا في الريبو، ولا في التقرير، ولا في أي ملف.
+- ممنوع تطلب مني كلمة سر أو مفتاح. لو محتاج إذن على حاجة، اطلب الإذن بس.
+- كل حاجة تتعمل على حساباتي أنا (GitHub وMongoDB وVercel)، مش على حسابك.
+- الريبو الأصلي بيتقرا بس. اشتغل على نسختي أنا.
+- سيب ملف LICENSE وسطر الكريدت في الفوتر زي ما هما بالحرف.
+- لو خطوة فشلت، جرّب حل تاني بنفسك. لو وقفت خالص، قول السبب بالظبط.
+
+الخطوات بالترتيب:
+
+1) الريبو
+   - اعمل fork للريبو في حسابي، أو clone وارفع نسخة باسم lucy-936-&lt;اسمي&gt;.
+   - خليها public لو مش فيها أي سر (وهي مش فيها)، والفرع الرئيسي main.
+
+2) التخصيص — board.config.json في جذر الريبو
+   - الملف ده مكان التخصيص الوحيد، وبرّه المسارات اللي التحديث بيكتب فوقها.
+   - boardName: اسم اللوحة (الافتراضي «لوسي 936»).
+   - timezone: منطقتي الزمنية بصيغة IANA، زي Africa/Cairo.
+   - owner: سيبه فاضي. اسمي بيتحفظ من الويزارد وقت أول تشغيل.
+   - الاسم الرسمي للمنتج والكريدي مش تخصيص، وممنوع تغييرهم.
+
+3) قاعدة البيانات
+   - اعمل حساب MongoDB Atlas مجاني (خطة M0) لو مش عندي، أو استخدم حسابي.
+   - اعمل cluster في أقرب منطقة ليّا، ويوزر داتابيز بكلمة سر عشوائية قوية.
+   - Network Access: اسمح بالدخول من أي مكان (0.0.0.0/0)، لأن Vercel مش بيدّي IP ثابت.
+   - سمّي الداتابيز lucy_board، وهات رابط الاتصال الكامل mongodb+srv://...
+
+4) المتغيرات
+   - ولّد عشوائي: LUCY_API_KEY وREFRESH_API_KEY وEXPENSES_API_KEY وCRON_SECRET.
+   - كل واحد 32 بايت hex، ومختلف عن التاني.
+   - حط على Vercel: MONGODB_URI وMONGODB_DB=lucy_board والمفاتيح الأربعة.
+   - SITE_URL بيتحط بعد أول نشر (خطوة 5).
+   - DEPLOY_HOOK_URL بيتحط بعد ما تعمله (خطوة 7).
+   - RECOVERY_CODE اختياري. BOARD_OWNER مش محتاجه لو الويزارد هيسألني اسمي.
+
+5) النشر
+   - اعمل مشروع Vercel جديد من ريبوي، Framework: Next.js، من غير إعداد خاص.
+   - Deploy، وبعد ما يخلص حط الرابط النهائي في SITE_URL وأعد النشر.
+
+6) أول دخول وكلمة السر
+   - افتح &lt;رابط اللوحة&gt;/setup.
+   - اكتب اسمي زي ما هو، ده اللي هيظهر على اللوحة: «لوسي 936 — بتاعت &lt;اسمي&gt;».
+   - بعدها كلمة سر قوية جدًا (24 حرف عشوائي على الأقل) تولّدها انت.
+   - في نفس الخطوة فيه خيار عدّاد التركيبات: لوحتي بتبعت إشارة واحدة أول الإعداد،
+     ومعاها رقم النسخة بس. مفيش اسم ولا إيميل ولا لينك ولا أي بيانات.
+   - قوللي إن الخيار ده موجود واسألني أشيل العلامة ولا لأ، وما تبعتش حاجة قبل ما أقرر.
+   - لو مش قادر تكتب في الصفحة بنفسك، ابعتلي الرابط وكلمة السر بلينك الـvault.
+   - بعد الدخول، اتأكد إن عنوان المتصفح بقى «لوسي 936 — بتاعت &lt;اسمي&gt;».
+
+7) التحديث من الإصدارات
+   - التحديثات بتيجي من Releases الريبو الأصلي، مش من push عندي.
+   - اعمل Deploy Hook من Vercel (Settings ثم Git ثم Deploy Hooks) للفرع main.
+   - حط رابطه في DEPLOY_HOOK_URL، واتأكد إن CRON_SECRET موجود.
+   - CRON_SECRET بيحمي /api/release/check و /api/release/apply.
+   - اللوحة بتقرا آخر Release، وبتاخد نسخة احتياطية من بياناتها قبل أي تطبيق.
+   - بعدين بتنادي الـDeploy Hook، والكود الجديد بينزل في البناء الجديد.
+   - prebuild بينزّل tarball الإصدار، فمفيش مفتاح GitHub مطلوب على السيرفر.
+   - جرّب: /api/health يرجّع النسخة الشغالة.
+   - وجرّب /api/release/check (بـCRON_SECRET) يرجّع updateAvailable=false
+     طول ما أنا على آخر إصدار.
+   - قوللي في التقرير إزاي أعمل rollback لو إصدار جديد كسر حاجة.
+
+8) التأمين — اتأكد بنفسك، متفترضش
+   - الهيدرز على كل الصفحات: X-Robots-Tag: noindex و X-Frame-Options: DENY
+     و X-Content-Type-Options: nosniff و Referrer-Policy: no-referrer.
+   - https://&lt;اللوحة&gt;/robots.txt بيقول Disallow: /.
+   - https://&lt;اللوحة&gt;/api/state من غير كوكي بيرجع 401.
+   - https://&lt;اللوحة&gt;/api/sync من غير مفتاح بيرجع 401.
+   - الصفحة الرئيسية من غير تسجيل دخول بتحوّل على /login.
+   - دور في كل ملفات الريبو على MONGODB_URI و API_KEY و password و mongodb+srv.
+   - لازم تلاقي أسماء بس، مفيش أي قيم.
+
+9) الربط بيك
+   - خزّن عندك عنوان اللوحة والمفتاح LUCY_API_KEY.
+   - ابعت POST /api/sync بالمفتاح في هيدر x-api-key، ومعاه مشروع تجريبي واحد.
+   - لازم يرجع ok:true. افتح اللوحة وشوف المشروع ظهر، وبعدها امسحه.
+   - اتأكد إن GET /api/state (بعد الدخول) بيرجع نفس المشروع.
+
+10) التقرير النهائي — ابعته ليّا في الشات
+   - رابط اللوحة، ورابط الريبو، واسم الداتابيز ومنطقتها.
+   - أسماء المتغيرات اللي اتحطت، الأسماء بس من غير أي قيم.
+   - إيه اللي في board.config.json دلوقتي.
+   - نتيجة كل بند في خطوة التأمين: نجح ولا لأ، والدليل (كود الاستجابة أو السطر).
+   - نتيجة اختبار المزامنة، ونتيجة /api/health و /api/release/check.
+   - تقييم أمان صريح: إيه اللي جامد، وإيه اللي ناقص فعلًا، و3 تحسينات بالأهم.
+   - لو حاجة مش قادر تتأكد منها، قول إنها مش متأكد منها بدل ما تفترض.
+
+متسألنيش أي سؤال غير في الحالات دي:
+- لو محتاج إذن على خطوة بتتصرف فيها بفلوس.
+- لو حساب من حساباتي محتاج كود بيوصل على تليفوني.
+- لو خيار عدّاد التركيبات محتاج قراري.
+- لو لقيت في الريبو حاجة بتخص حد تاني ولازم تتشال.</code></pre>
+        </div>
+        <div class="promptnote">
+          <p>الإنستنكت هتفتح حساب Vercel وحساب MongoDB باسمك إنت، وتربطهم باللوحة، وتحط المفاتيح في متغيرات البيئة على حسابك.</p>
+          <p>وهتسألك بس لما تحتاج حاجة منك: إذن على خطوة بتتصرف فيها بفلوس، أو كود بيوصل على تليفونك، أو قرار عدّاد التركيبات.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="install">
       <div class="wrap">
-        <h2>التركيب في 3 خطوات</h2>
+        <h2>أو اعملها بإيدك</h2>
         <p class="sub">كل اللي محتاجه: حساب GitHub، وحساب Vercel، وداتابيز MongoDB مجانية.</p>
         <ol class="steps">
           <li>
@@ -286,7 +427,11 @@
       <div class="foot">
         <div>
           <div class="credit">Girgis Elyon — صاحب الفكرة والتصميم مع لوسي</div>
-          <div style="margin-top:6px"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></div>
+          <div class="role">Creator of DCMS Pro | Digital Solutions Director | AI Solutions Architect | SaaS Product Architect | Full Stack Developer | Marketing Strategist | Business Automation Expert | Tech that solves real problems.</div>
+          <div class="flinks">
+            <a href="https://wa.me/201024031658" target="_blank" rel="noopener">عايز حاجة زي دي لشغلك؟ كلمني</a>
+            <a href="https://www.linkedin.com/in/girgisageeb/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
         </div>
         <img src="trident.png" alt="" width="14" height="26">
       </div>
@@ -295,6 +440,7 @@
         ملك Girgis Elyon ولوسي، وحقوق الملكية الفكرية دائمة ومش بتتشال من أي نسخة من الكود ولا من أي نشر للوحة.
         سطر الكريدت في الفوتر جزء من العمل نفسه. الكود بيتقدّم زي ما هو من غير أي ضمان، واللي بينشره مسؤول عن تأمين لوحته وعن البيانات اللي بيحطها فيها.
       </p>
+      <p class="repolink"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></p>
     </div>
   </footer>
 </div>
@@ -373,9 +519,103 @@
       </div>
     </section>
 
+
+    <section id="promptsec-en">
+      <div class="wrap">
+        <h2>Paste this into your Instinct and it does the rest</h2>
+        <p class="sub">This is the main route. The prompt covers the deploy, the security checks and the connection, and it works with any Instinct. Copy all of it and send it in the chat.</p>
+        <div class="promptbox">
+          <div class="promptbar">
+            <span class="tag">SETUP-PROMPT</span>
+            <button class="copybtn" type="button" data-target="prompt-en" data-label="Copy" data-done="Copied ✓" onclick="copyPrompt(this)">Copy</button>
+          </div>
+          <pre class="prompt en" id="prompt-en"><code>Task: deploy the board "Lucy 936" (product: Lucy936 by Elyon — for Instinct) on my own account, secure it, and connect it to you.
+
+Repo: https://github.com/girgiselyon-ai/lucy-936
+
+Fixed rules before any step:
+- Every password and every key is generated by you at random (at least 32 bytes). It goes into my vault, and into the Vercel environment variables only. Never write a secret in the chat, in the repo, in the report, or in any file in the project.
+- Never ask me for a password or a key. If you need my permission for something, ask for the permission only.
+- Everything runs on my own accounts (GitHub, MongoDB, Vercel), not on yours.
+- The upstream repo is read-only. Work on my own copy, and leave the LICENSE file and the footer credit exactly as they are (official name: Lucy936 by Elyon — for Instinct).
+- If a step fails, try another way yourself before coming to me. If you are fully stuck, say exactly why.
+
+Steps in order:
+
+1) The repo
+   - Fork this repo into my account, or clone it and push a new copy named lucy-936-&lt;my name&gt;.
+   - Keep it public if it holds no secret (it does not), and keep the default branch main.
+
+2) Customisation — board.config.json at the repo root
+   - This file is the only customisation point, and it sits outside the paths an update writes over, so its values survive every new release.
+   - boardName: the board name (default "لوسي 936").
+   - timezone: my timezone (IANA, e.g. Africa/Cairo).
+   - owner: leave it empty. My name is stored by the wizard on first run and is not written into the code.
+   - The official product name and the credit are not customisation: they are fixed in the code and must not be changed.
+
+3) The database
+   - Create a free MongoDB Atlas account (M0 plan) if I have none, or use my existing account.
+   - Create a cluster in the region closest to me, and a database user with a strong random password.
+   - Network Access: allow access from anywhere (0.0.0.0/0), because Vercel does not give a fixed IP.
+   - Name the database lucy_board, and get the full mongodb+srv:// connection string.
+
+4) The variables
+   - Generate at random: LUCY_API_KEY, REFRESH_API_KEY, EXPENSES_API_KEY, CRON_SECRET (each 32 bytes of hex, all different).
+   - Set on Vercel: MONGODB_URI, MONGODB_DB=lucy_board, and the four keys above.
+   - SITE_URL is set after the first deploy (step 5), and DEPLOY_HOOK_URL after you create it (step 7).
+   - RECOVERY_CODE is optional, and BOARD_OWNER is not needed if the wizard asks for my name.
+
+5) Deploy
+   - Create a new Vercel project from my repo, Framework: Next.js, with no special settings.
+   - Deploy, then take the final URL, put it in SITE_URL and redeploy.
+
+6) First sign-in and password
+   - Open &lt;board URL&gt;/setup.
+   - In the wizard: type my name exactly as it is (this is what appears on the board: "لوسي 936 — بتاعت &lt;my name&gt;"), then a very strong password (at least 24 random characters) that you generate.
+   - The same step has the install counter option: my board sends one signal on first setup, carrying the version number only — no name, no email, no link, no data of any kind. Tell me the option exists and ask me whether to clear the checkbox, and send nothing before I decide.
+   - If you cannot type in the page yourself, send me the link and the password through a vault link, and tell me to enter it myself.
+   - After signing in, confirm the browser title now reads "لوسي 936 — بتاعت &lt;my name&gt;".
+
+7) Updates from releases — updates come from the upstream repo's Releases, not from a push of mine
+   - Create a Deploy Hook in Vercel (Settings → Git → Deploy Hooks) for the main branch, and put its URL in DEPLOY_HOOK_URL.
+   - Make sure CRON_SECRET is set, because it protects /api/release/check and /api/release/apply.
+   - The board reads the latest Release, backs up its own data before applying anything, then calls the Deploy Hook. The new code arrives in the new build (prebuild downloads the release tarball), so no GitHub key is needed on the server.
+   - Test it: /api/health must return the version actually running, and /api/release/check (with CRON_SECRET) must return updateAvailable=false while I am on the latest release.
+   - Tell me in the report how to roll back if a new release breaks something.
+
+8) Security — verify it yourself, do not assume
+   - The headers are on every page: X-Robots-Tag: noindex, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: no-referrer.
+   - https://&lt;board&gt;/robots.txt says Disallow: /.
+   - https://&lt;board&gt;/api/state without a cookie returns 401.
+   - https://&lt;board&gt;/api/sync without a key returns 401.
+   - The home page without a session redirects to /login.
+   - No secret is written in the repo code: search every file for words like MONGODB_URI, API_KEY, password and mongodb+srv, and you must find names only, never values.
+
+9) Connecting to you
+   - Store on your side: the board URL, and LUCY_API_KEY.
+   - Run a real test: POST /api/sync with the key in the x-api-key header, carrying one sample project. It must return ok:true. Then open the board, see the project appear, and delete it.
+   - Confirm GET /api/state (after signing in with the password) returns the same project.
+
+10) The final report — send it to me in the chat
+   - The board URL, the repo URL, the database name and its region.
+   - The names of the variables that were set (names only, no values).
+   - What board.config.json holds now.
+   - The result of every security item: pass or fail, with the evidence (status code or line).
+   - The sync test result, and the result of /api/health and /api/release/check.
+   - A straight security assessment of this board: what is solid, what is genuinely missing, and 3 improvements in priority order. If something cannot be verified, say it is unverified instead of assuming.
+
+Do not ask me anything except in these cases: if you need permission for a step that spends money, if one of my accounts needs a sign-in code that arrives on my phone, if the install counter option needs my decision, or if you find something in the repo that belongs to someone else and has to be removed.</code></pre>
+        </div>
+        <div class="promptnote">
+          <p>Your Instinct opens the Vercel and MongoDB accounts in your own name, connects them to the board, and puts the keys in the environment variables on your account.</p>
+          <p>It comes back to you only when it needs something: permission for a step that spends money, a code that arrives on your phone, or your decision on the install counter.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="install-en">
       <div class="wrap">
-        <h2>Install in 3 steps</h2>
+        <h2>Or do it by hand</h2>
         <p class="sub">All you need is a GitHub account, a Vercel account, and a free MongoDB database.</p>
         <ol class="steps">
           <li>
@@ -414,7 +654,11 @@
       <div class="foot">
         <div>
           <div class="credit">Girgis Elyon — idea and design, with Lucy</div>
-          <div style="margin-top:6px"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></div>
+          <div class="role">Creator of DCMS Pro | Digital Solutions Director | AI Solutions Architect | SaaS Product Architect | Full Stack Developer | Marketing Strategist | Business Automation Expert | Tech that solves real problems.</div>
+          <div class="flinks">
+            <a href="https://wa.me/201024031658" target="_blank" rel="noopener">Want something like this for your business? Message me</a>
+            <a href="https://www.linkedin.com/in/girgisageeb/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
         </div>
         <img src="trident.png" alt="" width="14" height="26">
       </div>
@@ -424,11 +668,48 @@
         or any deployment of the board. The credit line in the footer is part of the work itself. The code is provided as is,
         without warranty, and whoever deploys it is responsible for securing their board and the data they put in it.
       </p>
+      <p class="repolink"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></p>
     </div>
   </footer>
 </div>
 
 <script>
+
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyPrompt(btn){
+    var el = document.getElementById(btn.getAttribute('data-target'));
+    if (!el) return;
+    var text = el.innerText;
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    var done = btn.getAttribute('data-done') || 'Copied';
+    function finish(ok){
+      btn.textContent = ok ? done : label;
+      if (ok) {
+        btn.classList.add('ok');
+        setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = label; }, 2200);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ finish(true); }, function(){ finish(legacyCopy(text)); });
+    } else {
+      finish(legacyCopy(text));
+    }
+  }
+
   function setLang(lang){
     document.getElementById('ar').hidden = lang !== 'ar';
     document.getElementById('en').hidden = lang !== 'en';
