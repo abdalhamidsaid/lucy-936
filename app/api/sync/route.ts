@@ -22,6 +22,21 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'bad json' }, { status: 400 });
   }
 
+  // الشكل اللي المسار ده بيفهمه. أي JSON تاني كان بيرجع {ok:true, applied:0}
+  // وكأنه نجح، وده كان بيخلي المنادي يفتكر إن المزامنة اشتغلت.
+  const KNOWN = ['projects', 'memories', 'accounts', 'providers', 'snapshot', 'decisions', 'agentsLive'];
+  const keys =
+    payload && typeof payload === 'object' && !Array.isArray(payload) ? Object.keys(payload) : [];
+  if (!keys.some((k) => KNOWN.includes(k))) {
+    return NextResponse.json(
+      {
+        error: 'unrecognized payload',
+        detail: `الـJSON مفيهوش أي حقل معروف. المتوقع واحد أو أكتر من: ${KNOWN.join(', ')}`,
+      },
+      { status: 400 },
+    );
+  }
+
   let applied = 0;
   const skipped: string[] = [];
   const seedOwner = await getOwnerName();
@@ -40,6 +55,17 @@ export async function POST(req: Request) {
       },
       () => freshSeed(seedOwner),
     );
+    if (applied === 0 && skipped.length === 0) {
+      return NextResponse.json(
+        {
+          error: 'nothing applied',
+          detail: 'الـJSON معروف الشكل بس مفيش أي حقل اتطبق — غالبًا العناصر من غير id.',
+          applied,
+          skipped,
+        },
+        { status: 400 },
+      );
+    }
     return NextResponse.json({ ok: true, applied, skipped, updatedAt: board.updatedAt });
   } catch (err: any) {
     console.error('sync failed', err);

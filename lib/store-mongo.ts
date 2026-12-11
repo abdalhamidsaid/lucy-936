@@ -32,6 +32,18 @@ async function coll(): Promise<Collection> {
   return client.db(DB).collection(COLL);
 }
 
+/** اتصال حقيقي: هل الداتابيز موجودة ومتاحة دلوقتي فعلًا؟ */
+export async function mongoPing(): Promise<boolean> {
+  if (!uri()) return false;
+  try {
+    const c = await coll();
+    await c.db.command({ ping: 1 });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export type Loaded = { state: any; rev: number };
 
 /**

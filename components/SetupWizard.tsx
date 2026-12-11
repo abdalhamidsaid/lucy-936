@@ -9,7 +9,7 @@ import { BOARD_NAME } from '@/lib/board-config';
  * خطوتين: اسم صاحب اللوحة، وبعده كلمة السر. الاسم بيتحفظ في نفس سجل
  * كلمة السر، وهو المكان الوحيد اللي اللوحة بتقرا منه اسم صاحبها.
  */
-export default function SetupWizard() {
+export default function SetupWizard({ recoveryConfigured = true }: { recoveryConfigured?: boolean }) {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [owner, setOwner] = useState('');
   const [password, setPassword] = useState('');
@@ -124,6 +124,13 @@ export default function SetupWizard() {
               onChange={(e) => setConfirm(e.target.value)}
               style={{ marginTop: 8 }}
             />
+            {!recoveryConfigured && (
+              <p className="setup-warn">
+                مفيش <code>RECOVERY_CODE</code> متظبط على السيرفر. يعني لو نسيت كلمة السر دي،
+                مفيش استرجاع — الطريقة الوحيدة تبقى حذف سجل الدخول من الداتابيز وإعادة الإعداد.
+                ظبطه في متغيرات البيئة قبل ما تنشر.
+              </p>
+            )}
             <label className="install-note">
               <input
                 type="checkbox"

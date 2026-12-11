@@ -663,6 +663,18 @@ input[type='date'].g-input[data-empty='true'] { color: var(--muted-2); }
 .login-bar button[type='submit'] { flex: 0 0 auto; margin: 0; padding: 9px var(--s6); }
 .login-bar .welcome-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 9px var(--s4); }
 .login-bar .login-foot { flex: 0 0 auto; white-space: nowrap; }
+.login-bar .setup-warn {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(220, 160, 90, 0.45);
+  border-radius: 10px;
+  background: rgba(220, 160, 90, 0.08);
+  font-size: 11px;
+  line-height: 1.7;
+  color: #e9c79a;
+  text-align: start;
+}
 .login-bar .install-note {
   flex: 1 1 100%;
   display: flex;

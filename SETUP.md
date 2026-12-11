@@ -40,13 +40,22 @@ mongodb+srv://<user>:<password>@<cluster>.mongodb.net/lucy_board?retryWrites=tru
 | `EXPENSES_API_KEY` | مفتاح عشوائي تالت |
 | `CRON_SECRET` | مفتاح عشوائي رابع |
 | `SITE_URL` | رابط اللوحة بعد النشر |
-| `RECOVERY_CODE` | كود استرجاع كلمة السر (اختياري) |
+| `RECOVERY_CODE` | كود استرجاع كلمة السر — **إلزامي** (شوف تحت) |
 
 توليد مفتاح عشوائي من أي جهاز فيه Node:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
+
+**`RECOVERY_CODE` إلزامي.** مفيش إيميل على اللوحة ومفيش «نسيت كلمة السر» بالطريقة
+المعتادة: الكود ده هو الطريق الوحيد ترجع بيه لو نسيت كلمة السر (مع كلمة سر جديدة
+على `/reset`). ولّده بنفس الأمر اللي فوق، وحطه في Vercel، واحفظه في مدير الباسورد
+بتاعك — الكود نفسه مش في الريبو ولا في الداتابيز. من غيره، الاسترجاع معناه حذف
+سجل الدخول من الداتابيز وإعادة الإعداد.
+
+لو استخدمت Mongo مش محتاج `BLOB_READ_WRITE_TOKEN` خالص: اللوحة وسجل الدخول
+بيتخزنوا في نفس الداتابيز.
 
 4. Deploy. أول ما تفتح الرابط، الويزارد هيطلب اسمك وبعده كلمة سر — **كلمة سر قوية**
    (16 حرف على الأقل، أو عبارة طويلة)، لأنها الحاجز الوحيد بين اللوحة والإنترنت.
@@ -58,13 +67,18 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 - `app/robots.ts` بيقول لمحركات البحث متدخلش.
 - كلمة السر متخزنة بـ scrypt بملح، والكوكي موقّع بـ HMAC ومش بيتقرا من الجافاسكريبت.
 - دخول بيقفل بعد 10 محاولات غلط في 10 دقايق من نفس الـ IP.
-- كل مسارات الـ API محتاجة مفتاح، ومفيش مسار بيفتح من غير مفتاح أو جلسة.
+- كل مسارات الـ API محمية بمفتاح أو جلسة، **ما عدا** اللي لازم يبقى مفتوح:
+  `/api/auth/login` و`/api/auth/setup` (قبل أول كلمة سر بس) و`/api/auth/reset`
+  (بكود الاسترجاع ومحدود المحاولات)، و`POST /api/adopt` (إشارة التركيب: رقم النسخة
+  بس، ومحدود 20 محاولة كل 10 دقايق لكل IP)، و`GET /api/adopt` و`GET /api/health`
+  (رقم النسخة وحالة التخزين بس). القائمة الكاملة في `SECURITY.md`.
 
 اتأكد بنفسك بعد النشر:
 
 ```bash
 curl -sI https://<your-board>.vercel.app | grep -i -E 'x-robots|x-frame|referrer|x-content'
 curl -s -o /dev/null -w '%{http_code}\n' https://<your-board>.vercel.app/api/state   # لازم 401
+curl -s https://<your-board>.vercel.app/api/health   # لازم ok:true و storage مطابق للي ظبطته
 ```
 
 ## 5. الربط بإنستنكت

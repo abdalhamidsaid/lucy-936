@@ -29,12 +29,16 @@
 
 1. **رقم النسخة** — `lib/release.ts` فيه `APP_VERSION`. هو اللي بيتقارن بآخر إصدار.
 2. **فحص الإصدار** — `GET /api/release/check` بيقرا آخر Release من GitHub (الريبو
-   public، مفيش مفتاح) ويرجّع `updateAvailable`. الكرون اليومي بيناديه 06:00.
-   وفي نفس المكان: `GET /api/health` بيرجّع النسخة اللي شغالة فعلًا.
-3. **النسخة الاحتياطية** — `POST /api/release/apply` بينسخ بيانات اللوحة الأول
+   public، مفيش مفتاح) ويرجّع `updateAvailable`. ده مسار قراءة بس، للوحة.
+   و`GET /api/health` بيرجّع النسخة اللي شغالة فعلًا، وحالة التخزين بفحص اتصال حقيقي
+   (لو Mongo متظبط ومش قادر يوصل، بيرجّع 503 و`ok:false` — مش "mongo شغال").
+3. **النسخة الاحتياطية والتطبيق** — `/api/release/apply` (GET للكرون وPOST لأي منادي
+   تاني، الاتنين بـ`CRON_SECRET`) بيشوف فيه إصدار أحدث، وبينسخ بيانات اللوحة الأول
    (Mongo: مستند `backup:<version>:<time>`، أو Blob: `board/backups/<time>.json`)،
    وبعدين بينبّه `DEPLOY_HOOK_URL`. لو النسخ فشل، مفيش تحديث. و`scripts/update.mjs`
    بينسخ ملفات الكود والتخصيص في `.backup/<version>_<time>/` قبل ما يلمسها.
+   **الكرون اليومي بينادي `/api/release/apply` نفسه** (06:00)، مش check — عشان
+   التحديث يحصل فعلًا من غير تدخل، مش يفضل فحص بس.
 4. **الرجوع** — يدوي بالكامل، شوف تحت.
 
 ## المسار الكامل لتحديث
@@ -42,9 +46,8 @@
 ```
 tag v1.1.1 على الريبو الأصلي
         │
-        ├── كل لوحة بتعمل فحص يومي → /api/release/check يقول "فيه جديد"
-        │
-        ├── /api/release/apply (بـ CRON_SECRET): نسخة احتياطية → Deploy Hook
+        ├── الكرون اليومي 06:00 → /api/release/apply (بـ CRON_SECRET)
+        │        فيه إصدار أحدث؟ نسخة احتياطية → Deploy Hook
         │
         └── البناء الجديد على Vercel: prebuild → scripts/update.mjs --if-newer
                          ينزّل tarball الإصدار، ينسخ الكود، يكمّل build

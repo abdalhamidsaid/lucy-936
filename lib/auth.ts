@@ -1,7 +1,10 @@
 import crypto from 'node:crypto';
 import { readBlob, writeBlob } from './store';
+import { forceDocMongo, loadDocMongo, mongoMode } from './store-mongo';
 
 const AUTH_KEY = 'board/auth.json';
+/** نفس مكان تخزين اللوحة لما Mongo شغال: مستند لوحده في نفس الداتابيز. */
+const AUTH_DOC = 'auth';
 const COOKIE = 'lb_session';
 const SESSION_DAYS = 30;
 
@@ -15,8 +18,29 @@ export type AuthRecord = {
   reset: { tokenHash: string; exp: number; used: boolean }[];
 };
 
+/**
+ * سجل الدخول بيتخزن في نفس مكان اللوحة: Mongo لو `MONGODB_URI` موجود، وإلا
+ * Blob/ملف. قبل كده كان بيروح لـBlob دايمًا، فلوحة على Mongo من غير
+ * BLOB_READ_WRITE_TOKEN كانت بترجع 500 في أول إعداد.
+ */
+async function readAuthRecord(): Promise<AuthRecord | null> {
+  if (mongoMode()) {
+    const doc = await loadDocMongo(AUTH_DOC);
+    return (doc?.state as AuthRecord) || null;
+  }
+  return readBlob<AuthRecord>(AUTH_KEY);
+}
+
+async function writeAuthRecord(rec: AuthRecord): Promise<void> {
+  if (mongoMode()) {
+    await forceDocMongo(AUTH_DOC, rec);
+    return;
+  }
+  await writeBlob(AUTH_KEY, rec);
+}
+
 export async function getAuth(): Promise<AuthRecord | null> {
-  const rec = await readBlob<AuthRecord>(AUTH_KEY);
+  const rec = await readAuthRecord();
   if (!rec || !rec.passwordHash) return null;
   return rec;
 }
@@ -33,7 +57,7 @@ function scrypt(password: string, salt: string): Promise<string> {
 export async function setPassword(password: string, owner?: string): Promise<void> {
   const salt = crypto.randomBytes(16).toString('hex');
   const hash = await scrypt(password, salt);
-  const existing = await readBlob<AuthRecord>(AUTH_KEY);
+  const existing = await readAuthRecord();
   const rec: AuthRecord = {
     owner: (owner || '').trim() || existing?.owner,
     salt,
@@ -44,7 +68,7 @@ export async function setPassword(password: string, owner?: string): Promise<voi
     updatedAt: new Date().toISOString(),
     reset: [],
   };
-  await writeBlob(AUTH_KEY, rec);
+  await writeAuthRecord(rec);
 }
 
 /**
@@ -57,7 +81,7 @@ export async function rotateSessionKey(): Promise<void> {
   if (!rec) return;
   rec.sessionKey = crypto.randomBytes(32).toString('hex');
   rec.updatedAt = new Date().toISOString();
-  await writeBlob(AUTH_KEY, rec);
+  await writeAuthRecord(rec);
 }
 
 export async function checkPassword(password: string): Promise<boolean> {
@@ -108,7 +132,7 @@ export async function createResetToken(): Promise<{ token: string; exp: number }
   const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
   const exp = Date.now() + 30 * 60000;
   rec.reset = [...(rec.reset || []).filter((r) => !r.used && r.exp > Date.now()), { tokenHash, exp, used: false }];
-  await writeBlob(AUTH_KEY, rec);
+  await writeAuthRecord(rec);
   return { token, exp };
 }
 
@@ -119,7 +143,7 @@ export async function consumeResetToken(token: string): Promise<boolean> {
   const hit = (rec.reset || []).find((r) => r.tokenHash === tokenHash && !r.used && r.exp > Date.now());
   if (!hit) return false;
   hit.used = true;
-  await writeBlob(AUTH_KEY, rec);
+  await writeAuthRecord(rec);
   return true;
 }
 

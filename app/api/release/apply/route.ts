@@ -17,7 +17,7 @@ export const dynamic = 'force-dynamic';
  * شغالة — ده الرجوع التلقائي. الرجوع اليدوي: أعد نشر النسخة السابقة من
  * لوحة Vercel، أو شغّل scripts/update.mjs --rollback.
  */
-export async function POST(req: Request) {
+async function run(req: Request) {
   const bearer = req.headers.get('authorization') || '';
   const secret = process.env.CRON_SECRET || '';
   if (!secret || bearer !== `Bearer ${secret}`) {
@@ -88,3 +88,10 @@ export async function POST(req: Request) {
     after: 'اتأكد من /api/health إن النسخة بقت الجديدة. لو اللوحة ما رجعتش، Vercel سايب النسخة القديمة شغالة.',
   });
 }
+
+/**
+ * الكرون اليومي بينادي المسار ده بـGET (ده اللي Vercel بيبعته)، والـDeploy
+ * Hook أو أي منادي تاني ممكن يناديه بـPOST. نفس الحماية ونفس الشغل.
+ */
+export const GET = run;
+export const POST = run;

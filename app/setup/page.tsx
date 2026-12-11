@@ -16,5 +16,5 @@ export default async function SetupPage() {
       </div>
     );
   }
-  return <SetupWizard />;
+  return <SetupWizard recoveryConfigured={Boolean((process.env.RECOVERY_CODE || '').trim())} />;
 }
