@@ -48,17 +48,17 @@
      Atlas ثم Browse Collections ثم lucy_board.state، ولازم تلاقي مستند _id = board.
      لو مش موجود، الاتصال مش شغال واللوحة بتحوّل لتخزين تاني في صمت.
 
-4) التخزين — الخطوة اللي بتكسر أول تشغيل لو اتنسيت
-   - اللوحة بتحفظ الدخول (كلمة السر واسمي) في Vercel Blob، وبياناتها في Mongo.
-   - على Vercel الملفات مش قابلة للكتابة، فمن غير Blob الويزارد بيرجع خطأ 500 عند
-     الحفظ وبيقول «مش عارفة أحفظها» وملوش حل.
-   - اعمل Blob store: Storage ثم Create ثم Blob، واختار access: Private، وعلّم
-     على «Add a read-write token env var» عشان يتضاف BLOB_READ_WRITE_TOKEN.
-   - مهم: OIDC لوحده مش كفاية. الكود بيقرا BLOB_READ_WRITE_TOKEN بالاسم، فلو
-     المتغير مش موجود في البيئة، انسخه من إعدادات الـstore وحطه بنفسك.
+4) التخزين — Mongo هو الأساس، وBlob اختياري
+   - بيانات اللوحة وسجل الدخول (كلمة السر واسمي) كلهم في Mongo طول ما MONGODB_URI
+     موجود. مش محتاج Vercel Blob خالص.
+   - Blob اختياري، لو عايز نسخة مرآة أو بديل لما Mongo يقع: Storage ثم Create ثم
+     Blob، access: Private، وعلّم على «Add a read-write token env var» عشان
+     يتضاف BLOB_READ_WRITE_TOKEN. لو سيبتها OIDC بس، الكود مش هيشوف المتغير
+     (بيقرا BLOB_READ_WRITE_TOKEN بالاسم).
+   - لو ما عملتش Blob، اللوحة بتشتغل عادي على Mongo. متضيّعش وقت عليه.
 
 5) المتغيرات على Vercel
-   - MONGODB_URI، و MONGODB_DB=lucy_board، و BLOB_READ_WRITE_TOKEN.
+   - MONGODB_URI، و MONGODB_DB=lucy_board. BLOB_READ_WRITE_TOKEN اختياري (خطوة 4).
    - ولّد عشوائي: LUCY_API_KEY و REFRESH_API_KEY و EXPENSES_API_KEY و CRON_SECRET،
      كل واحد 32 بايت hex ومختلف عن التاني.
    - RECOVERY_CODE: ولّده وحطه. ده طريقي الوحيد أسترجع كلمة السر لو نسيتها، لأن
@@ -84,8 +84,9 @@
      بدل ما تشيل العلامة بإيدك.
    - لو مش قادر تكتب في الصفحة بنفسك، اعمل login في الـvault باسم «لوحة <اسمي>»
      بكلمة السر المولّدة، وابعتلي لينك النسخ.
-   - لو الحفظ رجّع خطأ أو الصفحة قالت «مش عارفة أحفظها»: ده غالبًا
-     BLOB_READ_WRITE_TOKEN ناقص (خطوة 4). اتأكد منه قبل أي تخمين تاني.
+   - لو الحفظ رجّع خطأ أو الصفحة قالت «مش عارفة أحفظها»: اتأكد الأول إن
+     MONGODB_URI صح وإن MONGODB_DB=lucy_board، وإن مستند board اتكتب في Mongo
+     (خطوة 3). ولو كل ده سليم ولسه فيه مشكلة، شوف BLOB_READ_WRITE_TOKEN.
    - بعد الدخول: عنوان الصفحة لازم يبقى «لوسي 936 — بتاعت <اسمي>»، والصفحة
      الرئيسية من غير جلسة بتحوّل على /login.
 
