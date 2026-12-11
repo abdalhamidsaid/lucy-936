@@ -32,6 +32,9 @@ export type StartPick = {
 
 const OPEN = new Set(['not_started', 'in_progress']);
 
+/** The example board carries this instead of a name, so a brand-new board has a first task. */
+const OWNER_PLACEHOLDER = 'صاحب اللوحة';
+
 function todayLocal(): string {
   const now = new Date();
   const cairo = new Date(now.toLocaleString('en-US', { timeZone: BOARD_TZ }));
@@ -53,7 +56,8 @@ export function pickStart(board: Board, owner: string = DEFAULT_OWNER): StartPic
       for (const t of s.tasks || []) {
         const status = val(t.status);
         if (!OPEN.has(status)) continue;
-        if (val(t.owner) !== owner) continue;
+        const taskOwner = val(t.owner);
+        if (taskOwner !== owner && taskOwner !== OWNER_PLACEHOLDER) continue;
         const due = val(t.due);
         const started = status === 'in_progress';
         const title = val(t.title);

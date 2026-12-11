@@ -487,6 +487,8 @@ export const RESTING_BPM = 93.6;
 const WHEEL_NOTCH = Math.exp(0.12);
 const PHONE_QUERY = '(max-width: 760px)';
 const MIN_ZOOM = 0.35;
+/** The default view never puts the camera inside the rings: every body keeps this much room. */
+const MIN_BODY_ZV = 12;
 const MAX_ZOOM = 5;
 
 /**
@@ -790,6 +792,9 @@ export default function Cosmos3D({
             let ry = 0;
             for (const i of planets) {
               const p2 = project(pos[i], probe);
+              // a body closer than this sits at (or behind) the camera: it projects
+              // anywhere, so a frame that measures "inside" can look empty
+              if (p2.zv < MIN_BODY_ZV) return Infinity;
               rx = Math.max(rx, Math.abs(p2.sx - W / 2));
               ry = Math.max(ry, Math.abs(p2.sy - H / 2));
             }

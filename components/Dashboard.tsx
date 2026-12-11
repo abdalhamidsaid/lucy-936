@@ -639,8 +639,15 @@ export default function Dashboard({ owner, demo = false }: { owner: string; demo
   function startHere() {
     const pick = board ? pickStart(board, owner) : null;
     if (!pick) {
+      // nothing is ready: still open something real, so the card is never a dead click
       setStartPick(null);
-      setStartWhy('مفيش حاجة جاهزة تبدأ منها دلوقتي: مفيش تاسك مش متوقف ومش مستني حد ومش خلص.');
+      setStartWhy('مفيش تاسك جاهز عليك دلوقتي (كله متوقف أو مستني حد أو خلص) — فتحتلك المشاريع.');
+      setCosmosMode(false);
+      setCosmosSel(null);
+      setView('projects');
+      const openOnes = (board?.projects || []).filter((p) => p.kind !== 'parked');
+      if (openOnes.length === 1) setOpenProjectId(openOnes[0].id);
+      else if (openOnes.length > 1) setOpenProjectId(null);
       return;
     }
     setStartPick(pick);
