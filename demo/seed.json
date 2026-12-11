@@ -53,15 +53,15 @@
             {
               "id": "t-example-1",
               "title": {
-                "v": "تاسك شغال عليه لوسي",
+                "v": "تاسك جاهز تبدأه",
                 "src": "sync"
               },
               "status": {
-                "v": "in_progress",
+                "v": "not_started",
                 "src": "sync"
               },
               "owner": {
-                "v": "لوسي",
+                "v": "صاحب اللوحة",
                 "src": "sync"
               },
               "due": {
@@ -99,11 +99,11 @@
             {
               "id": "t-example-3",
               "title": {
-                "v": "تاسك خلص",
+                "v": "تاسك شغال عليه لوسي",
                 "src": "sync"
               },
               "status": {
-                "v": "done",
+                "v": "in_progress",
                 "src": "sync"
               },
               "owner": {
@@ -116,6 +116,21 @@
               },
               "note": {
                 "v": "",
+                "src": "sync"
+              }
+            },
+            {
+              "id": "t-example-4",
+              "title": {
+                "v": "تاسك خلص",
+                "src": "sync"
+              },
+              "owner": {
+                "v": "صاحب اللوحة",
+                "src": "sync"
+              },
+              "status": {
+                "v": "done",
                 "src": "sync"
               }
             }
