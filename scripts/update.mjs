@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { PRIVATE_PATHS } from './private-paths.mjs';
 
 const OWNER = 'girgiselyon-ai';
 const REPO = 'lucy-936';
@@ -88,6 +89,14 @@ async function apply(tag) {
   execFileSync('tar', ['-xzf', tarPath, '-C', tmp], { stdio: 'inherit' });
   const entries = await fsp.readdir(tmp);
   const src = path.join(tmp, entries.find((e) => e !== 'release.tar.gz') || entries[0]);
+  // المسارات الخاصة بالأصل عمرها ما تنزل للتمبلت، حتى لو ظهرت في إصدار بالغلط.
+  for (const rel of PRIVATE_PATHS) {
+    const from = path.join(src, rel);
+    if (fs.existsSync(from)) {
+      await fsp.rm(from, { recursive: true, force: true });
+      console.log(`skipped private path: ${rel}`);
+    }
+  }
   for (const p of CODE_PATHS) {
     const from = path.join(src, p);
     if (!fs.existsSync(from)) continue;

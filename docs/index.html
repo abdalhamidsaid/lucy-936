@@ -391,9 +391,9 @@
    - https://&lt;اللوحة&gt;/api/state من غير كوكي بيرجع 401.
    - https://&lt;اللوحة&gt;/api/sync من غير مفتاح بيرجع 401.
    - https://&lt;اللوحة&gt;/api/health بيرجع ok:true و storageOk:true.
-   - المسارات دي مفتوحة عن قصد ومتحاولش تقفلها: POST /api/adopt (إشارة التركيب: رقم
-     النسخة بس، ومحدودة المحاولات)، وGET /api/adopt، و/api/auth/login، و/api/auth/setup
-     (قبل أول كلمة سر بس)، و/api/auth/reset (بكود الاسترجاع).
+   - المسارات دي مفتوحة عن قصد ومتحاولش تقفلها: /api/auth/login، و/api/auth/setup
+     (قبل أول كلمة سر بس)، و/api/auth/reset (بكود الاسترجاع)، وGET /api/health.
+   - التمبلت مبعتش بس: مفيش فيه مستقبل عدّاد تركيب ولا واجهة عدّاد.
    - الصفحة الرئيسية من غير تسجيل دخول بتحوّل على /login.
    - دور في كل ملفات الريبو على MONGODB_URI و API_KEY و password و mongodb+srv.
    - لازم تلاقي أسماء بس، مفيش أي قيم.
@@ -647,7 +647,8 @@ Steps in order:
    - https://&lt;board&gt;/api/state without a cookie returns 401.
    - https://&lt;board&gt;/api/sync without a key returns 401.
    - https://&lt;board&gt;/api/health returns ok:true and storageOk:true.
-   - These routes are open on purpose, so do not try to close them: POST /api/adopt (the install signal: version number only, rate limited), GET /api/adopt, /api/auth/login, /api/auth/setup (only until a password exists) and /api/auth/reset (with the recovery code).
+   - These routes are open on purpose, so do not try to close them: /api/auth/login, /api/auth/setup (only until a password exists), /api/auth/reset (with the recovery code) and GET /api/health.
+   - The template only sends the install signal; it has no counter endpoint and no counter UI of its own.
    - The home page without a session redirects to /login.
    - No secret is written in the repo code: search every file for words like MONGODB_URI, API_KEY, password and mongodb+srv, and you must find names only, never values.
 

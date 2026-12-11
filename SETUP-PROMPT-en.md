@@ -68,7 +68,8 @@ Steps in order:
    - https://<board>/api/state without a cookie returns 401.
    - https://<board>/api/sync without a key returns 401.
    - https://<board>/api/health returns ok:true and storageOk:true.
-   - These routes are open on purpose, so do not try to close them: POST /api/adopt (the install signal: version number only, rate limited), GET /api/adopt, /api/auth/login, /api/auth/setup (only until a password exists) and /api/auth/reset (with the recovery code).
+   - These routes are open on purpose, so do not try to close them: /api/auth/login, /api/auth/setup (only until a password exists), /api/auth/reset (with the recovery code) and GET /api/health.
+   - The template only sends the install signal; it has no counter endpoint and no counter UI of its own.
    - The home page without a session redirects to /login.
    - No secret is written in the repo code: search every file for words like MONGODB_URI, API_KEY, password and mongodb+srv, and you must find names only, never values.
 

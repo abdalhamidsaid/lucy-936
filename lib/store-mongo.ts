@@ -98,23 +98,3 @@ export async function seedStateMongo(state: any): Promise<boolean> {
   const res = await c.updateOne({ _id: ID } as any, { $setOnInsert: { state, rev: 0, updatedAt: new Date() } } as any, { upsert: true });
   return res.upsertedCount === 1;
 }
-
-
-/** عدّاد التركيبات: رقم واحد بيزيد، ومعه عدد كل نسخة. مفيش أي بيانات شخصية. */
-export async function incrAdoption(version: string): Promise<number> {
-  const c = await coll();
-  const v = String(version || 'unknown').replace(/[^0-9A-Za-z._-]/g, '').slice(0, 20) || 'unknown';
-  const res = await c.findOneAndUpdate(
-    { _id: 'adoptions' } as any,
-    { $inc: { n: 1, [`versions.${v}`]: 1 }, $set: { at: new Date() } } as any,
-    { upsert: true, returnDocument: 'after' },
-  );
-  const doc: any = (res as any)?.value ?? res;
-  return Number(doc?.n || 1);
-}
-
-export async function readAdoptions(): Promise<{ n: number; versions: Record<string, number> }> {
-  const c = await coll();
-  const doc: any = await c.findOne({ _id: 'adoptions' } as any);
-  return { n: Number(doc?.n || 0), versions: (doc?.versions || {}) as Record<string, number> };
-}
