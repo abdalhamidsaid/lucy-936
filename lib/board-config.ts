@@ -1,5 +1,13 @@
+import config from '../board.config.json';
+
 /**
- * هوية اللوحة — كل حاجة بتتغيّر هنا في مكان واحد.
+ * هوية اللوحة.
+ *
+ * التخصيص بيتكتب في board.config.json في جذر المشروع — مش هنا. الملف ده
+ * برّه المسارات اللي التحديث بيكتب فوقها (app/ components/ lib/ public/)،
+ * فاسم اللوحة والمنطقة الزمنية بيفضلوا زي ما هما بعد أي تحديث.
+ *
+ * الاسم الرسمي للمنتج والكريدت مش تخصيص: دول ثابتين في الكود.
  *
  * اسم صاحب اللوحة مش مكتوب في الكود: بيتحفظ وقت الإعداد الأول (الويزارد)
  * وبيتقرأ من هناك على السيرفر. لو مش موجود، بياخد BOARD_OWNER من البيئة،
@@ -9,11 +17,11 @@
 /** الاسم الرسمي للمنتج — بيظهر في الفوتر والكريدت، مش في عنوان لوحة اليوزر. */
 export const PRODUCT_NAME = 'Lucy936 by Elyon — for Instinct';
 
-export const BOARD_NAME = 'لوسي 936';
-export const DEFAULT_OWNER = 'صاحب اللوحة';
+export const BOARD_NAME = String(config.boardName || '').trim() || 'لوسي 936';
+export const DEFAULT_OWNER = String(config.owner || '').trim() || 'صاحب اللوحة';
 
-/** المنطقة الزمنية اللي اللوحة بتحسب بيها اليوم والساعة. غيّرها من هنا بس. */
-export const BOARD_TZ = 'Africa/Cairo';
+/** المنطقة الزمنية اللي اللوحة بتحسب بيها اليوم والساعة. */
+export const BOARD_TZ = String(config.timezone || '').trim() || 'Africa/Cairo';
 
 /**
  * سطر الكريدت. مكانه: الفوتر، و README، و LICENSE.

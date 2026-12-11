@@ -88,7 +88,7 @@ export async function seedStateMongo(state: any): Promise<boolean> {
 }
 
 
-/** عدّاد التبني: رقم واحد بيزيد، ومعه عدد كل نسخة. مفيش أي بيانات شخصية. */
+/** عدّاد التركيبات: رقم واحد بيزيد، ومعه عدد كل نسخة. مفيش أي بيانات شخصية. */
 export async function incrAdoption(version: string): Promise<number> {
   const c = await coll();
   const v = String(version || 'unknown').replace(/[^0-9A-Za-z._-]/g, '').slice(0, 20) || 'unknown';

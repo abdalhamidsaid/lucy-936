@@ -16,6 +16,8 @@ export default function SetupWizard() {
   const [confirm, setConfirm] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
+  // إشارة التركيب: الخيار بيتعرض قبل ما الإعداد يخلص، والافتراضي إنها تتبعت.
+  const [sendInstall, setSendInstall] = useState(true);
 
   const cleanOwner = owner.trim();
 
@@ -45,7 +47,7 @@ export default function SetupWizard() {
       const r = await fetch('/api/auth/setup', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ owner: cleanOwner, password }),
+        body: JSON.stringify({ owner: cleanOwner, password, adopt: sendInstall }),
       });
       if (r.ok) {
         setStep(3);
@@ -122,6 +124,17 @@ export default function SetupWizard() {
               onChange={(e) => setConfirm(e.target.value)}
               style={{ marginTop: 8 }}
             />
+            <label className="install-note">
+              <input
+                type="checkbox"
+                checked={sendInstall}
+                onChange={(e) => setSendInstall(e.target.checked)}
+              />
+              <span>
+                إشارة التركيب: اللوحة بتبعت للوحة الأصلية رقم النسخة بس، عشان نعرف كام نسخة
+                شغالة. مفيش اسم، ولا إيميل، ولا لينك لوحتك. شيل العلامة وخلاص لو مش عايزها.
+              </span>
+            </label>
             <button type="submit" disabled={busy || password.length < 8}>
               {busy ? '…' : 'احفظ وادخل'}
             </button>
@@ -146,8 +159,9 @@ export default function SetupWizard() {
               الإعداد (SETUP-PROMPT-ar.md في الريبو).
             </p>
             <p className="hint">
-              ملاحظة صغيرة: أول ما اللوحة تتعمل بتبعت إشارة واحدة مجهولة إنها موجودة — رقم النسخة بس.
-              مفيش اسم ولا إيميل ولا أي بيانات شخصية.
+              {sendInstall
+                ? 'إشارة التركيب ماشية: هتتبعت مرة واحدة، رقم النسخة بس.'
+                : 'إشارة التركيب مقفولة — مفيش أي حاجة هتتبعت.'}
             </p>
             <button type="button" onClick={() => (window.location.href = '/')}>
               افتح اللوحة

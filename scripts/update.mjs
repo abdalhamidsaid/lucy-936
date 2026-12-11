@@ -52,14 +52,23 @@ async function latest() {
   return { tag: String(rel.tag_name), notes: String(rel.body || '').slice(0, 500) };
 }
 
-/** الملفات اللي بتتحدّث. إعدادات صاحب اللوحة (env، بيانات، board-config) مش منهم. */
+/** الملفات اللي بتتحدّث. إعدادات صاحب اللوحة (env، بيانات، board.config.json) مش منهم. */
 const CODE_PATHS = ['app', 'components', 'lib', 'public', 'next.config.mjs', 'tsconfig.json', 'vercel.json', 'package.json', 'package-lock.json', 'EXPENSES-API.md', 'SETUP.md', 'SETUP-PROMPT-ar.md', 'README.md', 'LICENSE'];
+
+/**
+ * ملفات التخصيص: بتتحفظ مع النسخة الاحتياطية وبترجع مع الرجوع، وعمر أي إصدار
+ * جديد ما بيكتب فوقها — لأنها مش في CODE_PATHS.
+ */
+const CONFIG_PATHS = ['board.config.json', '.env.example'];
+
+/** كل اللي بيتحفظ في النسخة الاحتياطية (الكود + التخصيص). */
+const BACKUP_PATHS = [...CODE_PATHS, ...CONFIG_PATHS];
 
 async function backup(tag) {
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const dir = path.join(BACKUP_DIR, `${LOCAL_VERSION}_${stamp}`);
   await fsp.mkdir(dir, { recursive: true });
-  for (const p of CODE_PATHS) {
+  for (const p of BACKUP_PATHS) {
     const src = path.join(ROOT, p);
     if (!fs.existsSync(src)) continue;
     await fsp.cp(src, path.join(dir, p), { recursive: true });
@@ -92,7 +101,7 @@ async function rollback() {
   const dirs = (await fsp.readdir(BACKUP_DIR)).filter((d) => !d.startsWith('download-')).sort();
   if (!dirs.length) throw new Error('مفيش نسخة احتياطية');
   const dir = path.join(BACKUP_DIR, dirs[dirs.length - 1]);
-  for (const p of CODE_PATHS) {
+  for (const p of BACKUP_PATHS) {
     const from = path.join(dir, p);
     if (!fs.existsSync(from)) continue;
     await fsp.cp(from, path.join(ROOT, p), { recursive: true, force: true });
