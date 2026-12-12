@@ -4,192 +4,182 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucy936 by Elyon — for Instinct</title>
-<meta name="description" content="لوحة واحدة بتجمع مشاريعك وخطواتك وأهدافك ومصاريفك وملفاتك. مجانية، والكود المصدري على GitHub، وبتشتغل على حسابك إنت.">
+<meta name="description" content="لوحة واحدة بتجمع مشاريعك وخطواتك وأهدافك ومصاريفك وملفاتك وذاكرتك، وإنستنكتك هي اللي بتكتب فيها. مجانية، والكود المصدري على GitHub، وبتشتغل على حسابك إنت.">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Lucy936 by Elyon — for Instinct">
-<meta property="og:description" content="لوحة واحدة بتجمع مشاريعك وخطواتك وأهدافك ومصاريفك وملفاتك. مجانية، والكود المصدري على GitHub، وبتشتغل على حسابك إنت.">
-<meta property="og:image" content="board.jpg">
+<meta property="og:description" content="لوحة واحدة بتجمع شغلك كله، وإنستنكتك هي اللي بتشغّلها. مجانية، والكود المصدري على GitHub.">
+<meta property="og:image" content="https://girgiselyon-ai.github.io/lucy-936/shot-cosmos.webp">
+<meta property="og:type" content="website">
 <link rel="icon" href="trident.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#07070a;
     --bg-2:#0b0b10;
-    --card:rgba(255,255,255,.025);
-    --line:rgba(212,175,55,.18);
+    --card:rgba(255,255,255,.028);
+    --line:rgba(212,175,55,.16);
     --line-2:rgba(212,175,55,.32);
     --gold:#d4af37;
     --gold-2:#f0d689;
     --ink:#efe9dc;
-    --muted:#9b9484;
-    --muted-2:#6f6a5e;
+    --muted:#a49d8d;
+    --muted-2:#77715f;
     --radius:16px;
     --max:1120px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
-    font-size:16px;
-    line-height:1.75;
-    -webkit-font-smoothing:antialiased;
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+    font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;
   }
   body::before{
     content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     background:
-      radial-gradient(900px 500px at 80% -10%, rgba(212,175,55,.10), transparent 60%),
-      radial-gradient(700px 500px at 10% 10%, rgba(212,175,55,.06), transparent 60%),
-      radial-gradient(900px 700px at 50% 120%, rgba(212,175,55,.05), transparent 60%);
+      radial-gradient(900px 520px at 80% -10%, rgba(212,175,55,.10), transparent 60%),
+      radial-gradient(700px 520px at 8% 6%, rgba(212,175,55,.055), transparent 60%),
+      radial-gradient(900px 700px at 50% 118%, rgba(212,175,55,.05), transparent 60%);
   }
   a{color:var(--gold-2);text-decoration:none}
   a:hover{text-decoration:underline}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;unicode-bidi:isolate;white-space:nowrap}
+  img{max-width:100%}
 
-  /* header */
-  header{
-    position:sticky;top:0;z-index:10;
-    backdrop-filter:blur(14px);
-    background:rgba(7,7,10,.92);
-    border-bottom:1px solid rgba(212,175,55,.12);
-  }
-  .bar{display:flex;align-items:center;gap:14px;height:66px}
-  .brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .brand img{width:auto;height:34px;display:block;filter:drop-shadow(0 0 10px rgba(212,175,55,.35))}
-  .brand b{font-size:15px;font-weight:600;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,7,10,.9);border-bottom:1px solid rgba(212,175,55,.12)}
+  .bar{display:flex;align-items:center;gap:16px;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .brand img{width:auto;height:32px;display:block;filter:drop-shadow(0 0 10px rgba(212,175,55,.35))}
+  .brand b{font-size:14.5px;font-weight:600;letter-spacing:.2px;white-space:nowrap}
+  .brand span{color:var(--muted-2);font-size:12.5px;white-space:nowrap}
   .bar .spacer{flex:1}
-  .langbtn{
-    display:inline-flex;align-items:center;gap:8px;
-    border:1px solid var(--line-2);background:transparent;color:var(--gold-2);
-    padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;
+  .topnav{display:flex;gap:18px;font-size:13.5px;color:var(--muted)}
+  .topnav a{color:var(--muted)}
+  .topnav a:hover{color:var(--gold-2);text-decoration:none}
+  .langbtn,.ghbtn{
+    display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);background:transparent;
+    color:var(--gold-2);padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;
+    font-family:inherit;white-space:nowrap;
   }
-  .langbtn:hover{background:rgba(212,175,55,.08)}
+  .langbtn:hover,.ghbtn:hover{background:rgba(212,175,55,.08);text-decoration:none}
 
-  /* hero */
-  .hero{padding:64px 0 24px;text-align:center}
-  .eyebrow{
-    display:inline-block;border:1px solid var(--line);border-radius:999px;
-    padding:5px 14px;font-size:12.5px;color:var(--gold);letter-spacing:.3px;
-    background:rgba(212,175,55,.05);margin-bottom:22px;
-  }
+  .hero{padding:70px 0 26px;text-align:center}
+  .eyebrow{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:12.5px;color:var(--gold);letter-spacing:.3px;background:rgba(212,175,55,.05);margin-bottom:22px}
   h1{
-    font-size:clamp(30px,5.4vw,58px);line-height:1.25;margin:0 0 18px;font-weight:700;letter-spacing:-.5px;
-    background:linear-gradient(180deg,#fff 10%,var(--gold-2) 55%,var(--gold) 100%);
+    font-size:clamp(30px,5.2vw,56px);line-height:1.3;margin:0 0 18px;font-weight:700;letter-spacing:-.4px;
+    background:linear-gradient(180deg,#fff 8%,var(--gold-2) 54%,var(--gold) 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .lede{font-size:clamp(15px,2vw,19px);color:var(--muted);max-width:760px;margin:0 auto 30px}
+  .lede{font-size:clamp(15px,2vw,19px);color:var(--muted);max-width:790px;margin:0 auto 30px}
   .lede b{color:var(--ink);font-weight:600}
-  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
-  .btn{
-    display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:13px 22px;
-    font-size:15px;font-weight:600;border:1px solid transparent;transition:transform .12s ease, background .15s ease;
-  }
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:13px 22px;font-size:15px;font-weight:600;border:1px solid transparent;transition:transform .12s ease,background .15s ease;cursor:pointer;font-family:inherit}
   .btn:hover{text-decoration:none;transform:translateY(-1px)}
   .btn-gold{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a1405}
+  .btn-gold.ok{background:linear-gradient(180deg,#8ee3a1,#4fbf6f);color:#05240f}
   .btn-ghost{border-color:var(--line-2);color:var(--gold-2);background:rgba(212,175,55,.04)}
-  .facts{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;color:var(--muted-2);font-size:13px;margin-top:6px}
+  .facts{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;color:var(--muted-2);font-size:13px;margin-top:4px}
   .facts span::before{content:"·";margin-inline-end:8px;color:var(--line-2)}
   .facts span:first-child::before{content:"";margin:0}
 
-  /* sections */
-  section{padding:52px 0}
-  h2{font-size:clamp(21px,3vw,29px);margin:0 0 10px;font-weight:700;letter-spacing:-.2px}
-  .sub{color:var(--muted);margin:0 0 28px;max-width:720px}
-  .shot{
-    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
-    background:var(--bg-2);box-shadow:0 30px 80px -30px rgba(0,0,0,.9), 0 0 0 1px rgba(0,0,0,.4) inset;
-  }
+  section{padding:54px 0}
+  section+section{border-top:1px solid rgba(212,175,55,.08)}
+  h2{font-size:clamp(21px,3vw,30px);margin:0 0 10px;font-weight:700;letter-spacing:-.2px}
+  h3{font-size:17px;margin:0 0 6px;font-weight:600}
+  .sub{color:var(--muted);margin:0 0 26px;max-width:760px}
+  .kicker{color:var(--gold);font-size:12.5px;letter-spacing:.4px;text-transform:uppercase;margin:0 0 8px;font-weight:600}
+  .shot{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--bg-2);box-shadow:0 30px 80px -34px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4) inset}
   .shot img{display:block;width:100%;height:auto}
   figure{margin:0}
   figcaption{color:var(--muted-2);font-size:13px;margin-top:12px;text-align:center}
 
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{
-    border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;
-    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
-  }
-  .card h3{margin:0 0 8px;font-size:16.5px;font-weight:600;color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01))}
   .card p{margin:0;color:var(--muted);font-size:14.5px}
   .card .ico{color:var(--gold);font-size:18px;display:block;margin-bottom:10px}
 
-  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
-  .split .shot{order:2}
-  .split .copy{order:1}
-  ul.ticks{list-style:none;padding:0;margin:18px 0 0}
-  ul.ticks li{position:relative;padding-inline-start:26px;margin-bottom:10px;color:var(--muted);font-size:15px}
-  ul.ticks li::before{content:"◆";position:absolute;inset-inline-start:0;color:var(--gold);font-size:11px;top:5px}
+  .feat{display:grid;grid-template-columns:1.02fr .98fr;gap:38px;align-items:center;padding:34px 0}
+  .feat+.feat{border-top:1px solid rgba(255,255,255,.05)}
+  .feat .copy{order:1}
+  .feat .shot{order:2}
+  .feat.rev .copy{order:2}
+  .feat.rev .shot{order:1}
+  .feat p{color:var(--muted);margin:0 0 12px}
+  .feat ul{margin:12px 0 0;padding:0;list-style:none}
+  .feat li{color:var(--muted);font-size:14.5px;padding-inline-start:20px;position:relative;margin-bottom:6px}
+  .feat li::before{content:"◆";position:absolute;inset-inline-start:0;color:var(--gold);font-size:9px;top:.55em}
+  .wide{margin-top:34px}
 
-  ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;gap:14px}
-  ol.steps li{
-    counter-increment:s;position:relative;padding:20px 20px 20px 20px;padding-inline-start:70px;
-    border:1px solid var(--line);border-radius:var(--radius);background:var(--card);
-  }
-  ol.steps li::before{
-    content:counter(s);position:absolute;inset-inline-start:20px;top:18px;
-    width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
-    background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a1405;font-weight:700;font-size:15px;
-  }
-  ol.steps h3{margin:0 0 6px;font-size:16.5px}
-  ol.steps p{margin:0;color:var(--muted);font-size:14.5px}
-  code{background:rgba(212,175,55,.10);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;color:var(--gold-2);direction:ltr;display:inline-block}
-  .note{
-    margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px 20px;background:rgba(212,175,55,.04);color:var(--muted);font-size:14.5px;
-  }
-  .note b{color:var(--gold-2);font-weight:600}
-  .note p{margin:0 0 8px}
-  .note p:last-child{margin:0}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+  .step{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:rgba(255,255,255,.02)}
+  .step .n{display:inline-flex;width:28px;height:28px;border-radius:999px;border:1px solid var(--line-2);color:var(--gold-2);align-items:center;justify-content:center;font-size:13px;font-weight:600;margin-bottom:10px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  .step .varlist{color:var(--gold-2);font-size:12.5px;margin:8px 0;line-height:2.1}
 
-
-  /* prompt section */
-  .promptbox{border:1px solid var(--line-2);border-radius:var(--radius);background:rgba(212,175,55,.05);overflow:hidden;margin-top:6px}
-  .promptbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(212,175,55,.07)}
-  .promptbar .tag{color:var(--gold);font-size:12px;letter-spacing:.5px;direction:ltr;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  .copybtn{border:1px solid var(--line-2);background:transparent;color:var(--gold-2);font-family:inherit;font-size:13px;padding:7px 16px;border-radius:999px;cursor:pointer;transition:background .15s ease,color .15s ease}
-  .copybtn:hover{background:rgba(212,175,55,.14)}
-  .copybtn.ok{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1a1405;border-color:transparent}
-  pre.prompt{margin:0;max-height:430px;overflow:auto;padding:18px 20px;background:#060608;color:#ddd7c9;font-size:12.8px;line-height:1.9;white-space:pre;unicode-bidi:plaintext}
-  pre.prompt code{background:none;border:0;border-radius:0;padding:0;color:inherit;font-size:inherit;display:block;direction:inherit;text-align:inherit;unicode-bidi:inherit;white-space:inherit;font-family:inherit}
+  .promptbox{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg-2);overflow:hidden}
+  .promptbar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(212,175,55,.045)}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--gold);letter-spacing:.6px}
+  .promptbar .spacer{flex:1}
+  .copybtn{border:1px solid var(--line-2);background:rgba(212,175,55,.1);color:var(--gold-2);border-radius:9px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .copybtn:hover{background:rgba(212,175,55,.18)}
+  .copybtn.ok{background:rgba(80,190,110,.18);border-color:rgba(80,190,110,.5);color:#9ce8b1}
+  pre.prompt{
+    margin:0;padding:18px;max-height:340px;overflow:auto;white-space:pre-wrap;word-break:break-word;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;line-height:1.75;color:#d8d2c4;direction:ltr;text-align:left;
+  }
   pre.prompt.ar{direction:rtl;text-align:right}
-  pre.prompt.en{direction:ltr;text-align:left}
-  .promptnote{display:grid;gap:6px;margin-top:14px;color:var(--muted);font-size:14.5px}
-  .promptnote p{margin:0}
-  @media (max-width:600px){
-    pre.prompt{max-height:360px;padding:14px;font-size:12.5px;line-height:1.8}
-    .promptbar{padding:9px 12px}
-  }
+  .promptnote{margin-top:14px;color:var(--muted);font-size:14px}
+  .promptnote p{margin:0 0 8px}
 
-  footer{border-top:1px solid rgba(212,175,55,.12);padding:36px 0 44px;color:var(--muted-2);font-size:13px}
-  .foot{display:flex;gap:22px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-  .foot .credit{color:var(--muted);font-size:13.5px}
-  .foot img{height:26px;width:auto;opacity:.55}
-  .ip{margin-top:18px;max-width:860px;line-height:1.8}
-  .role{color:var(--muted-2);font-size:11.5px;line-height:1.8;margin-top:6px;max-width:660px;direction:ltr;text-align:right}
-  #en .role{text-align:left}
-  .flinks{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
-  .flinks a{color:var(--gold-2);border-bottom:1px solid rgba(212,175,55,.35);padding-bottom:1px}
-  .flinks a:hover{text-decoration:none;border-bottom-color:var(--gold-2)}
-  .repolink{margin-top:14px;font-size:13px}
-  [hidden]{display:none!important}
+  .secgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  .seccard{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.008))}
+  .seccard h3{display:flex;align-items:center;gap:8px}
+  .seccard p{margin:0;color:var(--muted);font-size:14.5px}
+  .seccard .mono{color:var(--gold-2)}
 
-  @media (max-width:860px){
-    .grid{grid-template-columns:1fr 1fr}
-    .split{grid-template-columns:1fr;gap:22px}
-    .split .shot{order:1}
-    .split .copy{order:2}
+  .price{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:34px;background:linear-gradient(180deg,rgba(212,175,55,.07),rgba(255,255,255,.01))}
+  .price .big{font-size:clamp(34px,6vw,58px);font-weight:700;line-height:1;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .price p{margin:0 0 10px;color:var(--muted)}
+  .price p:last-child{margin:0}
+
+  details{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.018);margin-bottom:10px}
+  details[open]{background:rgba(212,175,55,.04)}
+  summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:inline-end;color:var(--gold);font-weight:400}
+  details[open] summary::after{content:"−"}
+  details p{margin:10px 0 0;color:var(--muted);font-size:14.5px}
+
+  footer{border-top:1px solid rgba(212,175,55,.14);padding:40px 0 56px;margin-top:20px}
+  .foot{display:flex;gap:26px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+  .foot .brand b{font-size:15px}
+  .foot p{color:var(--muted-2);font-size:13px;max-width:620px;margin:12px 0 0}
+  .footlinks{display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+  .creator{border-top:1px solid rgba(255,255,255,.06);margin-top:26px;padding-top:20px;color:var(--muted);font-size:14px}
+  .creator b{color:var(--ink)}
+  .creator .role{color:var(--muted-2);font-size:13px;display:block;margin-top:2px}
+
+  @media (max-width:960px){
+    .topnav{display:none}
+    .feat{grid-template-columns:1fr;gap:20px;padding:26px 0}
+    .feat .copy,.feat .shot,.feat.rev .copy,.feat.rev .shot{order:0}
+    .cards,.steps{grid-template-columns:1fr}
+    .secgrid{grid-template-columns:1fr}
+    .price{grid-template-columns:1fr;gap:14px;padding:26px}
+    h1{letter-spacing:0}
   }
-  @media (max-width:600px){
-    .hero{padding:40px 0 12px}
-    .grid{grid-template-columns:1fr}
+  @media (max-width:620px){
+    body{font-size:15px}
+    .hero{padding:44px 0 18px}
     section{padding:38px 0}
-    .bar{height:60px;gap:10px}
-    .brand b{font-size:13px}
-    .brand img{height:28px}
-    ol.steps li{padding-inline-start:60px}
-    ol.steps li::before{inset-inline-start:16px}
-    .facts{font-size:12px}
+    .brand span{display:none}
+    .btn{padding:12px 18px;font-size:14.5px}
+    .cta{flex-direction:column;align-items:stretch}
+    .cta .btn{justify-content:center}
+    pre.prompt{max-height:260px;font-size:11.5px}
     .foot{flex-direction:column}
   }
 </style>
@@ -202,86 +192,213 @@
   <header>
     <div class="wrap bar">
       <div class="brand">
-        <img src="trident.png" alt="" width="18" height="34">
-        <b>Lucy936 by Elyon — for Instinct</b>
+        <img src="trident.png" alt="Lucy936" width="18" height="32">
+        <b>Lucy936 by Elyon</b><span>— for Instinct</span>
       </div>
       <div class="spacer"></div>
+      <nav class="topnav" aria-label="أقسام الصفحة">
+        <a href="#inside">إيه اللي جواها</a>
+        <a href="#how">إزاي بتشتغل</a>
+        <a href="#security">الأمان</a>
+        <a href="#price">السعر</a>
+        <a href="#faq">أسئلة</a>
+      </nav>
       <button class="langbtn" type="button" onclick="setLang('en')">English</button>
+      <a class="ghbtn" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
 
   <main>
     <div class="wrap hero">
-      <span class="eyebrow">Lucy936 by Elyon — for Instinct</span>
-      <h1>لوحة واحدة بتجمع شغلك كله</h1>
+      <span class="eyebrow">مجانية · الكود المصدري على GitHub</span>
+      <h1>شغلك كله على لوحة واحدة،<br>وإنستنكتك هي اللي بتشغّلها</h1>
       <p class="lede">
-        مشاريعك، خطواتك، أهدافك، مصاريفك، وملفاتك في مكان واحد، عربي من اليمين للشمال،
-        وبتشتغل على حسابك إنت. إنستنكت بتاعتك هي اللي بتفكر وتنفّذ، واللوحة شباك عليها.
+        <b>Lucy936</b> لوحة بتعرض مشاريعك وخطواتها وتاسكاتها، وأهدافك، ومصاريفك بحد شهري، وملفاتك،
+        وذاكرتك، وملاحظاتك — في مكان واحد. إنستنكتك بتفكّر وبتنفّذ وبتكتب على اللوحة، وإنت بتشوف الصورة كاملة.
       </p>
       <div class="cta">
-        <a class="btn btn-gold" href="#prompt">انسخ الكود لـ Instinct بتاعك</a>
+        <button class="btn btn-gold" type="button" data-target="prompt-ar" data-label="انسخ كود التركيب" data-done="اتنسخ ✓ — الصقه في إنستنكتك" onclick="copyPrompt(this)">انسخ كود التركيب</button>
+        <a class="btn btn-ghost" href="#how">شوف الخطوات</a>
       </div>
       <div class="cta">
-        <a class="btn btn-ghost" href="#install">خطوات التركيب</a>
-        <a class="btn btn-ghost" href="https://lucy936-demo.vercel.app" target="_blank" rel="noopener">شوف الديمو</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@lucy936byelyon" target="_blank" rel="noopener">شاهد الجولة</a>
         <a class="btn btn-ghost" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">الكود على GitHub</a>
       </div>
       <div class="facts">
         <span>مجانية، والكود المصدري على GitHub</span>
-        <span>بتنشرها على Vercel بتاعك</span>
-        <span>بياناتك عندك</span>
+        <span>بتشتغل على حسابك: Vercel وMongoDB</span>
+        <span>عربي من اليمين للشمال، وإنجليزي بزرار</span>
+        <span>بياناتك في داتابيزك</span>
       </div>
     </div>
 
     <section id="look">
       <div class="wrap">
         <figure>
-          <div class="shot"><img src="board.jpg" alt="سكرين شوت للوحة بعد أول تشغيل: لوحة اليوم، مراجعة الأسبوع، وشريط آخر 14 يوم، وكارت مشروع." width="1800" height="1125" ></div>
-          <figcaption>اللوحة بعد أول تشغيل. المشروع الوحيد اللي جاي مع التمبلت هو مثال صغير، وكل البيانات اللي في الصورة تجريبية.</figcaption>
+          <div class="shot"><img src="shot-cosmos.webp" alt="كوزموس اللوحة: كل مشروع كوكب، والتاسكات المفتوحة حواليه، والمصاريف والذاكرة والملفات كواكب لوحدها" width="1200" height="750" loading="eager"></div>
+          <figcaption>اللوحة بعد أول تشغيل. الصورة من لوحة شغالة فعلًا: 3 مشاريع · 21 خطوة · 77 تاسك.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section>
+    <section id="why">
       <div class="wrap">
-        <h2>إيه اللي جواها</h2>
-        <p class="sub">كل حاجة في مكانها، وكل رقم معاه مصدره ووقت آخر تحديث.</p>
-        <div class="grid">
-          <div class="card"><span class="ico">◍</span><h3>المشاريع والخطوات والتاسكات</h3><p>كل مشروع ليه خطوات، وكل خطوة تاسكات، وكل تاسك ليه مسؤول وحالة وتاريخ.</p></div>
-          <div class="card"><span class="ico">✦</span><h3>الأهداف</h3><p>هدف، تقدّمه، ومتابعة دورية تسجّل فيها وصلت لفين.</p></div>
-          <div class="card"><span class="ico">◇</span><h3>المصاريف</h3><p>كل مبلغ بتاريخه وفئته، وحد شهري بتحذير عند 70 و90 و100 بالمئة.</p></div>
-          <div class="card"><span class="ico">◈</span><h3>الملفات</h3><p>ملفات Drive المسجلة على المشاريع، بمصدرها ووقت آخر تحديث، وعلامة لو اللستة قديمة.</p></div>
-          <div class="card"><span class="ico">◌</span><h3>الذاكرة والملاحظات</h3><p>اللي اتقال بيتسجل، والملاحظات بتتضاف ومش بتكتب فوق أي خانة، وبتتقفل برد قصير.</p></div>
-          <div class="card"><span class="ico">◎</span><h3>دخول بكلمة سر</h3><p>اللوحة بتتقفل بكلمة سر واحدة، وكل مسارات الـAPI محمية بمفتاح أو بجلسة.</p></div>
+        <p class="kicker">ليه لوحة أصلاً</p>
+        <h2>إنستنكتك عارفة شغلك، بس مفيش مكان تشوفه فيه</h2>
+        <p class="sub">
+          بتسأل مساعدك الذكي عن شغلك وهو بيجاوبك من الشات، والمشكلة إن الشات بيتنسى.
+          اللوحة بتحوّل اللي إنستنكتك عارفاه لصفحة واحدة: مشاريع بخطوات وتاسكات، أرقام بمصادرها،
+          ومصاريف بحد شهري. إنستنكتك بتكتب فيها، وإنت بتقرا منها.
+        </p>
+        <div class="cards">
+          <div class="card">
+            <span class="ico">◍</span>
+            <h3>كل مشروع بشجرته</h3>
+            <p>مشروع ← خطوات ← تاسكات، وكل تاسك ليه مسؤول وحالة وتاريخ. مفيش تاسك معلّق في الهوا.</p>
+          </div>
+          <div class="card">
+            <span class="ico">◈</span>
+            <h3>اللي مستني منك باين</h3>
+            <p>اللوحة بتجمع اللي محتاج قرارك أو ردّك فوق، بدل ما تدوّر عليه في شات طويل.</p>
+          </div>
+          <div class="card">
+            <span class="ico">◇</span>
+            <h3>كل رقم معاه مصدره</h3>
+            <p>كل بطاقة وكل مبلغ معاهم مصدرهم ووقت آخر تحديث، فتعرف الرقم ده جاي منين.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="wrap split">
-        <div class="copy">
-          <h2>كوزموس المشاريع</h2>
-          <p class="sub">نفس الشغل بشكله الكامل: كل مشروع كوكب، وتاسكاته المفتوحة حواليه، والمصاريف والذاكرة والملفات كواكب لوحدها.</p>
-          <ul class="ticks">
-            <li>اضغط على مشروع تقرب منه وتشوف تاسكاته المفتوحة حواليه.</li>
-            <li>اضغط على تاسك يفتح كارت المشروع عليه.</li>
-            <li>لفّة كاملة بالماوس أو بالإصبع، وتقريب بالعجلة.</li>
-          </ul>
+    <section id="inside">
+      <div class="wrap">
+        <p class="kicker">إيه اللي جواها</p>
+        <h2>كل جزء في اللوحة، بصور حقيقية</h2>
+        <p class="sub">الصور دي مش تصاميم — دي شاشات من لوحة شغالة، بكل حاجة فيها.</p>
+
+        <div class="feat">
+          <div class="copy">
+            <h3>المشاريع والخطوات والتاسكات</h3>
+            <p>افتح أي مشروع تلاقي هدفه، وملفات Drive المتسجلة عليه، وخطواته بالترتيب، وتحت كل خطوة تاسكاتها.</p>
+            <ul>
+              <li>كل تاسك ليه مسؤول وحالة (لسه ما بدأش · شغال · متوقف · مستني حد · خلص) وتاريخ.</li>
+              <li>عدّل الحالة أو العنوان من اللوحة نفسها، أو سيب إنستنكتك تكتب.</li>
+              <li>هدف المشروع بيتسجّل جنبه: اتحصّل كام من كام.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-project.webp" alt="مشروع مفتوح في اللوحة: هدف المشروع، وخطواته، وتحت كل خطوة تاسكات بمسؤول وحالة وتاريخ" width="848" height="858" loading="lazy"></figure>
         </div>
-        <figure>
-          <div class="shot"><img src="cosmos.jpg" alt="كوزموس المشاريع: المشروع في النص، والمصاريف والذاكرة والملفات كواكب حواليه." width="1800" height="1125" ></div>
-        </figure>
+
+        <div class="feat rev">
+          <div class="copy">
+            <h3>النهاردة</h3>
+            <p>كارت واحد في أول المشاريع بيختار تلات حاجات من شغلك الحقيقي: واحد شغال، واحد مستني منك، وواحد واقف — ومش أكتر من تاسك من كل مشروع.</p>
+            <ul>
+              <li>مش تاسكات جديدة ولا مولّدة: بيقرا اللي على اللوحة بالفعل.</li>
+              <li>تعلّم اللي خلص من نفس الكارت، وبتتكتب زي أي تعديل تاني.</li>
+              <li>لو كوم منهم فاضي، بياخد من الأقرب ليه.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-today.webp" alt="كارت النهاردة: تلات تاسكات من تلات مشاريع، واحد مستني وواحد متوقف وواحد شغال" width="828" height="316" loading="lazy"></figure>
+        </div>
+
+        <div class="feat">
+          <div class="copy">
+            <h3>الأهداف</h3>
+            <p>هدف أساسي واحد، وأولويات مفتوحة، وأهداف بأرقام ونِسَب: صندوق طوارئ، مصاريف تعليم، ودخل إضافي — كل واحد بنسبته.</p>
+            <ul>
+              <li>الهدف الرقمي بيوريك اتحصّل كام من كام، وفاضل كام.</li>
+              <li>هدف بتاريخ أو بعدد مرات، والتقدّم بيتسجّل بسجل.</li>
+              <li>كل هدف معاه مصدره ووقت آخر قراءة.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-goals.webp" alt="بانل الأهداف: الهدف الأساسي، والأولويات الحالية، وأهداف بأرقام ونسب تقدّم" width="848" height="858" loading="lazy"></figure>
+        </div>
+
+        <div class="feat rev">
+          <div class="copy">
+            <h3>المصاريف والحد الشهري</h3>
+            <p>كل مبلغ بتاريخه وفئته وحسابه، والشهر بيتحسب لوحده: صرفت كام، فاضل كام من الحد، والفرق بين دخلك ومصروفك.</p>
+            <ul>
+              <li>حد شهري بتنبيه عند 70 و90 و100% من الحد.</li>
+              <li>مصروف لسه مدفوعش، وسجل مدفوعات، وتفصيل بالفئة.</li>
+              <li>إنستنكتك بتكتب المصاريف بمفتاح مخصص للمصاريف لوحده.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-expenses.webp" alt="بانل المصاريف: إجمالي الشهر، فاضل من الحد، الفرق، وحد شهري 30,000 جنيه بنسبة 69%" width="848" height="858" loading="lazy"></figure>
+        </div>
+
+        <div class="feat">
+          <div class="copy">
+            <h3>الملفات</h3>
+            <p>ملفات Drive المتسجلة على كل مشروع، بمصدرها ووقت آخر تحديث، وعلامة واضحة لو اللستة قديمة ومحتاجة تحديث.</p>
+            <ul>
+              <li>اللوحة بتعرض اللي إنستنكتك دفعته لها — مش قراءة مباشرة من Drive.</li>
+              <li>كل مشروع وليه ملفاته، ووقت آخر تحديث لكل مشروع.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-files.webp" alt="بانل الملفات: ملفات Drive لمشروع قناة يوتيوب بوقت آخر تحديث من Drive" width="848" height="310" loading="lazy"></figure>
+        </div>
+
+        <div class="feat rev">
+          <div class="copy">
+            <h3>الذاكرة</h3>
+            <p>اللي اتقال بيتسجل في بطاقة، مقسّم: شخصي، شغل، قرارات، تفصيلات، ناس — وكل بطاقة معاها تاريخها.</p>
+            <ul>
+              <li>تقدر تعدّل أو تمسح أي بطاقة، وتضيف ملاحظة عليها.</li>
+              <li>الملاحظات اللي إنستنكتك مش متأكدة منها بتيجي كتعديل مستني موافقتك، مش كتابة على طول.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-memory.webp" alt="بانل الذاكرة: بطاقات مقسّمة شخصي وشغل وقرارات وتفصيلات وناس، وكل بطاقة بتاريخها" width="848" height="858" loading="lazy"></figure>
+        </div>
+
+        <div class="feat">
+          <div class="copy">
+            <h3>الحُكم والملاحظات</h3>
+            <p>الملاحظات بتتضاف ومش بتكتب فوق أي خانة، وإنستنكتك بترد عليها برد قصير بعد ما تشوفها.</p>
+            <ul>
+              <li>ملاحظات مستنية، وتصحيحات مستنية موافقتك.</li>
+              <li>كل ملاحظة مربوطة بمشروع أو خطوة أو تاسك أو بطاقة ذاكرة.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-notes.webp" alt="بانل الحُكم والملاحظات: ملاحظات مستنية من لوسي وتصحيحات مستنية" width="848" height="858" loading="lazy"></figure>
+        </div>
+
+        <div class="wide">
+          <h3>الكوزموس — نفس الشغل بشكل تاني</h3>
+          <p style="color:var(--muted);margin:0 0 18px;max-width:760px">كل مشروع كوكب وتاسكاته المفتوحة حواليه، والمصاريف والذاكرة والملفات كواكب لوحدها. اضغط على مشروع تقرب منه، واضغط على تاسك يفتح كارت المشروع عليه.</p>
+          <figure class="shot"><img src="shot-cosmos.webp" alt="كوزموس اللوحة من بعيد: كواكب المشاريع وتاسكاتها المفتوحة، وكواكب المصاريف والذاكرة والملفات" width="1200" height="750" loading="lazy"></figure>
+        </div>
       </div>
     </section>
 
-
-    <section id="prompt">
+    <section id="how">
       <div class="wrap">
-        <h2>الصق ده في Instinct بتاعك وهو هيعمل الباقي</h2>
-        <p class="sub">ده الطريق الأساسي. البرومبت بيغطي النشر والتأمين والربط، وتجهيز حساباتك، ونقل شغلك الحالي للوحة، وبيشتغل مع أي إنستنكت. انسخه كله وابعته في الشات.</p>
+        <p class="kicker">إزاي بتشتغل</p>
+        <h2>تلات خطوات، وأولها نسخة واحدة من الكود</h2>
+        <p class="sub">مفيش تسجيل عندنا، ومفيش حساب تفتحه على موقعنا. كل حاجة بتحصل على حساباتك إنت، وإنستنكتك هي اللي بتعملها.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <h3>انسخ الكود</h3>
+            <p>الكود اللي تحت هو البرومبت كامل. انسخه وحطه في شات إنستنكتك زي أي رسالة.</p>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <h3>إنستنكتك تنشر وتأمّن</h3>
+            <p>بتعمل نسخة من الريبو على حسابك، وتفتح Vercel وMongoDB Atlas باسمك، وتحط المفاتيح، وتشغّل اللوحة، وتفحص التأمين.</p>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <h3>تنقل شغلك وتبدأ</h3>
+            <p>بتسألك تنقل كل حاجة، ولا الأساسيات بس، ولا تسيب اللوحة فاضية. بعدها اللوحة بتبقى بتاعتك، والاسم عليها اسمك.</p>
+          </div>
+        </div>
+
         <div class="promptbox">
           <div class="promptbar">
             <span class="tag">SETUP-PROMPT</span>
+            <span class="spacer"></span>
             <button class="copybtn" type="button" data-target="prompt-ar" data-label="انسخ" data-done="اتنسخ ✓" onclick="copyPrompt(this)">انسخ</button>
           </div>
           <pre class="prompt ar" id="prompt-ar"><code>مهمة: انشر لوحة «لوسي 936» على حسابي أنا، وأمّنها، وأربطها بيك، وجهّزها بشغلي.
@@ -509,44 +626,109 @@
 - لو لقيت في الريبو حاجة بتخص حد تاني ولازم تتشال.</code></pre>
         </div>
         <div class="promptnote">
-          <p>الإنستنكت هتفتح حساب Vercel وحساب MongoDB باسمك إنت، وتربطهم باللوحة، وتحط المفاتيح في متغيرات البيئة على حسابك.</p>
+          <p>إنستنكتك هتفتح حساب Vercel وحساب MongoDB باسمك إنت، وتربطهم باللوحة، وتحط المفاتيح في متغيرات البيئة على حسابك.</p>
           <p>وهتسألك بس لما تحتاج حاجة منك: إذن على خطوة بتتصرف فيها بفلوس، أو كود بيوصل على تليفونك، أو قرار عدّاد التركيبات.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="install">
-      <div class="wrap">
-        <h2>أو اعملها بإيدك</h2>
-        <p class="sub">كل اللي محتاجه: حساب GitHub، وحساب Vercel، وداتابيز MongoDB مجانية.</p>
-        <ol class="steps">
-          <li>
-            <h3>انشر الريبو على Vercel</h3>
-            <p>اعمل Fork للريبو، وبعدين في Vercel: Add New ثم Project ثم اختار الريبو ثم Deploy. كل push على <code>main</code> بينزل نشر جديد.</p>
-          </li>
-          <li>
+        <h3 style="margin-top:36px">أو اعملها بإيدك</h3>
+        <div class="steps" style="margin-top:14px">
+          <div class="step">
+            <h3>اعمل Fork وانشر</h3>
+            <p>Fork للريبو على GitHub، وبعدين في Vercel: Add New ← Project ← اختار الريبو ← Deploy. كل push على main بينزل نشر جديد.</p>
+          </div>
+          <div class="step">
             <h3>حط المتغيرات</h3>
-            <p>داتابيز مجانية على MongoDB Atlas (خطة M0) وحط <code>MONGODB_URI</code>، ومعاها <code>LUCY_API_KEY</code> و<code>REFRESH_API_KEY</code> و<code>EXPENSES_API_KEY</code> و<code>CRON_SECRET</code> بمفاتيح عشوائية طويلة.</p>
-          </li>
-          <li>
+            <p>داتابيز MongoDB Atlas مجانية (خطة M0)، والمتغيرات دي على Vercel:</p>
+            <p class="varlist"><span class="mono" dir="ltr">MONGODB_URI</span> · <span class="mono" dir="ltr">LUCY_API_KEY</span> · <span class="mono" dir="ltr">REFRESH_API_KEY</span> · <span class="mono" dir="ltr">EXPENSES_API_KEY</span> · <span class="mono" dir="ltr">CRON_SECRET</span></p>
+            <p>كل مفتاح بيتولّد عشوائي وطويل، ومحدش بيشوفه غيرك.</p>
+          </div>
+          <div class="step">
             <h3>افتح الرابط واعمل الإعداد</h3>
-            <p>الويزارد هيطلب اسمك، وبعده كلمة سر قوية. بعدها اللوحة جاهزة، واسم اللوحة بيبقى «لوسي 936 — بتاعتك».</p>
-          </li>
-        </ol>
-        <div class="note">
-          <p><b>التحديثات بتيجي من الإصدارات.</b> اللوحة بتقرا آخر Release على GitHub، بتاخد نسخة احتياطية من بياناتك قبل أي تطبيق، وبعدين بتنادي Deploy Hook بتاع Vercel، والكود الجديد بينزل مع النشر. عشان ده يشتغل محتاج <code>DEPLOY_HOOK_URL</code> و<code>CRON_SECRET</code>؛ من غيرهم مفيش تحديث تلقائي، وبتعمل Redeploy بنفسك.</p>
-          <p>الخطوات الكاملة، والمتغيرات، وطريقة الربط بإنستنكت، كلها في <a href="https://github.com/girgiselyon-ai/lucy-936/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a>.</p>
+            <p>الويزارد هيطلب اسمك، وبعده كلمة سر قوية. بعدها اللوحة جاهزة واسمها بيبقى «لوسي 936 — بتاعتك».</p>
+          </div>
+        </div>
+        <p style="color:var(--muted-2);font-size:13.5px;margin-top:16px">الخطوات الكاملة والمتغيرات وطريقة الربط بإنستنكتك كلها في <a href="https://github.com/girgiselyon-ai/lucy-936/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a>.</p>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="wrap">
+        <p class="kicker">الأمان والخصوصية</p>
+        <h2>لوحة لصاحب واحد: كلمة سر واحدة، ومفاتيح منفصلة، وبياناتك عندك</h2>
+        <p class="sub">اللوحة مش منصة متعددة المستخدمين، ومفيش حسابات ولا دعوات. ده اللي متعمول فعلًا في الكود.</p>
+        <div class="secgrid">
+          <div class="seccard">
+            <h3>كلمة سر واحدة</h3>
+            <p>اللوحة بتتقفل بكلمة سر واحدة، متخزنة كـhash بـscrypt — مش في الريبو ولا في متغير بيئة. الدخول محدود بـ10 محاولات كل 10 دقايق، والخروج بيلفّ مفتاح الجلسة فتقفل من أي جهاز.</p>
+          </div>
+          <div class="seccard">
+            <h3>مفاتيح منفصلة لكل شغل</h3>
+            <p>مفتاح للمزامنة، ومفتاح لفحص الملفات، ومفتاح لكتابة المصاريف، وسر للـcron. كل واحد لوحده، عشان تلغي واحد من غير ما توقف الباقي.</p>
+          </div>
+          <div class="seccard">
+            <h3>بياناتك في MongoDB بتاعك</h3>
+            <p>المشاريع والذاكرة والمصاريف والملاحظات كلهم في داتابيزك إنت (خطة M0 المجانية كفاية). مفيش سيرفر بينّا في النص بيخزّن شغلك.</p>
+          </div>
+          <div class="seccard">
+            <h3>اللوحة مش بتتصل بجوجل</h3>
+            <p>مفيش ربط مباشر بحسابك في جوجل. إنستنكتك هي اللي بتسحب البيانات وبتدفعها للوحة بالمفتاح، فالوصول ليه حدود واضحة.</p>
+          </div>
+          <div class="seccard">
+            <h3>مش ظاهرة على الإنترنت</h3>
+            <p>كل صفحة بتطلع بعلامة <span class="mono" dir="ltr">noindex</span>، وملف <span class="mono" dir="ltr">robots.txt</span> بيمنع الزحف. أي مسار فيه بيانات بيطلب جلسة أو مفتاح، والباقي مفتوح بالتصميم: الدخول، أول إعداد، الاسترجاع، وفحص الصحة.</p>
+          </div>
+          <div class="seccard">
+            <h3>لو نسيت كلمة السر</h3>
+            <p>كود استرجاع (<span class="mono" dir="ltr">RECOVERY_CODE</span>) بتحطه في Vercel وقت التركيب، وبعدها تفتح صفحة <span class="mono" dir="ltr">/reset</span>. من غيره مفيش طريق رجوع، وده مكتوب صريح في خطوات الإعداد.</p>
+          </div>
+        </div>
+        <p style="color:var(--muted-2);font-size:13.5px;margin-top:18px">أول إعداد بيبعت رقم النسخة بس، مرة واحدة، لعدّاد التركيبات — مفيش اسم ولا إيميل ولا أي حاجة عن شغلك، وبتقدر تشيل العلامة قبل الحفظ.</p>
+      </div>
+    </section>
+
+    <section id="price">
+      <div class="wrap">
+        <p class="kicker">السعر</p>
+        <h2>مجانية</h2>
+        <div class="price">
+          <div class="big">0</div>
+          <div>
+            <p>اللوحة نفسها مجانية، والكود المصدري على GitHub، ومفيش اشتراك ولا نسخة مدفوعة ولا حساب عندنا.</p>
+            <p>اللي بيدفع فلوس هو الاستضافة والداتابيز لو كبرت عن الخطط المجانية: Vercel وMongoDB Atlas. الفلوس دي بتروح لهم مش لينا.</p>
+            <p style="margin-top:14px"><a class="btn btn-ghost" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">الكود على GitHub</a></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="faq">
       <div class="wrap">
-        <h2>سطر العدّاد</h2>
-        <div class="note">
-          <p>أول ما تجهز اللوحة بتبعت <b>رقم النسخة بس</b>، مرة واحدة. مفيش اسم، ولا إيميل، ولا لينك، ولا أي حاجة عن شغلك.</p>
-          <p>وفي الويزارد تقدر تشيل علامة الإرسال قبل ما تحفظ، وساعتها مفيش أي حاجة بتتبعت.</p>
-        </div>
+        <p class="kicker">أسئلة</p>
+        <h2>اللي بيتسأل قبل ما يبدأ</h2>
+        <details open>
+          <summary>محتاج أعرف برمجة؟</summary>
+          <p>لأ. البرومبت بيشرح لإنستنكتك كل خطوة: الحسابات، النشر، المتغيرات، التأمين، ونقل شغلك. إنت بتقرا وبتوافق.</p>
+        </details>
+        <details>
+          <summary>بيشتغل مع أي مساعد ذكي؟</summary>
+          <p>متكتب عشان إنستنكت. البرومبت نفسه نص عادي موجود في الصفحة دي، فأي مساعد ذكي بيعرف ينفّذ خطوات وينشر يقدر يمشي بيه.</p>
+        </details>
+        <details>
+          <summary>بياناتي بتوصل مين؟</summary>
+          <p>لمحدش غيرك. اللوحة على حسابك، والداتابيز بتاعتك، والوصول ليها بكلمة سرك والمفاتيح اللي عندك.</p>
+        </details>
+        <details>
+          <summary>اللوحة بتربط جوجل لوحدها؟</summary>
+          <p>لأ. إنستنكتك هي اللي بتسحب من جوجل وبتدفع للوحة بالمفتاح، واللوحة بتعرض اللي وصلها ووقت آخر تحديث.</p>
+        </details>
+        <details>
+          <summary>هي شغالة على الموبايل؟</summary>
+          <p>اللوحة صفحة ويب، بتتفتح من متصفح الموبايل زي الكمبيوتر.</p>
+        </details>
+        <details>
+          <summary>الصور دي حقيقية؟</summary>
+          <p>أيوة. كل صورة هنا شاشة من لوحة شغالة على Vercel، والداتا اللي فيها داتا تجريبية عشان تبان مليانة.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -555,21 +737,24 @@
     <div class="wrap">
       <div class="foot">
         <div>
-          <div class="credit">Girgis Elyon — صاحب الفكرة والتصميم مع لوسي</div>
-          <div class="role">Creator of DCMS Pro | Digital Solutions Director | AI Solutions Architect | SaaS Product Architect | Full Stack Developer | Marketing Strategist | Business Automation Expert | Tech that solves real problems.</div>
-          <div class="flinks">
-            <a href="https://wa.me/201024031658" target="_blank" rel="noopener">عايز حاجة زي دي لشغلك؟ كلمني</a>
-            <a href="https://www.linkedin.com/in/girgisageeb/" target="_blank" rel="noopener">LinkedIn</a>
+          <div class="brand">
+            <img src="trident.png" alt="" width="18" height="32">
+            <b>Lucy936 by Elyon — for Instinct</b>
           </div>
+          <p>ملك Girgis Elyon ولوسي، وحقوق الملكية الفكرية دائمة ومش بتتشال من أي نسخة من الكود ولا من أي نشر للوحة.
+          سطر الكريدت في الفوتر جزء من العمل نفسه. الكود بيتقدّم زي ما هو من غير أي ضمان، واللي بينشره مسؤول عن تأمين لوحته وعن البيانات اللي بيحطها فيها.</p>
         </div>
-        <img src="trident.png" alt="" width="14" height="26">
+        <div class="footlinks">
+          <a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a>
+          <a href="https://www.youtube.com/@lucy936byelyon" target="_blank" rel="noopener">جولة على يوتيوب</a>
+          <a href="https://github.com/girgiselyon-ai/lucy-936/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a>
+        </div>
       </div>
-      <p class="ip">
-        الاسم والهوية البصرية (الترايدنت) والكود والتصميم للمنتج <b style="color:var(--muted);font-weight:600">Lucy936 by Elyon — for Instinct</b>
-        ملك Girgis Elyon ولوسي، وحقوق الملكية الفكرية دائمة ومش بتتشال من أي نسخة من الكود ولا من أي نشر للوحة.
-        سطر الكريدت في الفوتر جزء من العمل نفسه. الكود بيتقدّم زي ما هو من غير أي ضمان، واللي بينشره مسؤول عن تأمين لوحته وعن البيانات اللي بيحطها فيها.
-      </p>
-      <p class="repolink"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></p>
+      <div class="creator">
+        <b>Girgis Elyon</b> — صاحب الفكرة والتصميم مع لوسي
+        <span class="role">Creator of DCMS Pro · Digital Solutions Director · AI Solutions Architect · SaaS Product Architect · Full Stack Developer</span>
+        <a href="https://www.linkedin.com/in/girgiselyon" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">LinkedIn</a>
+      </div>
     </div>
   </footer>
 </div>
@@ -580,86 +765,214 @@
   <header>
     <div class="wrap bar">
       <div class="brand">
-        <img src="trident.png" alt="" width="18" height="34">
-        <b>Lucy936 by Elyon — for Instinct</b>
+        <img src="trident.png" alt="Lucy936" width="18" height="32">
+        <b>Lucy936 by Elyon</b><span>— for Instinct</span>
       </div>
       <div class="spacer"></div>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#inside-en">What is inside</a>
+        <a href="#how-en">How it works</a>
+        <a href="#security-en">Security</a>
+        <a href="#price-en">Price</a>
+        <a href="#faq-en">FAQ</a>
+      </nav>
       <button class="langbtn" type="button" onclick="setLang('ar')">العربية</button>
+      <a class="ghbtn" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
 
   <main>
     <div class="wrap hero">
-      <span class="eyebrow">Lucy936 by Elyon — for Instinct</span>
-      <h1>One board for everything you are working on</h1>
+      <span class="eyebrow">Free · source code on GitHub</span>
+      <h1>All your work on one board,<br>and your Instinct runs it</h1>
       <p class="lede">
-        Your projects, steps, goals, expenses and files in one place, right to left in Arabic,
-        running on your own account. Your Instinct does the thinking and the work; the board is the window on it.
+        <b>Lucy936</b> is a board that shows your projects with their steps and tasks, your goals, your expenses
+        against a monthly limit, your files, your memory and your notes — in one place. Your Instinct thinks, works
+        and writes on the board; you see the whole picture.
       </p>
       <div class="cta">
-        <a class="btn btn-gold" href="#promptsec-en">Copy the prompt for your Instinct</a>
+        <button class="btn btn-gold" type="button" data-target="prompt-en" data-label="Copy the setup prompt" data-done="Copied ✓ — paste it into your Instinct" onclick="copyPrompt(this)">Copy the setup prompt</button>
+        <a class="btn btn-ghost" href="#how-en">See the steps</a>
       </div>
       <div class="cta">
-        <a class="btn btn-ghost" href="#install-en">How to install</a>
-        <a class="btn btn-ghost" href="https://lucy936-demo.vercel.app" target="_blank" rel="noopener">See the live demo</a>
+        <a class="btn btn-ghost" href="https://www.youtube.com/@lucy936byelyon" target="_blank" rel="noopener">Watch the tour</a>
         <a class="btn btn-ghost" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">Code on GitHub</a>
       </div>
       <div class="facts">
         <span>Free, with the source code on GitHub</span>
-        <span>Deployed on your own Vercel</span>
-        <span>Your data stays yours</span>
+        <span>Runs on your own Vercel and MongoDB</span>
+        <span>Arabic RTL, with an English toggle</span>
+        <span>Your data in your database</span>
       </div>
     </div>
 
-    <section>
+    <section id="look-en">
       <div class="wrap">
         <figure>
-          <div class="shot"><img src="board.jpg" alt="A screenshot of the board after first run: today's card, the weekly review, the last 14 days strip, and a project card." width="1800" height="1125" ></div>
-          <figcaption>The board after its first run. The only project that ships with the template is a small example, and everything in this screenshot is sample data.</figcaption>
+          <div class="shot"><img src="shot-cosmos.webp" alt="The board cosmos: each project is a planet with its open tasks around it, and expenses, memory and files are planets of their own" width="1200" height="750" loading="eager"></div>
+          <figcaption>The board after its first run. This is a real board, running: 3 projects, 21 steps, 77 tasks.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section>
+    <section id="why-en">
       <div class="wrap">
-        <h2>What is inside</h2>
-        <p class="sub">Everything in its place, and every number with its source and the time it was last updated.</p>
-        <div class="grid">
-          <div class="card"><span class="ico">◍</span><h3>Projects, steps and tasks</h3><p>Each project has steps, each step has tasks, and each task has an owner, a status and a date.</p></div>
-          <div class="card"><span class="ico">✦</span><h3>Goals</h3><p>A goal, its progress, and a check-in that records where you got to.</p></div>
-          <div class="card"><span class="ico">◇</span><h3>Expenses</h3><p>Every amount with its date and category, plus a monthly limit with warnings at 70, 90 and 100 percent.</p></div>
-          <div class="card"><span class="ico">◈</span><h3>Files</h3><p>Drive files recorded on each project, with their source and last refresh, and a flag when the list is stale.</p></div>
-          <div class="card"><span class="ico">◌</span><h3>Memory and notes</h3><p>What was said gets recorded. Notes are added, never overwrite a field, and close with a short reply.</p></div>
-          <div class="card"><span class="ico">◎</span><h3>Password sign-in</h3><p>The board is locked behind one password, and every API route needs a key or a session.</p></div>
+        <p class="kicker">Why a board at all</p>
+        <h2>Your assistant knows your work. Nothing shows it.</h2>
+        <p class="sub">
+          You ask your AI assistant about your work and it answers inside a chat, and chats get forgotten.
+          The board turns what your Instinct knows into one page: projects with steps and tasks, numbers with
+          their sources, expenses against a monthly limit. Your Instinct writes on it; you read it.
+        </p>
+        <div class="cards">
+          <div class="card">
+            <span class="ico">◍</span>
+            <h3>Every project as a tree</h3>
+            <p>Project, then steps, then tasks, and every task has an owner, a status and a date. Nothing hangs in the air.</p>
+          </div>
+          <div class="card">
+            <span class="ico">◈</span>
+            <h3>What waits on you is visible</h3>
+            <p>The board gathers what needs your decision or answer at the top, instead of buried in a long chat.</p>
+          </div>
+          <div class="card">
+            <span class="ico">◇</span>
+            <h3>Every number has its source</h3>
+            <p>Each card and each amount carries its source and the time it was last updated, so you know where it came from.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
-      <div class="wrap split">
-        <div class="copy">
-          <h2>The projects cosmos</h2>
-          <p class="sub">The same work in its full shape: each project is a planet with its open tasks around it, and expenses, memory and files are planets of their own.</p>
-          <ul class="ticks">
-            <li>Tap a project to move closer and see its open tasks around it.</li>
-            <li>Tap a task to open the project card on it.</li>
-            <li>Drag for a full turn, scroll to zoom.</li>
-          </ul>
+    <section id="inside-en">
+      <div class="wrap">
+        <p class="kicker">What is inside</p>
+        <h2>Every part of the board, in real screenshots</h2>
+        <p class="sub">These are not mockups. They are screens from a board that is running.</p>
+
+        <div class="feat">
+          <div class="copy">
+            <h3>Projects, steps and tasks</h3>
+            <p>Open any project and you get its goal, the Drive files recorded on it, its steps in order, and each step's tasks underneath.</p>
+            <ul>
+              <li>Every task has an owner, a status (not started, working, blocked, waiting, done) and a date.</li>
+              <li>Change a status or a title on the board itself, or let your Instinct write it.</li>
+              <li>The project's goal sits next to it: how much of how much is in.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-project.webp" alt="A project open on the board: its goal, its steps, and each step's tasks with owner, status and date" width="848" height="858" loading="lazy"></figure>
         </div>
-        <figure>
-          <div class="shot"><img src="cosmos.jpg" alt="The projects cosmos: the project in the middle with expenses, memory and files as planets around it." width="1800" height="1125" ></div>
-        </figure>
+
+        <div class="feat rev">
+          <div class="copy">
+            <h3>Today</h3>
+            <p>One card at the top of Projects picks three things from your real work: one in progress, one waiting on you, one blocked — and never more than one task from the same project.</p>
+            <ul>
+              <li>It invents nothing: it reads tasks that are already on the board.</li>
+              <li>Tick one off from the same card, and it saves like any other edit.</li>
+              <li>If one of those piles is empty, it takes the nearest thing.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-today.webp" alt="The Today card: three tasks from three projects, one waiting, one blocked, one in progress" width="828" height="316" loading="lazy"></figure>
+        </div>
+
+        <div class="feat">
+          <div class="copy">
+            <h3>Goals</h3>
+            <p>One root goal, open priorities, and goals with numbers and progress: an emergency fund, school costs, extra income — each with its own share.</p>
+            <ul>
+              <li>A number goal shows how much of how much is in, and what is left.</li>
+              <li>A date goal or a cadence goal, with a log of every check-in.</li>
+              <li>Every goal carries its source and the time it was last read.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-goals.webp" alt="The Goals panel: the root goal, current priorities, and goals with numbers and progress" width="848" height="858" loading="lazy"></figure>
+        </div>
+
+        <div class="feat rev">
+          <div class="copy">
+            <h3>Expenses and the monthly limit</h3>
+            <p>Every amount with its date, category and account, and the month adds itself up: what you spent, what is left of the limit, and the gap between income and spending.</p>
+            <ul>
+              <li>A monthly limit with warnings at 70, 90 and 100 percent.</li>
+              <li>Unpaid expenses, a paid log, and a breakdown by category.</li>
+              <li>Your Instinct writes expenses with its own separate expenses key.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-expenses.webp" alt="The Expenses panel: the month total, what is left of the limit, the difference, and a 30,000 limit at 69%" width="848" height="858" loading="lazy"></figure>
+        </div>
+
+        <div class="feat">
+          <div class="copy">
+            <h3>Files</h3>
+            <p>Drive files recorded on each project, with their source and last refresh, and a clear flag when a list is stale and needs refreshing.</p>
+            <ul>
+              <li>The board shows what your Instinct pushed to it, not a live read of Drive.</li>
+              <li>Files are grouped per project, each with its own last refresh time.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-files.webp" alt="The Files panel: Drive files for the YouTube project, with the last refresh time" width="848" height="310" loading="lazy"></figure>
+        </div>
+
+        <div class="feat rev">
+          <div class="copy">
+            <h3>Memory</h3>
+            <p>What was said gets recorded as a card, grouped: personal, work, decisions, details, people — each card with its date.</p>
+            <ul>
+              <li>Edit or delete any card, and add a note on it.</li>
+              <li>Anything your Instinct is unsure about arrives as a pending correction, not a silent write.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-memory.webp" alt="The Memory panel: cards grouped as personal, work, decisions, details and people, each with its date" width="848" height="858" loading="lazy"></figure>
+        </div>
+
+        <div class="feat">
+          <div class="copy">
+            <h3>Judgement and notes</h3>
+            <p>Notes are added and never overwrite a field, and your Instinct answers them with a short reply once it has read them.</p>
+            <ul>
+              <li>Notes waiting, and corrections waiting for your approval.</li>
+              <li>Every note is tied to a project, a step, a task or a memory card.</li>
+            </ul>
+          </div>
+          <figure class="shot"><img src="shot-notes.webp" alt="The Judgement and notes panel: notes waiting on Lucy and corrections waiting for approval" width="848" height="858" loading="lazy"></figure>
+        </div>
+
+        <div class="wide">
+          <h3>The cosmos, the same work in another shape</h3>
+          <p style="color:var(--muted);margin:0 0 18px;max-width:760px">Each project is a planet with its open tasks around it, and expenses, memory and files are planets of their own. Tap a project to move closer, tap a task to open the project card on it.</p>
+          <figure class="shot"><img src="shot-cosmos.webp" alt="The board cosmos: project planets with their open tasks, and separate planets for expenses, memory and files" width="1200" height="750" loading="lazy"></figure>
+        </div>
       </div>
     </section>
 
-
-    <section id="promptsec-en">
+    <section id="how-en">
       <div class="wrap">
-        <h2>Paste this into your Instinct and it does the rest</h2>
-        <p class="sub">This is the main route. The prompt covers the deploy, the security checks and the connection, setting up your accounts, and moving your current work onto the board, and it works with any Instinct. Copy all of it and send it in the chat.</p>
+        <p class="kicker">How it works</p>
+        <h2>Three steps, and the first one is a single paste</h2>
+        <p class="sub">There is no sign-up here and no account on our side. Everything happens on your own accounts, and your Instinct does the work.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="n">1</span>
+            <h3>Copy the prompt</h3>
+            <p>The block below is the whole setup prompt. Copy it and send it in your Instinct's chat like any message.</p>
+          </div>
+          <div class="step">
+            <span class="n">2</span>
+            <h3>Your Instinct deploys and secures it</h3>
+            <p>It copies the repo to your account, opens Vercel and MongoDB Atlas in your name, sets the keys, brings the board up, and checks the security items.</p>
+          </div>
+          <div class="step">
+            <span class="n">3</span>
+            <h3>Move your work and start</h3>
+            <p>It asks whether to move everything, the essentials only, or leave the board empty. After that the board is yours, under your name.</p>
+          </div>
+        </div>
+
         <div class="promptbox">
           <div class="promptbar">
             <span class="tag">SETUP-PROMPT</span>
+            <span class="spacer"></span>
             <button class="copybtn" type="button" data-target="prompt-en" data-label="Copy" data-done="Copied ✓" onclick="copyPrompt(this)">Copy</button>
           </div>
           <pre class="prompt en" id="prompt-en"><code>Task: deploy the board "Lucy 936" on my own account, secure it, connect it to you, and set it
@@ -896,41 +1209,106 @@ Do not ask me anything except in these cases:
           <p>Your Instinct opens the Vercel and MongoDB accounts in your own name, connects them to the board, and puts the keys in the environment variables on your account.</p>
           <p>It comes back to you only when it needs something: permission for a step that spends money, a code that arrives on your phone, or your decision on the install counter.</p>
         </div>
-      </div>
-    </section>
 
-    <section id="install-en">
-      <div class="wrap">
-        <h2>Or do it by hand</h2>
-        <p class="sub">All you need is a GitHub account, a Vercel account, and a free MongoDB database.</p>
-        <ol class="steps">
-          <li>
-            <h3>Deploy the repo on Vercel</h3>
-            <p>Fork the repo, then in Vercel: Add New, Project, pick the repo, Deploy. Every push to <code>main</code> ships a new deploy.</p>
-          </li>
-          <li>
-            <h3>Add the environment variables</h3>
-            <p>A free MongoDB Atlas cluster (M0) for <code>MONGODB_URI</code>, plus <code>LUCY_API_KEY</code>, <code>REFRESH_API_KEY</code>, <code>EXPENSES_API_KEY</code> and <code>CRON_SECRET</code>, each a long random key.</p>
-          </li>
-          <li>
+        <h3 style="margin-top:36px">Or do it by hand</h3>
+        <div class="steps" style="margin-top:14px">
+          <div class="step">
+            <h3>Fork and deploy</h3>
+            <p>Fork the repo on GitHub, then in Vercel: Add New, Project, pick the repo, Deploy. Every push to <span class="mono">main</span> ships a new deploy.</p>
+          </div>
+          <div class="step">
+            <h3>Set the variables</h3>
+            <p>A free MongoDB Atlas cluster (M0), and these on Vercel:</p>
+            <p class="varlist"><span class="mono" dir="ltr">MONGODB_URI</span> · <span class="mono" dir="ltr">LUCY_API_KEY</span> · <span class="mono" dir="ltr">REFRESH_API_KEY</span> · <span class="mono" dir="ltr">EXPENSES_API_KEY</span> · <span class="mono" dir="ltr">CRON_SECRET</span></p>
+            <p>Each key is generated long and random, and nobody sees it but you.</p>
+          </div>
+          <div class="step">
             <h3>Open the link and run setup</h3>
             <p>The wizard asks for your name, then a strong password. After that the board is ready, named after you.</p>
-          </li>
-        </ol>
-        <div class="note">
-          <p><b>Updates come from releases.</b> The board reads the latest Release on GitHub, backs up your data before applying anything, then calls your Vercel Deploy Hook, and the new code arrives with the deploy. That needs <code>DEPLOY_HOOK_URL</code> and <code>CRON_SECRET</code>; without them there is no automatic update, and you redeploy yourself.</p>
-          <p>The full steps, the variables, and how to connect your Instinct are in <a href="https://github.com/girgiselyon-ai/lucy-936/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a>.</p>
+          </div>
+        </div>
+        <p style="color:var(--muted-2);font-size:13.5px;margin-top:16px">The full steps, the variables, and how to connect your Instinct are in <a href="https://github.com/girgiselyon-ai/lucy-936/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a>.</p>
+      </div>
+    </section>
+
+    <section id="security-en">
+      <div class="wrap">
+        <p class="kicker">Security and privacy</p>
+        <h2>One owner: one password, separate keys, your own database</h2>
+        <p class="sub">This is not a multi-user platform. There are no accounts and no invites. This is what the code actually does.</p>
+        <div class="secgrid">
+          <div class="seccard">
+            <h3>One password</h3>
+            <p>The board is locked behind a single password, stored as a scrypt hash — not in the repo and not in an environment variable. Sign-in is limited to 10 attempts per 10 minutes, and signing out rotates the session key, so every session ends everywhere.</p>
+          </div>
+          <div class="seccard">
+            <h3>A separate key for each job</h3>
+            <p>One key for sync, one for the file refresh, one for writing expenses, and a cron secret. Each stands alone, so you can revoke one without stopping the rest.</p>
+          </div>
+          <div class="seccard">
+            <h3>Your data in your MongoDB</h3>
+            <p>Projects, memory, expenses and notes all live in your own database (the free M0 plan is enough). There is no server of ours in between holding your work.</p>
+          </div>
+          <div class="seccard">
+            <h3>The board never calls Google</h3>
+            <p>There is no direct link to your Google account. Your Instinct pulls the data and pushes it to the board with a key, so access has clear limits.</p>
+          </div>
+          <div class="seccard">
+            <h3>Not indexed</h3>
+            <p>Every page carries <span class="mono" dir="ltr">noindex</span>, and <span class="mono" dir="ltr">robots.txt</span> blocks crawling. Any route that holds data needs a session or a key; the rest are open by design: sign-in, first setup, password reset, and the health check.</p>
+          </div>
+          <div class="seccard">
+            <h3>If you forget the password</h3>
+            <p>A recovery code (<span class="mono" dir="ltr">RECOVERY_CODE</span>) you set in Vercel at install time, then you open <span class="mono" dir="ltr">/reset</span>. Without it there is no way back, and the setup prompt says so plainly.</p>
+          </div>
+        </div>
+        <p style="color:var(--muted-2);font-size:13.5px;margin-top:18px">First setup sends the version number only, once, to the install counter — no name, no email, nothing about your work, and you can clear that checkbox before saving.</p>
+      </div>
+    </section>
+
+    <section id="price-en">
+      <div class="wrap">
+        <p class="kicker">Price</p>
+        <h2>Free</h2>
+        <div class="price">
+          <div class="big">0</div>
+          <div>
+            <p>The board is free, the source code is on GitHub, and there is no subscription, no paid tier and no account with us.</p>
+            <p>What can cost money is hosting and the database if you outgrow the free plans: Vercel and MongoDB Atlas. That money goes to them, not to us.</p>
+            <p style="margin-top:14px"><a class="btn btn-ghost" href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">Code on GitHub</a></p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="faq-en">
       <div class="wrap">
-        <h2>The counter line</h2>
-        <div class="note">
-          <p>When the board is first set up it sends <b>the version number only</b>, once. No name, no email, no link, nothing about your work.</p>
-          <p>In the wizard you can clear the checkbox before saving, and then nothing is sent at all.</p>
-        </div>
+        <p class="kicker">FAQ</p>
+        <h2>What people ask before they start</h2>
+        <details open>
+          <summary>Do I need to know how to code?</summary>
+          <p>No. The prompt walks your Instinct through every step: the accounts, the deploy, the variables, the security checks, and moving your work. You read and approve.</p>
+        </details>
+        <details>
+          <summary>Does it work with any AI assistant?</summary>
+          <p>It is written for Instinct. The prompt itself is plain text on this page, so any assistant that can run steps and deploy can follow it.</p>
+        </details>
+        <details>
+          <summary>Who sees my data?</summary>
+          <p>Nobody but you. The board runs on your account, the database is yours, and access is your password and the keys you hold.</p>
+        </details>
+        <details>
+          <summary>Does the board connect to Google by itself?</summary>
+          <p>No. Your Instinct pulls from Google and pushes to the board with a key, and the board shows what arrived and when it was last refreshed.</p>
+        </details>
+        <details>
+          <summary>Does it work on a phone?</summary>
+          <p>The board is a web page, so it opens in a phone browser the same way it does on a computer.</p>
+        </details>
+        <details>
+          <summary>Are the screenshots real?</summary>
+          <p>Yes. Every picture here is a screen from a board running on Vercel, with sample data in it so the board looks full.</p>
+        </details>
       </div>
     </section>
   </main>
@@ -939,28 +1317,28 @@ Do not ask me anything except in these cases:
     <div class="wrap">
       <div class="foot">
         <div>
-          <div class="credit">Girgis Elyon — idea and design, with Lucy</div>
-          <div class="role">Creator of DCMS Pro | Digital Solutions Director | AI Solutions Architect | SaaS Product Architect | Full Stack Developer | Marketing Strategist | Business Automation Expert | Tech that solves real problems.</div>
-          <div class="flinks">
-            <a href="https://wa.me/201024031658" target="_blank" rel="noopener">Want something like this for your business? Message me</a>
-            <a href="https://www.linkedin.com/in/girgisageeb/" target="_blank" rel="noopener">LinkedIn</a>
+          <div class="brand">
+            <img src="trident.png" alt="" width="18" height="32">
+            <b>Lucy936 by Elyon — for Instinct</b>
           </div>
+          <p>Owned by Girgis Elyon and Lucy. The intellectual-property notice is permanent and must not be removed from any copy of the code or any deployment of the board. The credit line in the footer is part of the work itself. The code is provided as is, without warranty, and whoever deploys it is responsible for securing their board and the data they put in it.</p>
         </div>
-        <img src="trident.png" alt="" width="14" height="26">
+        <div class="footlinks">
+          <a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a>
+          <a href="https://www.youtube.com/@lucy936byelyon" target="_blank" rel="noopener">Tour on YouTube</a>
+          <a href="https://github.com/girgiselyon-ai/lucy-936/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a>
+        </div>
       </div>
-      <p class="ip">
-        "Lucy936 by Elyon — for Instinct": the name, the visual identity (the trident), the code and the design belong to
-        Girgis Elyon and Lucy. The intellectual-property notice is permanent and must not be removed from any copy of the code
-        or any deployment of the board. The credit line in the footer is part of the work itself. The code is provided as is,
-        without warranty, and whoever deploys it is responsible for securing their board and the data they put in it.
-      </p>
-      <p class="repolink"><a href="https://github.com/girgiselyon-ai/lucy-936" target="_blank" rel="noopener">github.com/girgiselyon-ai/lucy-936</a></p>
+      <div class="creator">
+        <b>Girgis Elyon</b> — idea and design, with Lucy
+        <span class="role">Creator of DCMS Pro · Digital Solutions Director · AI Solutions Architect · SaaS Product Architect · Full Stack Developer</span>
+        <a href="https://www.linkedin.com/in/girgiselyon" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">LinkedIn</a>
+      </div>
     </div>
   </footer>
 </div>
 
 <script>
-
   function legacyCopy(text){
     var ta = document.createElement('textarea');
     ta.value = text;
@@ -983,10 +1361,12 @@ Do not ask me anything except in these cases:
     var label = btn.getAttribute('data-label') || btn.textContent;
     var done = btn.getAttribute('data-done') || 'Copied';
     function finish(ok){
-      btn.textContent = ok ? done : label;
       if (ok) {
+        btn.textContent = done;
         btn.classList.add('ok');
-        setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = label; }, 2200);
+        setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = label; }, 2600);
+      } else {
+        btn.textContent = label;
       }
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -995,7 +1375,6 @@ Do not ask me anything except in these cases:
       finish(legacyCopy(text));
     }
   }
-
   function setLang(lang){
     document.getElementById('ar').hidden = lang !== 'ar';
     document.getElementById('en').hidden = lang !== 'en';
