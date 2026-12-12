@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { readBlob, writeBlob } from './store';
-import { forceDocMongo, loadDocMongo, mongoMode } from './store-mongo';
+import { forceDocMongo, loadDocMongo, loadLegacyAuthMongo, mongoMode } from './store-mongo';
 
 const AUTH_KEY = 'board/auth.json';
 /** نفس مكان تخزين اللوحة لما Mongo شغال: مستند لوحده في نفس الداتابيز. */
@@ -25,10 +25,28 @@ export type AuthRecord = {
  */
 async function readAuthRecord(): Promise<AuthRecord | null> {
   if (mongoMode()) {
-    const doc = await loadDocMongo(AUTH_DOC);
-    return (doc?.state as AuthRecord) || null;
+    const doc = await loadDocMongo(AUTH_DOC).catch(() => null);
+    const rec = (doc?.state as AuthRecord) || null;
+    if (rec && rec.passwordHash) return rec;
+    // اللوحة دي ممكن تكون جاية من إصدار قديم سجل الدخول فيه في مكان تاني.
+    // بنقراه مرة واحدة وبننقله مكانه الجديد، فصاحب اللوحة مش بيشوف صفحة إعداد
+    // تانية ولا كلمة سر جديدة.
+    const legacy = await loadLegacyAuthMongo();
+    if (legacy && legacy.passwordHash) {
+      await forceDocMongo(AUTH_DOC, legacy).catch(() => {});
+      return legacy as AuthRecord;
+    }
+    return rec;
   }
-  return readBlob<AuthRecord>(AUTH_KEY);
+  const blob = await readBlob<AuthRecord>(AUTH_KEY);
+  if (blob && blob.passwordHash) return blob;
+  // نفس الحكاية في وضع Blob: المكان القديم كان lucy-board/auth.json
+  const legacy = await readBlob<AuthRecord>('lucy-board/auth.json').catch(() => null);
+  if (legacy && legacy.passwordHash) {
+    await writeBlob(AUTH_KEY, legacy).catch(() => {});
+    return legacy;
+  }
+  return blob;
 }
 
 async function writeAuthRecord(rec: AuthRecord): Promise<void> {

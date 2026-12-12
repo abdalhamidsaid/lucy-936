@@ -152,3 +152,22 @@ export async function clearRate(key: string): Promise<void> {
   const c = await rateColl();
   await c.deleteOne({ _id: key } as any);
 }
+
+/**
+ * سجل الدخول من نسخة أقدم من اللوحة: كان في collection اسمه `auth`، مستند
+ * `_id: 'record'` وجواه الحقل `record`.
+ *
+ * الإصدارات اللي قبل نقل السجل مكانه في collection اللوحة نفسها كانت بتكتبه هنا،
+ * والكود الجديد كان بيقرا المكان الجديد بس — يعني لوحة قديمة اتحدّثت كانت
+ * بتفتح صفحة الإعداد الأول تاني وكأن مفيش كلمة سر، وأي حد يفتحها كان يقدر
+ * يعمل سجل جديد. القراءة دي بتحصل مرة واحدة وبتنقل السجل مكانه الجديد.
+ */
+export async function loadLegacyAuthMongo(): Promise<any | null> {
+  try {
+    const c = (await coll()).db.collection('auth');
+    const doc: any = await c.findOne({ _id: 'record' } as any);
+    return doc?.record || null;
+  } catch {
+    return null;
+  }
+}
