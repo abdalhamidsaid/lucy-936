@@ -13,6 +13,22 @@ function unionById<T extends { id: string }>(base: T[], extra: T[], preferExtra:
   return [...map.values()];
 }
 
+/**
+ * بطاقات الذاكرة اللي اتشالت بالـAPI.
+ *
+ * المسح بيسيب علامة في deletions (نفس طريقة المشاريع والخطوات والتاسكات)،
+ * والعلامة دي هي اللي بتمنع الدمج إنه يرجّع البطاقة: لا من تاب قديم في المتصفح
+ * لسه شايلها، ولا من push sync بيبعت البطاقة تاني. من غير العلامة دي المسح
+ * كان بيختفي مع أول كتابة.
+ */
+export function deletedMemoryIds(board: any): Set<string> {
+  const dead = new Set<string>();
+  for (const g of (board as any)?.deletions || []) {
+    if (g && g.kind === 'memory' && g.id) dead.add(String(g.id));
+  }
+  return dead;
+}
+
 /** Field-level merge for a browser save. A stale tab must never undo a newer edit. */
 function mergeField(st: any, inc: any): any {
   if (!inc) return st;
@@ -110,12 +126,15 @@ export function mergeClientBoard(stored: Board, incoming: Board): Board {
     return base;
   });
 
-  const memories = unionById(stored.memories || [], incoming.memories || [], true).map((m) => {
-    const st = (stored.memories || []).find((x) => x.id === m.id);
-    const inc = (incoming.memories || []).find((x) => x.id === m.id);
-    if (!st || !inc) return m;
-    return { ...inc, text: mergeField(st.text, inc.text) } as MemoryCard;
-  });
+  const deadMemories = deletedMemoryIds(stored);
+  const memories = unionById(stored.memories || [], incoming.memories || [], true)
+    .filter((m) => !deadMemories.has(m.id))
+    .map((m) => {
+      const st = (stored.memories || []).find((x) => x.id === m.id);
+      const inc = (incoming.memories || []).find((x) => x.id === m.id);
+      if (!st || !inc) return m;
+      return { ...inc, text: mergeField(st.text, inc.text) } as MemoryCard;
+    });
 
   return keepServerOwned(stored, {
     version: 4,
@@ -381,8 +400,15 @@ export function applySync(stored: Board, payload: SyncPayload) {
     }
   }
 
+  const deadMemories = deletedMemoryIds(board);
   for (const rawM of payload.memories || []) {
     if (!rawM?.id) continue;
+    // البطاقة دي اتشالت بإيد صاحب اللوحة من الـAPI: push جديد مش بيرجّعها،
+    // والسبب بيرجع في skipped بدل ما الرد يبان نجاح من غير أثر
+    if (deadMemories.has(String(rawM.id))) {
+      skipped.push(`memory:${String(rawM.id)}.deleted`);
+      continue;
+    }
     let card = board.memories.find((m) => m.id === rawM.id);
     if (!card) {
       card = {

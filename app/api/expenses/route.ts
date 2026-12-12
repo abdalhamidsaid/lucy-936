@@ -424,23 +424,43 @@ export async function POST(req: Request) {
 
     if (action === 'category') {
       const op = String(body.op || '');
+      const id = String(body.id || '');
       const name = text(body.name, 60).trim();
-      if (!name) return NextResponse.json({ error: 'اسم الفئة فاضي' }, { status: 400 });
+      // كل عملية وليها اللي بتطلبه: المسح محتاج الـid بس. الاسم بيخص الإضافة
+      // والتسمية، ومش شرط على المسح — قبل كده كان بيرجع «اسم الفئة فاضي» 400
+      // على مسح صح ومكتمل.
+      if (op !== 'add' && op !== 'rename' && op !== 'delete') {
+        return NextResponse.json({ error: 'op مش معروف' }, { status: 400 });
+      }
+      if (op === 'delete' || op === 'rename') {
+        if (!id) return NextResponse.json({ error: op === 'delete' ? 'حدد الفئة اللي عايز تمسحها' : 'حدد الفئة' }, { status: 400 });
+      }
+      if (op !== 'delete' && !name) return NextResponse.json({ error: 'اسم الفئة فاضي' }, { status: 400 });
       let inUse = false;
+      let missing = false;
       const ledger = await updateLedger((l) => {
-        if (op === 'add') l.categories.push({ id: 'c-' + Math.random().toString(36).slice(2, 7), name });
-        else if (op === 'rename') {
-          const c = l.categories.find((x) => x.id === String(body.id || ''));
-          if (c) c.name = name;
-        } else if (op === 'delete') {
-          const id = String(body.id || '');
-          inUse = l.expenses.some((e) => e.category === id) || l.recurring.some((r) => r.category === id);
-          if (!inUse) {
-            l.categories = l.categories.filter((x) => x.id !== id);
-            if (l.limits?.perCategory) delete l.limits.perCategory[id];
-          }
+        if (op === 'add') {
+          l.categories.push({ id: 'c-' + Math.random().toString(36).slice(2, 7), name });
+          return;
+        }
+        const cat = l.categories.find((x) => x.id === id);
+        if (!cat) {
+          missing = true;
+          return;
+        }
+        if (op === 'rename') {
+          cat.name = name;
+          return;
+        }
+        inUse = l.expenses.some((e) => e.category === id) || l.recurring.some((r) => r.category === id);
+        if (!inUse) {
+          l.categories = l.categories.filter((x) => x.id !== id);
+          if (l.limits?.perCategory) delete l.limits.perCategory[id];
         }
       });
+      if (missing) {
+        return NextResponse.json({ error: 'فئة مش موجودة', categories: (await getLedger()).categories }, { status: 404 });
+      }
       if (inUse) {
         return NextResponse.json({ error: 'الفئة دي مستخدمة في بنود موجودة — غيّر بنودها الأول' }, { status: 400 });
       }
