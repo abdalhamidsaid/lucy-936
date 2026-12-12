@@ -1,146 +1,1097 @@
 {
-  "version": 4,
-  "updatedAt": "2026-12-11T17:31:24.700Z",
-  "projects": [
+ "version": 4,
+ "updatedAt": "2026-12-12T00:00:00.000Z",
+ "projects": [
+  {
+   "id": "p-launch",
+   "name": {
+    "v": "إطلاق الصفحة الجديدة",
+    "src": "sync"
+   },
+   "goal": {
+    "v": "صفحة تعريفية للمنتج تطلع قبل نهاية الشهر",
+    "src": "sync"
+   },
+   "owner": {
+    "v": "لوسي",
+    "src": "sync"
+   },
+   "status": {
+    "v": "in_progress",
+    "src": "sync"
+   },
+   "note": {
+    "v": "مشروع تجريبي بيوري شكل الشغل الحقيقي: خطوات، وتحت كل خطوة تاسكات بمسؤول وتاريخ.",
+    "src": "sync"
+   },
+   "kind": "active",
+   "files": [
     {
-      "id": "welcome",
-      "name": {
-        "v": "ابدأ من هنا",
+     "id": "f-brief",
+     "name": "بريف-الصفحة.pdf",
+     "mimeType": "application/pdf",
+     "url": "https://example.com/brief.pdf",
+     "modified": "2026-12-02T10:00:00Z"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s-design",
+     "name": {
+      "v": "التصميم",
+      "src": "sync"
+     },
+     "status": {
+      "v": "done",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "الشكل الأول اتوافق عليه.",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-d1",
+       "title": {
+        "v": "الهوية والألوان",
         "src": "sync"
-      },
-      "goal": {
-        "v": "مشروع مثال — امسحه وحط مشاريعك الحقيقية",
+       },
+       "status": {
+        "v": "done",
         "src": "sync"
-      },
-      "owner": {
+       },
+       "owner": {
         "v": "لوسي",
         "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
       },
-      "status": {
+      {
+       "id": "t-d2",
+       "title": {
+        "v": "شاشات الموبايل",
+        "src": "sync"
+       },
+       "status": {
+        "v": "done",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-build",
+     "name": {
+      "v": "البرمجة",
+      "src": "sync"
+     },
+     "status": {
+      "v": "in_progress",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "الصفحة بتتبني على مراحل.",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-b1",
+       "title": {
+        "v": "الصفحة الرئيسية",
+        "src": "sync"
+       },
+       "status": {
+        "v": "done",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-b2",
+       "title": {
+        "v": "صفحة الأسعار",
+        "src": "sync"
+       },
+       "status": {
         "v": "in_progress",
         "src": "sync"
-      },
-      "note": {
-        "v": "ده مشروع تجريبي بيوريك الشكل بس. مفيش فيه أي بيانات حقيقية.",
+       },
+       "owner": {
+        "v": "لوسي",
         "src": "sync"
+       },
+       "due": {
+        "v": "2026-12-18",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
       },
-      "kind": "active",
-      "files": [],
-      "steps": [
-        {
-          "id": "st-example",
-          "name": {
-            "v": "خطوة مثال",
-            "src": "sync"
-          },
-          "status": {
-            "v": "in_progress",
-            "src": "sync"
-          },
-          "owner": {
-            "v": "لوسي",
-            "src": "sync"
-          },
-          "nextCheck": {
-            "v": "",
-            "src": "sync"
-          },
-          "note": {
-            "v": "كل خطوة جواها تاسكات، وكل تاسك ليه مسؤول وتاريخ.",
-            "src": "sync"
-          },
-          "tasks": [
-            {
-              "id": "t-example-1",
-              "title": {
-                "v": "تاسك جاهز تبدأه",
-                "src": "sync"
-              },
-              "status": {
-                "v": "not_started",
-                "src": "sync"
-              },
-              "owner": {
-                "v": "صاحب اللوحة",
-                "src": "sync"
-              },
-              "due": {
-                "v": "",
-                "src": "sync"
-              },
-              "note": {
-                "v": "",
-                "src": "sync"
-              }
-            },
-            {
-              "id": "t-example-2",
-              "title": {
-                "v": "تاسك مستني منك انت",
-                "src": "sync"
-              },
-              "status": {
-                "v": "waiting",
-                "src": "sync"
-              },
-              "owner": {
-                "v": "صاحب اللوحة",
-                "src": "sync"
-              },
-              "due": {
-                "v": "",
-                "src": "sync"
-              },
-              "note": {
-                "v": "",
-                "src": "sync"
-              }
-            },
-            {
-              "id": "t-example-3",
-              "title": {
-                "v": "تاسك شغال عليه لوسي",
-                "src": "sync"
-              },
-              "status": {
-                "v": "in_progress",
-                "src": "sync"
-              },
-              "owner": {
-                "v": "لوسي",
-                "src": "sync"
-              },
-              "due": {
-                "v": "",
-                "src": "sync"
-              },
-              "note": {
-                "v": "",
-                "src": "sync"
-              }
-            },
-            {
-              "id": "t-example-4",
-              "title": {
-                "v": "تاسك خلص",
-                "src": "sync"
-              },
-              "owner": {
-                "v": "صاحب اللوحة",
-                "src": "sync"
-              },
-              "status": {
-                "v": "done",
-                "src": "sync"
-              }
-            }
-          ]
-        }
-      ]
+      {
+       "id": "t-b3",
+       "title": {
+        "v": "الفورم والرد التلقائي",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "2026-12-21",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-ship",
+     "name": {
+      "v": "النشر",
+      "src": "sync"
+     },
+     "status": {
+      "v": "not_started",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "آخر خطوة: المراجعة والنشر.",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-s1",
+       "title": {
+        "v": "مراجعة نهائية",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "صاحب اللوحة",
+        "src": "sync"
+       },
+       "due": {
+        "v": "2026-12-24",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-s2",
+       "title": {
+        "v": "النشر وإعلان الرابط",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "2026-12-26",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
     }
-  ],
-  "memories": [],
-  "settings": {
-    "hiddenKinds": []
+   ]
+  },
+  {
+   "id": "p-money",
+   "name": {
+    "v": "ترتيب مصاريف الشهر",
+    "src": "sync"
+   },
+   "goal": {
+    "v": "كل مصروف متسجل وفيه فاضل من الحد",
+    "src": "sync"
+   },
+   "owner": {
+    "v": "لوسي",
+    "src": "sync"
+   },
+   "status": {
+    "v": "in_progress",
+    "src": "sync"
+   },
+   "note": {
+    "v": "مثال على مشروع متابعة: أرقام وتواريخ، من غير أي بيانات حقيقية.",
+    "src": "sync"
+   },
+   "kind": "active",
+   "files": [],
+   "steps": [
+    {
+     "id": "s-bills",
+     "name": {
+      "v": "جمع الفواتير",
+      "src": "sync"
+     },
+     "status": {
+      "v": "in_progress",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "الفواتير الثابتة بتتسجل أول الشهر.",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-m1",
+       "title": {
+        "v": "فاتورة الإنترنت",
+        "src": "sync"
+       },
+       "status": {
+        "v": "done",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-m2",
+       "title": {
+        "v": "فاتورة الموبايل",
+        "src": "sync"
+       },
+       "status": {
+        "v": "done",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-m3",
+       "title": {
+        "v": "مراجعة الاشتراكات",
+        "src": "sync"
+       },
+       "status": {
+        "v": "waiting",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "2026-12-20",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-limit",
+     "name": {
+      "v": "الحد الشهري",
+      "src": "sync"
+     },
+     "status": {
+      "v": "not_started",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-m4",
+       "title": {
+        "v": "تحديد حد لكل فئة",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "صاحب اللوحة",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p-trip",
+   "name": {
+    "v": "خطة السفر",
+    "src": "sync"
+   },
+   "goal": {
+    "v": "رحلة قصيرة آخر الشهر بكل حجوزاتها",
+    "src": "sync"
+   },
+   "owner": {
+    "v": "لوسي",
+    "src": "sync"
+   },
+   "status": {
+    "v": "in_progress",
+    "src": "sync"
+   },
+   "note": {
+    "v": "مثال على مشروع ليه تاريخ نهائي.",
+    "src": "sync"
+   },
+   "kind": "active",
+   "files": [
+    {
+     "id": "f-trip",
+     "name": "حجوزات-الرحلة.pdf",
+     "mimeType": "application/pdf",
+     "url": "https://example.com/trip.pdf",
+     "modified": "2026-12-05T08:30:00Z"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s-book",
+     "name": {
+      "v": "الحجز",
+      "src": "sync"
+     },
+     "status": {
+      "v": "in_progress",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-t1",
+       "title": {
+        "v": "تذاكر الطيران",
+        "src": "sync"
+       },
+       "status": {
+        "v": "done",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-t2",
+       "title": {
+        "v": "الإقامة",
+        "src": "sync"
+       },
+       "status": {
+        "v": "in_progress",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "2026-12-16",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-t3",
+       "title": {
+        "v": "المواصلات من المطار",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-pack",
+     "name": {
+      "v": "التجهيز",
+      "src": "sync"
+     },
+     "status": {
+      "v": "not_started",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-t4",
+       "title": {
+        "v": "قايمة الشنطة",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "صاحب اللوحة",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-t5",
+       "title": {
+        "v": "تأكيد الحجوزات",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p-learn",
+   "name": {
+    "v": "متابعة الكورس",
+    "src": "sync"
+   },
+   "goal": {
+    "v": "خلاص الكورس قبل آخر الشهر",
+    "src": "sync"
+   },
+   "owner": {
+    "v": "لوسي",
+    "src": "sync"
+   },
+   "status": {
+    "v": "in_progress",
+    "src": "sync"
+   },
+   "note": {
+    "v": "مثال على مشروع بيتحرك بالأسبوع.",
+    "src": "sync"
+   },
+   "kind": "active",
+   "files": [],
+   "steps": [
+    {
+     "id": "s-watch",
+     "name": {
+      "v": "المشاهدة",
+      "src": "sync"
+     },
+     "status": {
+      "v": "in_progress",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-l1",
+       "title": {
+        "v": "الوحدة الأولى",
+        "src": "sync"
+       },
+       "status": {
+        "v": "done",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-l2",
+       "title": {
+        "v": "الوحدة الثانية",
+        "src": "sync"
+       },
+       "status": {
+        "v": "in_progress",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-l3",
+       "title": {
+        "v": "الوحدة الثالثة",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    },
+    {
+     "id": "s-practice",
+     "name": {
+      "v": "التطبيق",
+      "src": "sync"
+     },
+     "status": {
+      "v": "not_started",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-l4",
+       "title": {
+        "v": "تمرين عملي واحد",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p-files",
+   "name": {
+    "v": "تنظيم ملفات العمل",
+    "src": "sync"
+   },
+   "goal": {
+    "v": "كل ملف له مكان ولينك واحد",
+    "src": "sync"
+   },
+   "owner": {
+    "v": "لوسي",
+    "src": "sync"
+   },
+   "status": {
+    "v": "done",
+    "src": "sync"
+   },
+   "note": {
+    "v": "مثال على مشروع خلص — بيفضل على اللوحة كسجل.",
+    "src": "sync"
+   },
+   "kind": "active",
+   "files": [
+    {
+     "id": "f-archive",
+     "name": "دليل-التسمية.md",
+     "mimeType": "text/markdown",
+     "url": "https://example.com/naming.md",
+     "modified": "2026-11-28T12:00:00Z"
+    }
+   ],
+   "steps": [
+    {
+     "id": "s-archive",
+     "name": {
+      "v": "الأرشفة",
+      "src": "sync"
+     },
+     "status": {
+      "v": "done",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-f1",
+       "title": {
+        "v": "تسمية المجلدات",
+        "src": "sync"
+       },
+       "status": {
+        "v": "done",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      },
+      {
+       "id": "t-f2",
+       "title": {
+        "v": "رفع الملفات المهمة",
+        "src": "sync"
+       },
+       "status": {
+        "v": "done",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "لوسي",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p-parked",
+   "name": {
+    "v": "فكرة مؤجلة",
+    "src": "sync"
+   },
+   "goal": {
+    "v": "مشروع متوقف لحد ما الوقت يسمح",
+    "src": "sync"
+   },
+   "owner": {
+    "v": "لوسي",
+    "src": "sync"
+   },
+   "status": {
+    "v": "waiting",
+    "src": "sync"
+   },
+   "note": {
+    "v": "مثال على مشروع في الانتظار (parked) — بيبان في اللوحة من غير ما يزن.",
+    "src": "sync"
+   },
+   "kind": "parked",
+   "files": [],
+   "steps": [
+    {
+     "id": "s-later",
+     "name": {
+      "v": "لما نرجعله",
+      "src": "sync"
+     },
+     "status": {
+      "v": "not_started",
+      "src": "sync"
+     },
+     "owner": {
+      "v": "لوسي",
+      "src": "sync"
+     },
+     "nextCheck": {
+      "v": "",
+      "src": "sync"
+     },
+     "note": {
+      "v": "",
+      "src": "sync"
+     },
+     "tasks": [
+      {
+       "id": "t-x1",
+       "title": {
+        "v": "تجميع الأفكار",
+        "src": "sync"
+       },
+       "status": {
+        "v": "not_started",
+        "src": "sync"
+       },
+       "owner": {
+        "v": "صاحب اللوحة",
+        "src": "sync"
+       },
+       "due": {
+        "v": "",
+        "src": "sync"
+       },
+       "note": {
+        "v": "",
+        "src": "sync"
+       }
+      }
+     ]
+    }
+   ]
   }
+ ],
+ "memories": [
+  {
+   "id": "m1",
+   "kind": "work",
+   "group": "work",
+   "text": {
+    "v": "المراجعة الأسبوعية يوم الجمعة الصبح، وباقي الأيام شغل تنفيذ.",
+    "src": "sync"
+   },
+   "source": "chat",
+   "sourceDate": "2026-12-01",
+   "corrections": []
+  },
+  {
+   "id": "m2",
+   "kind": "preferences",
+   "group": "personal",
+   "text": {
+    "v": "بيحب الشغل يتقسم لخطوات صغيرة، والتاسك الواحد ميزيدش عن يوم شغل.",
+    "src": "sync"
+   },
+   "source": "chat",
+   "sourceDate": "2026-12-01",
+   "corrections": []
+  },
+  {
+   "id": "m3",
+   "kind": "money",
+   "group": "personal",
+   "text": {
+    "v": "الحد الشهري للمصاريف بيتظبط أول الشهر، وأي زيادة بتتراجع قبل آخر الأسبوع.",
+    "src": "sync"
+   },
+   "source": "chat",
+   "sourceDate": "2026-12-01",
+   "corrections": []
+  },
+  {
+   "id": "m4",
+   "kind": "people",
+   "group": "work",
+   "text": {
+    "v": "المتابعة مع الفريق بتتم في مكالمة قصيرة، والقرارات بتتكتب في الملاحظات.",
+    "src": "sync"
+   },
+   "source": "chat",
+   "sourceDate": "2026-12-01",
+   "corrections": []
+  },
+  {
+   "id": "m5",
+   "kind": "decisions",
+   "group": "work",
+   "text": {
+    "v": "أي مشروع جديد بيبدأ بخطوة واحدة وتلات تاسكات، مش بقايمة طويلة.",
+    "src": "sync"
+   },
+   "source": "chat",
+   "sourceDate": "2026-12-01",
+   "corrections": []
+  },
+  {
+   "id": "m6",
+   "kind": "personal",
+   "group": "personal",
+   "text": {
+    "v": "المواعيد المهمة بتتسجل بتاريخ، ومفيش موعد من غير تاريخ.",
+    "src": "sync"
+   },
+   "source": "chat",
+   "sourceDate": "2026-12-01",
+   "corrections": []
+  },
+  {
+   "id": "m7",
+   "kind": "work",
+   "group": "work",
+   "text": {
+    "v": "الملفات بتتحفظ كلينك واحد، والاسم بيوصف المحتوى مش التاريخ.",
+    "src": "sync"
+   },
+   "source": "chat",
+   "sourceDate": "2026-12-01",
+   "corrections": []
+  },
+  {
+   "id": "m8",
+   "kind": "preferences",
+   "group": "personal",
+   "text": {
+    "v": "اللوحة بتتفتح الصبح قبل أي حاجة، والنهاردة هو أول تاب.",
+    "src": "sync"
+   },
+   "source": "chat",
+   "sourceDate": "2026-12-01",
+   "corrections": []
+  }
+ ],
+ "settings": {
+  "hiddenKinds": []
+ }
 }
