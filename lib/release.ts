@@ -14,15 +14,6 @@ export const UPSTREAM = {
   tarball: (tag: string) => `https://github.com/girgiselyon-ai/lucy-936/archive/refs/tags/${tag}.tar.gz`,
 };
 
-/**
- * إشارة مجهولة: عنوان بيتبعتله رقم النسخة مرة واحدة أول ما اللوحة تتعمل.
- * الافتراضي هو اللوحة الأصلية (قرار صاحب المنتج إن العداد عليها).
- * حط ADOPT_ENDPOINT فاضي في البيئة لو مش عايز الإشارة دي خالص.
- * مفيش أي بيانات شخصية بتتبعت — رقم النسخة بس.
- */
-export const ADOPT_ENDPOINT = (
-  process.env.ADOPT_ENDPOINT ?? 'https://lucy-board.vercel.app'
-).replace(/\/+$/, '');
 
 /** -1 / 0 / 1 — مقارنة نسخ على شكل 1.2.3 */
 export function compareVersions(a: string, b: string): number {

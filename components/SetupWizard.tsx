@@ -16,8 +16,6 @@ export default function SetupWizard({ recoveryConfigured = true }: { recoveryCon
   const [confirm, setConfirm] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  // إشارة مجهولة: الخيار بيتعرض قبل ما الإعداد يخلص، والافتراضي إنها تتبعت.
-  const [sendInstall, setSendInstall] = useState(true);
   const [copied, setCopied] = useState(false);
   const [origin, setOrigin] = useState('');
   useEffect(() => {
@@ -52,7 +50,7 @@ export default function SetupWizard({ recoveryConfigured = true }: { recoveryCon
       const r = await fetch('/api/auth/setup', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ owner: cleanOwner, password, adopt: sendInstall }),
+        body: JSON.stringify({ owner: cleanOwner, password }),
       });
       if (r.ok) {
         setStep(3);
@@ -183,17 +181,6 @@ export default function SetupWizard({ recoveryConfigured = true }: { recoveryCon
                 ظبطه في متغيرات البيئة قبل ما تنشر.
               </p>
             )}
-            <label className="install-note">
-              <input
-                type="checkbox"
-                checked={sendInstall}
-                onChange={(e) => setSendInstall(e.target.checked)}
-              />
-              <span>
-                إشارة مجهولة مرة واحدة: اللوحة بتبعت رقم النسخة بس عند الإعداد. مفيش اسم،
-                ولا إيميل، ولا لينك لوحتك. شيل العلامة وخلاص لو مش عايزها.
-              </span>
-            </label>
             <button type="submit" disabled={busy || password.length < 8}>
               {busy ? '…' : 'احفظ وادخل'}
             </button>
@@ -228,11 +215,6 @@ export default function SetupWizard({ recoveryConfigured = true }: { recoveryCon
                 <code>{connectPrompt}</code>
               </pre>
             </div>
-            <p className="hint">
-              {sendInstall
-                ? 'هتتبعت مرة واحدة: رقم النسخة بس.'
-                : 'مفيش أي حاجة هتتبعت.'}
-            </p>
             <button type="button" className="primary" onClick={() => (window.location.href = '/')}>
               افتح اللوحة
             </button>

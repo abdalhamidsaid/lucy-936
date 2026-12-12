@@ -98,11 +98,6 @@ Steps in order:
    - Open <board URL>/setup.
    - Type my name exactly as it is; this is what appears on the board: "لوسي 936 — بتاعت <my name>".
    - Then a strong password (at least 24 random characters) that you generate.
-   - The install counter option: my board sends one signal on first setup, carrying the version
-     number only, to the original board. No name, no email, no link, no data of any kind.
-     Tell me the option exists and ask me, and send nothing before I decide.
-     If I tell you not to send, the safest route is setting ADOPT_ENDPOINT empty in the
-     environment before setup, instead of clearing the checkbox by hand.
    - If you cannot type in the page yourself, create a vault login named "لوحة <my name>" with the
      generated password, and send me the copy link.
    - If saving returns an error or the page says "مش عارفة أحفظها": first check that MONGODB_URI is
@@ -233,8 +228,8 @@ Steps in order:
      warning.
    - Search every file in the repo for MONGODB_URI, API_KEY, password and mongodb+srv, and you
      must find names only, never values.
-   - In the report, do not count these as failures: /api/health, /api/auth/* and /api/adopt are
-     open by design. /api/adopt accepts a POST from anyone, so note it as a point in the
+   - In the report, do not count these as failures: /api/health and /api/auth/* are open
+     by design, and that is intended.
      assessment.
 
 12) Connecting to you
@@ -408,6 +403,5 @@ Do not ask me anything except in these cases:
 - Connecting accounts in step 8 (once, short list).
 - The move question in step 9 (one of three choices), including the expense categories and the
   monthly limit if we are moving expenses.
-- If the install counter option needs my decision.
 - If you find something in the repo that belongs to someone else and has to be removed.
 ```
