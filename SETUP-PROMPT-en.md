@@ -303,8 +303,7 @@ Steps in order:
 
    Expenses — categories, limit, sources, accounts, fixed items
    - All of them with the session on POST /api/expenses:
-     {"action":"category","op":"add","name":"Food"}, {"op":"rename","id":"...","name":"..."},
-     {"op":"delete","id":"...","name":"<the same name>"} — the route asks for name even on
+     {"op":"delete","id":"..."} — deleting needs only the id, no name; {"action":"limit","monthly":30000};
      delete, and without it returns 400 "اسم الفئة فاضي"; {"action":"limit","monthly":30000};
      {"action":"source","op":"add","name":"Salary"};
      {"action":"account","op":"add","name":"Bank","kind":"bank|wallet|card"};
@@ -329,7 +328,10 @@ Steps in order:
      "text":"Amir is my friend","source":"chat","sourceDate":"2026-12-01"}]} — the split is in kind.
    - Corrections waiting for me: GET /api/memory/pending, answered with
      POST /api/memory/resolve and the key {"correctionId":"...","action":"applied|rejected","note":"..."}.
-   - There is no route to delete a memory card — I delete it on the board, so do not promise it.
+   - Delete a memory card: POST /api/memory/delete with the key {"id":"m1"} (or
+     {"ids":["m1","m2"]}). The card is dropped from storage and a tombstone stays in
+     deletions, so a later push cannot bring it back — it comes back as skipped,
+     memory:m1.deleted.
 
    Notes
    - I write the notes. You read the queue: GET /api/notes with the key (it carries where).
@@ -345,11 +347,14 @@ Steps in order:
    - Password: /api/auth/reset-token then /api/auth/reset with RECOVERY_CODE.
 
    Backup and restore
-   - There is no "take a backup now" route. /api/release/apply writes one (a
-     backup:<version>:<time> document in Mongo) before any update, and only when a newer
-     release exists.
-   - The manual copy in your hand: GET /api/sync with the key, and keep the answer.
-   - Rollback: npm run rollback or redeploy the previous Vercel deployment; code only, not the database.
+   - Take a backup now: POST /api/backup with the key (or CRON_SECRET). It saves a
+     snapshot (backup:manual:<time> in Mongo) and returns the whole board in the
+     answer: {ok, id, at, version, counts, state}. That snapshot is restorable.
+   - Read a saved snapshot: GET /api/backup?id=<id>.
+   - Put the board back to a snapshot: POST /api/backup {"action":"restore","id":"<id>"}.
+   - This is separate from the automatic backup: /api/release/apply writes one
+     (backup:<version>:<time>) before any update, and only when a newer release exists.
+   - Code rollback: npm run rollback or redeploy the previous Vercel deployment.
 
    Releases and health
    - GET /api/release/check with CRON_SECRET → updateAvailable.
@@ -370,26 +375,30 @@ Steps in order:
       number out of 100). Delete it with /api/goals/manage.
    3. Expenses: a category "Test" + a monthly limit 30000 + an expense of 1, and
       GET /api/expenses must say total=1, limit=30000, with the category showing.
-      Delete the expense and the category afterwards (the category with its name, as above).
+      Delete the expense and the category afterwards, the category by id alone with no
+      name — that is what proves the delete works.
    4. Files: register one file on the test project with /api/files/sync, and
       GET /api/files/sync must return it.
    5. Memory: one card with the right kind, and GET /api/sync must return the same kind.
-      Tell me the card exists and that I delete it by hand on the board.
+      Delete it with POST /api/memory/delete {"id":"..."}; GET /api/sync must not find
+      it, and its tombstone must be in deletions.
    6. Notes: a note on the board, and GET /api/notes must find it in the queue, then
       close it with /api/notes/resolve.
    7. Settings: GET /api/state must return my name in the title and a settings object, and
       POST /api/state with the same state must return ok (that proves the session can write).
-   8. Backup: GET /api/release/apply with CRON_SECRET must return ok:true and updated:false
-      while I am on the latest release. Tell me the real backup happens automatically before
-      any update, and that your manual copy is GET /api/sync kept on your side.
+   8. Backup: POST /api/backup with the key must return ok:true, an id, and counts that
+      match the board, and GET /api/backup?id=<id> must return it. Then GET
+      /api/release/apply with CRON_SECRET must return ok:true and updated:false while I
+      am on the latest release.
    9. Releases: /api/release/check with CRON_SECRET → updateAvailable=false, and /api/health
       showing the same version.
 
    The report: a panel/result/reason table. Any failure is named in the first line, with no
-   polish. At the end delete everything the test created: project, goal, expense, category.
-   What the API cannot remove: the memory card (I delete it on the board), the note stays in the
-   record as answered, and the monthly limit stays because it is a setting, not test data.
-   Tell me exactly what is left and what I remove by hand.
+   polish. At the end delete everything the test created: project, goal, expense, category
+   and the memory card. What stays: the note stays in the record as answered, the
+   monthly limit stays because it is a setting and not test data, and the snapshot you
+   took stays in storage (delete it there if you want).
+   Tell me exactly what is left.
 
 Do not ask me anything except in these cases:
 - If you need permission for a step that spends money.
