@@ -98,3 +98,57 @@ export async function seedStateMongo(state: any): Promise<boolean> {
   const res = await c.updateOne({ _id: ID } as any, { $setOnInsert: { state, rev: 0, updatedAt: new Date() } } as any, { upsert: true });
   return res.upsertedCount === 1;
 }
+
+
+/* ---------- shared rate limit ---------- */
+
+/**
+ * One counter per (kind, ip) in its own collection, so every serverless instance
+ * reads the same number. Each document carries its own expiry and a TTL index
+ * removes it, so nothing accumulates and no cleanup job is needed.
+ */
+const RATE_COLL = 'ratelimit';
+let rateIndexed = false;
+
+async function rateColl(): Promise<Collection> {
+  // Initialize the board's Mongo client and use an isolated collection for counters.
+  await coll();
+  const c = client!.db(DB).collection(RATE_COLL);
+  if (!rateIndexed) {
+    rateIndexed = true;
+    c.createIndex({ exp: 1 }, { expireAfterSeconds: 0 }).catch(() => {
+      /* the filter below already ignores an expired document */
+    });
+  }
+  return c;
+}
+
+/** Count one hit for this key and return the running count inside the window. */
+export async function bumpRate(key: string, windowMs: number): Promise<number> {
+  const c = await rateColl();
+  const now = new Date();
+  const exp = new Date(now.getTime() + windowMs);
+  const live: any = await c.findOneAndUpdate(
+    { _id: key, exp: { $gt: now } } as any,
+    { $inc: { n: 1 } } as any,
+    { returnDocument: 'after' },
+  );
+  const hit: any = live?.value ?? live;
+  const n = Number(hit?.n);
+  if (Number.isFinite(n) && n > 0) return n;
+  // nothing live for this key: start the window now
+  const started: any = await c.findOneAndUpdate(
+    { _id: key } as any,
+    { $set: { n: 1, exp, at: now } } as any,
+    { upsert: true, returnDocument: 'after' },
+  );
+  const fresh: any = started?.value ?? started;
+  const first = Number(fresh?.n);
+  return Number.isFinite(first) && first > 0 ? first : 1;
+}
+
+/** A good login clears its own counter, so a person who mistyped twice is not punished. */
+export async function clearRate(key: string): Promise<void> {
+  const c = await rateColl();
+  await c.deleteOne({ _id: key } as any);
+}
