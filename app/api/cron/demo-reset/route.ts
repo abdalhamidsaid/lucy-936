@@ -4,6 +4,7 @@ import { updateBoard } from '@/lib/store';
 import { setPassword, checkPassword } from '@/lib/auth';
 import { DEFAULT_OWNER } from '@/lib/board-config';
 import seed from '@/demo/seed.json';
+import { writeDemoDocs } from '@/lib/demo-seed';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,6 +43,15 @@ async function reset(req: Request) {
     return NextResponse.json({ error: 'reset failed', detail: String(err?.message || err) }, { status: 500 });
   }
 
+  // الأهداف والمصاريف مستندات لوحدها، والتصفير القديم كان بيسيبها زي ما هي —
+  // يعني بيانات صاحب اللوحة الحقيقية كانت بتفضل ظاهرة في الديمو.
+  let docs = { goals: false, ledger: false };
+  try {
+    docs = await writeDemoDocs(snapshot);
+  } catch (err: any) {
+    return NextResponse.json({ error: 'demo docs failed', detail: String(err?.message || err) }, { status: 500 });
+  }
+
   const password = process.env.DEMO_PASSWORD || '';
   let passwordSet = false;
   if (password) {
@@ -51,7 +61,7 @@ async function reset(req: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, projects: (snapshot.projects || []).length, owner, passwordSet });
+  return NextResponse.json({ ok: true, projects: (snapshot.projects || []).length, owner, passwordSet, docs });
 }
 
 export const GET = reset;
