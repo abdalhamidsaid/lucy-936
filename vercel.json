@@ -1,4 +1,5 @@
 {
+  "installCommand": "node scripts/update.mjs --if-newer && npm install",
   "crons": [
     {
       "path": "/api/cron/files",
